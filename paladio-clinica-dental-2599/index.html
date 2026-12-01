@@ -7,117 +7,98 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Paladio Clínica Dental.">
 <meta name="theme-color" content="#0e7c86">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230e7c86%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e7c86%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#0e7c86}</style>
-</head>
-<body data-tono="clinica" data-tipo="dentista">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/dentista-2.webp"></head>
+<body data-tipo="dentista" data-tono="clinica" data-carta="fichas" data-portada="partida">
 <div class="franja" role="note">Propuesta de diseño para Paladio Clínica Dental. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Paladio Clínica Dental, inicio">
-<span class="mono" data-ini="PC" aria-hidden="true"></span>    <span class="marca-t"><b>Paladio Clínica Dental</b><small>Clínica dental · Barrio de los Metales</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Paladio Clínica Dental</span>
   </a>
-  <a class="cab-tel" href="tel:+34915063491" aria-label="Llamar al 915 06 34 91"><svg><use href="../_assets/iconos.svg#tel"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Tratamientos</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Pedir cita</a>
 </header>
 
 <main>
-<section class="portada con-foto partida" id="inicio">
-  <div class="dentro">
-<img class="portada-img" src="../_assets/fotos/dentista-2.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
-    <p class="antetitulo">Clínica dental · Barrio de los Metales</p>
-    <h1>Cuidamos su sonrisa en Barrio de los Metales</h1>
+<section class="portada" id="inicio">
+  <div class="portada-t">
+    <h1 class="nombre talla-m">Paladio Clínica Dental</h1>
+    <p class="portada-sub">Clínica dental en Barrio de los Metales<br><span>Calle del Rodio 19</span></p>
     <p class="intro">Revisiones, limpiezas y tratamientos con cita previa en Barrio de los Metales. Pida su cita online en un minuto.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Pedir cita</a>
-      <a class="boton secundario" href="tel:+34915063491"><svg><use href="../_assets/iconos.svg#tel"/></svg>915 06 34 91</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
+      <a class="boton secundario" href="tel:+34915063491"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>915 06 34 91</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle del Rodio 19</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+  <div class="portada-marco"><img class="portada-img" src="../_assets/fotos/dentista-2.webp" alt="" fetchpriority="high" decoding="async"></div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Tratamientos y precios</h2>
+    <ul class="carta-fichas">
+      <li>
+        <span class="s-n">Primera visita</span>
+<span class="s-p">gratis</span><span class="s-d">Revisión y diagnóstico</span>      </li>
+      <li>
+        <span class="s-n">Limpieza dental</span>
+<span class="s-p">45 €</span><span class="s-d">Con revisión incluida</span>      </li>
+      <li>
+        <span class="s-n">Empaste</span>
+<span class="s-p">desde 50 €</span><span class="s-d">Composite estético</span>      </li>
+      <li>
+        <span class="s-n">Ortodoncia invisible</span>
+<span class="s-p">gratis</span><span class="s-d">Estudio sin compromiso</span>      </li>
+      <li>
+        <span class="s-n">Blanqueamiento</span>
+<span class="s-p">desde 190 €</span><span class="s-d">En clínica</span>      </li>
+      <li>
+        <span class="s-n">Urgencia dental</span>
+<span class="s-p">hoy mismo</span><span class="s-d">Dolor, rotura o inflamación</span>      </li>
     </ul>
-    </div>
+<p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Le recordamos su cita por WhatsApp</h2>
-    <p class="sub">El día antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.</p>
-    <div class="chat" id="chatUtil" aria-live="polite">
-      <div class="chat-cab"><span class="mono peque" data-ini="PC" aria-hidden="true"></span><div><b>Paladio Clínica Dental</b><small>WhatsApp</small></div></div>
-      <div class="chat-msgs" id="chatMsgs">
-<div class="msg ellos">Hola, Laura. Le recordamos su cita en Paladio Clínica Dental mañana, martes, a las 10:30. ¿Confirma su asistencia?</div>      </div>
-      <div class="chat-botones" id="chatBotones">
-<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar cita</button>      </div>
+    <div class="utilidad-t">
+      <h2 id="t-util">Le recordamos su cita por WhatsApp</h2>
+      <p class="sub">El día antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.</p>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Tratamientos y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Primera visita<small>Revisión y diagnóstico</small></span><span class="s-p">gratis</span></li>
-      <li><span class="s-n">Limpieza dental<small>Con revisión incluida</small></span><span class="s-p">45 €</span></li>
-      <li><span class="s-n">Empaste<small>Composite estético</small></span><span class="s-p">desde 50 €</span></li>
-      <li><span class="s-n">Ortodoncia invisible<small>Estudio sin compromiso</small></span><span class="s-p">gratis</span></li>
-      <li><span class="s-n">Blanqueamiento<small>En clínica</small></span><span class="s-p">desde 190 €</span></li>
-      <li><span class="s-n">Urgencia dental<small>Dolor, rotura o inflamación</small></span><span class="s-p">hoy mismo</span></li>
-    </ul>
-<p class="nota">Precios orientativos de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Pedir cita</h2>
-    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué necesita?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDia" hidden>
-        <p class="paso">Paso 2</p>
-        <h3>Día y hora</h3>
-        <div class="ops dias" id="opsDia"></div>
-        <div class="ops horas" id="opsHora"></div>
+    <div class="movil">
+      <div class="chat" id="chatUtil" aria-live="polite">
+        <div class="chat-cab"><span class="avatar" data-ini="PC" aria-hidden="true"></span><div><b>Paladio Clínica Dental</b><small>WhatsApp</small></div></div>
+        <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Laura. Le recordamos su cita en Paladio Clínica Dental mañana, martes, a las 10:30. ¿Confirma su asistencia?</div>        </div>
+        <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar cita</button>        </div>
       </div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Sus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label>Motivo (opcional)<input id="fExtra" placeholder="Me duele una muela"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Paladio Clínica Dental use mis datos para gestionar mi cita.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir cita</button>
-      </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">Cita pedida</p>
-      <p id="textoOk"></p>
-      <p class="sub">La clínica le confirmaría la cita por WhatsApp y se la recordaría el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
     </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Paladio Clínica Dental</h2>
+    <h2 id="t-sobre">Cuidamos su sonrisa en Barrio de los Metales</h2>
     <p class="presentacion">En Paladio Clínica Dental creemos que ir al dentista no tiene por qué ser un mal trago: diagnóstico claro, presupuesto por escrito y tiempo para resolver todas sus dudas.</p>
     <div class="galeria"><img src="../_assets/fotos/dentista-3.webp" alt="Paladio Clínica Dental" loading="lazy" decoding="async"><img src="../_assets/fotos/dentista-4.webp" alt="Paladio Clínica Dental" loading="lazy" decoding="async"><img src="../_assets/fotos/dentista-1.webp" alt="Paladio Clínica Dental" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Cita en un minuto</b><span>Elija tratamiento, día y hora desde el móvil, a cualquier hora.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Recordatorio por WhatsApp</b><span>El día antes le recordamos la cita; si no puede venir, la cambia con un mensaje.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto claro</b><span>Sabe lo que cuesta cada tratamiento antes de empezar.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Cita en un minuto</dt><dd>Elija tratamiento, día y hora desde el móvil, a cualquier hora.</dd></div><div><dt>Recordatorio por WhatsApp</dt><dd>El día antes le recordamos la cita; si no puede venir, la cambia con un mensaje.</dd></div><div><dt>Presupuesto claro</dt><dd>Sabe lo que cuesta cada tratamiento antes de empezar.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -127,16 +108,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle del Rodio 19, 28045 Madrid</span></p>
-<p class="dir"><svg><use href="../_assets/iconos.svg#tel"/></svg><a href="tel:+34915063491">915 06 34 91</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Paladio%20Cl%C3%ADnica%20Dental%2C%20Calle%20del%20Rodio%2019%2C%2028045%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a viernes</th><td><span class="fr">9:30–14:00</span><span class="fr">16:00–20:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Paladio%20Cl%C3%ADnica%20Dental%2C%20Calle%20del%20Rodio%2019%2C%2028045%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Paladio Clínica Dental" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Calle del Rodio 19, 28045 Madrid</p>
+<p><a class="enlace-fuerte" href="tel:+34915063491">915 06 34 91</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Paladio%20Cl%C3%ADnica%20Dental%2C%20Calle%20del%20Rodio%2019%2C%2028045%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -146,7 +123,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Paladio Clínica Dental</p>
-    <p>Calle del Rodio 19 · Arganzuela, Madrid</p>
+    <p>Calle del Rodio 19, Arganzuela, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -154,22 +131,64 @@
         <p>Los datos que nos envíe solo se usan para gestionar su cita o su solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puede pedir verlos, corregirlos o borrarlos cuando quiera: basta con escribirnos. Responsable: Paladio Clínica Dental.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Paladio%20Cl%C3%ADnica%20Dental." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Paladio%20Cl%C3%ADnica%20Dental." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Paladio Clínica Dental" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="PC" aria-hidden="true"></span><div><b>Paladio Clínica Dental</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="tel:+34915063491"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>Llamar</a>
+  <a class="principal" href="#reserva" data-abrir-reserva>Pedir cita</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Pedir cita</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
+    <div id="flujo">
+      <h3>¿Qué necesita?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <h3>Día y hora</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Sus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Motivo (opcional)<input id="fExtra" placeholder="Me duele una muela"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Paladio Clínica Dental use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir cita</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">Cita pedida</p>
+      <p id="textoOk"></p>
+      <p class="sub">La clínica le confirmaría la cita por WhatsApp y se la recordaría el día antes.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|duele|dolor|rot|inflam|flem\u00f3n|flemon", "Lo siento. Para urgencias le buscamos hueco hoy mismo: elija \u00abUrgencia dental\u00bb al pedir cita o ll\u00e1menos y le atendemos en cuanto llegue."], ["financ|plazos|pagar", "S\u00ed: los tratamientos de mayor importe se pueden pagar a plazos. Se lo explicamos en la primera visita, que es gratuita."]], "hecho": "Claro. Elija tratamiento, d\u00eda y hora aqu\u00ed mismo y le llegar\u00e1 un recordatorio por WhatsApp el d\u00eda antes.", "hola": "Hola, soy el asistente de Paladio Cl\u00ednica Dental. Le ayudo a pedir cita, le doy precios orientativos o le atiendo una urgencia.", "precios": "Primera visita y revisi\u00f3n: gratis\nLimpieza dental: 45 \u20ac\nEmpaste: desde 50 \u20ac\nBlanqueamiento: desde 190 \u20ac\nFinanciaci\u00f3n en tratamientos\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una limpieza?", "Tengo una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle del Rodio 19, 28045 Madrid", "horario": {"0": [[570, 840], [960, 1200]], "1": [[570, 840], [960, 1200]], "2": [[570, 840], [960, 1200]], "3": [[570, 840], [960, 1200]], "4": [[570, 840], [960, 1200]]}, "horario_ejemplo": true, "nombre": "Paladio Cl\u00ednica Dental", "produccion": false, "reserva": {"cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Motivo (opcional)", "Me duele una muela"], "horas": {"fin": 20, "ini": 9, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "La cl\u00ednica le confirmar\u00eda la cita por WhatsApp y se la recordar\u00eda el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Primera visita", "Revisi\u00f3n y diagn\u00f3stico", "gratis"], ["Limpieza dental", "Con revisi\u00f3n incluida", "45 \u20ac"], ["Empaste", "Composite est\u00e9tico", "desde 50 \u20ac"], ["Ortodoncia invisible", "Estudio sin compromiso", "gratis"], ["Blanqueamiento", "En cl\u00ednica", "desde 190 \u20ac"], ["Urgencia dental", "Dolor, rotura o inflamaci\u00f3n", "hoy mismo"]], "telefono": "915 06 34 91", "tipo": "dentista", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Laura. Le esperamos ma\u00f1ana a las 10:30."], ["Cambiar cita", "Sin problema. Tenemos hueco el jueves a las 17:00 o el viernes a las 9:30. \u00bfCu\u00e1l prefiere?"]], "mensajes": [["negocio", "Hola, Laura. Le recordamos su cita en Paladio Cl\u00ednica Dental ma\u00f1ana, martes, a las 10:30. \u00bfConfirma su asistencia?"]], "texto": "El d\u00eda antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.", "tipo": "chat", "titulo": "Le recordamos su cita por WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Paladio Clínica Dental" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="PC" aria-hidden="true"></span><div><b>Paladio Clínica Dental</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|duele|dolor|rot|inflam|flem\u00f3n|flemon", "Lo siento. Para urgencias le buscamos hueco hoy mismo: elija \u00abUrgencia dental\u00bb al pedir cita o ll\u00e1menos y le atendemos en cuanto llegue."], ["financ|plazos|pagar", "S\u00ed: los tratamientos de mayor importe se pueden pagar a plazos. Se lo explicamos en la primera visita, que es gratuita."]], "hecho": "Claro. Elija tratamiento, d\u00eda y hora aqu\u00ed mismo y le llegar\u00e1 un recordatorio por WhatsApp el d\u00eda antes.", "hola": "Hola, soy el asistente de Paladio Cl\u00ednica Dental. Le ayudo a pedir cita, le doy precios orientativos o le atiendo una urgencia.", "precios": "Primera visita y revisi\u00f3n: gratis\nLimpieza dental: 45 \u20ac\nEmpaste: desde 50 \u20ac\nBlanqueamiento: desde 190 \u20ac\nFinanciaci\u00f3n en tratamientos\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una limpieza?", "Tengo una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle del Rodio 19, 28045 Madrid", "horario": {"0": [[570, 840], [960, 1200]], "1": [[570, 840], [960, 1200]], "2": [[570, 840], [960, 1200]], "3": [[570, 840], [960, 1200]], "4": [[570, 840], [960, 1200]]}, "horario_ejemplo": true, "nombre": "Paladio Cl\u00ednica Dental", "produccion": false, "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Motivo (opcional)", "Me duele una muela"], "horas": {"fin": 20, "ini": 9, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "La cl\u00ednica le confirmar\u00eda la cita por WhatsApp y se la recordar\u00eda el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Primera visita", "Revisi\u00f3n y diagn\u00f3stico", "gratis"], ["Limpieza dental", "Con revisi\u00f3n incluida", "45 \u20ac"], ["Empaste", "Composite est\u00e9tico", "desde 50 \u20ac"], ["Ortodoncia invisible", "Estudio sin compromiso", "gratis"], ["Blanqueamiento", "En cl\u00ednica", "desde 190 \u20ac"], ["Urgencia dental", "Dolor, rotura o inflamaci\u00f3n", "hoy mismo"]], "telefono": "915 06 34 91", "tipo": "dentista", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Laura. Le esperamos ma\u00f1ana a las 10:30."], ["Cambiar cita", "Sin problema. Tenemos hueco el jueves a las 17:00 o el viernes a las 9:30. \u00bfCu\u00e1l prefiere?"]], "mensajes": [["negocio", "Hola, Laura. Le recordamos su cita en Paladio Cl\u00ednica Dental ma\u00f1ana, martes, a las 10:30. \u00bfConfirma su asistencia?"]], "texto": "El d\u00eda antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.", "tipo": "chat", "titulo": "Le recordamos su cita por WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>
