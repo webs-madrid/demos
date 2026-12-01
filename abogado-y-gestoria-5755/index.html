@@ -7,109 +7,95 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Abogado y gestoría.">
 <meta name="theme-color" content="#1e3a5f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%231e3a5f%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231e3a5f%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#1e3a5f}</style>
-</head>
-<body data-tono="profesional" data-tipo="gestoria">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/gestoria-3.webp"></head>
+<body data-tipo="gestoria" data-tono="profesional" data-carta="lista" data-portada="partida">
 <div class="franja" role="note">Propuesta de diseño para Abogado y gestoría. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Abogado y gestoría, inicio">
-<span class="mono" data-ini="AG" aria-hidden="true"></span>    <span class="marca-t"><b>Abogado y gestoría</b><small>Gestoría y asesoría · Moscardó</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Abogado y gestoría</span>
   </a>
-  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
 </header>
 
 <main>
-<section class="portada con-foto partida" id="inicio">
-  <div class="dentro">
-<img class="portada-img" src="../_assets/fotos/gestoria-3.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
-    <p class="antetitulo">Gestoría y asesoría · Moscardó</p>
-    <h1>Asesoría para autónomos y empresas en Moscardó</h1>
+<section class="portada" id="inicio">
+  <div class="portada-t">
+    <h1 class="nombre talla-l">Abogado y gestoría</h1>
+    <p class="portada-sub">Gestoría y asesoría en Moscardó<br><span>Calle de Gabino Jimeno</span></p>
     <p class="intro">Contabilidad, impuestos y trámites para autónomos, empresas y particulares en Moscardó. Pida presupuesto sin compromiso.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Pedir presupuesto</a>
-      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Gabino Jimeno</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+  <div class="portada-marco"><img class="portada-img" src="../_assets/fotos/gestoria-3.webp" alt="" fetchpriority="high" decoding="async"></div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="carta-lista">
+      <li>
+        <span class="s-n">Autónomos</span>
+<span class="s-p">desde 45 €/mes</span><span class="s-d">Contabilidad, IVA e IRPF</span>      </li>
+      <li>
+        <span class="s-n">Sociedades</span>
+<span class="s-p">desde 120 €/mes</span><span class="s-d">Contabilidad, impuestos y cuentas anuales</span>      </li>
+      <li>
+        <span class="s-n">Declaración de la renta</span>
+<span class="s-p">desde 40 €</span><span class="s-d">Particulares</span>      </li>
+      <li>
+        <span class="s-n">Alta de autónomo</span>
+<span class="s-p">gratis</span><span class="s-d">Gratis con la cuota mensual</span>      </li>
+      <li>
+        <span class="s-n">Herencias y trámites</span>
+<span class="s-p">a presupuesto</span><span class="s-d">Te lo hacemos todo</span>      </li>
     </ul>
-    </div>
+<p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Le avisamos antes de cada plazo</h2>
-    <p class="sub">Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.</p>
-    <div class="chat" id="chatUtil" aria-live="polite">
-      <div class="chat-cab"><span class="mono peque" data-ini="AG" aria-hidden="true"></span><div><b>Abogado y gestoría</b><small>WhatsApp</small></div></div>
-      <div class="chat-msgs" id="chatMsgs">
-<div class="msg ellos">Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). ¿Nos envía las facturas de este trimestre antes del día 15?</div>      </div>
-      <div class="chat-botones" id="chatBotones">
-<button type="button" data-i="0">Enviar facturas</button><button type="button" data-i="1">Tengo una duda</button>      </div>
+    <div class="utilidad-t">
+      <h2 id="t-util">Le avisamos antes de cada plazo</h2>
+      <p class="sub">Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.</p>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Servicios y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Autónomos<small>Contabilidad, IVA e IRPF</small></span><span class="s-p">desde 45 €/mes</span></li>
-      <li><span class="s-n">Sociedades<small>Contabilidad, impuestos y cuentas anuales</small></span><span class="s-p">desde 120 €/mes</span></li>
-      <li><span class="s-n">Declaración de la renta<small>Particulares</small></span><span class="s-p">desde 40 €</span></li>
-      <li><span class="s-n">Alta de autónomo<small>Gratis con la cuota mensual</small></span><span class="s-p">gratis</span></li>
-      <li><span class="s-n">Herencias y trámites<small>Te lo hacemos todo</small></span><span class="s-p">a presupuesto</span></li>
-    </ul>
-<p class="nota">Precios orientativos de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Pedir presupuesto</h2>
-    <p class="sub">Cuéntenos qué necesita y le contestamos en el día.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué necesita?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Sus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label class="ancho">Cuéntenos su caso<textarea id="fExtra" placeholder="Soy autónomo y quiero cambiar de gestoría"></textarea></label>        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Abogado y gestoría use mis datos para contestar mi solicitud.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir presupuesto</button>
+    <div class="movil">
+      <div class="chat" id="chatUtil" aria-live="polite">
+        <div class="chat-cab"><span class="avatar" data-ini="AG" aria-hidden="true"></span><div><b>Abogado y gestoría</b><small>WhatsApp</small></div></div>
+        <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). ¿Nos envía las facturas de este trimestre antes del día 15?</div>        </div>
+        <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Enviar facturas</button><button type="button" data-i="1">Tengo una duda</button>        </div>
       </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">Solicitud enviada</p>
-      <p id="textoOk"></p>
-      <p class="sub">La gestoría le contestaría con el presupuesto por email o WhatsApp en el día.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
     </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Abogado y gestoría</h2>
+    <h2 id="t-sobre">Asesoría para autónomos y empresas en Moscardó</h2>
     <p class="presentacion">Abogado y gestoría es una gestoría de Moscardó que lleva la contabilidad, los impuestos y los trámites de autónomos, pequeñas empresas y particulares.</p>
     <div class="galeria"><img src="../_assets/fotos/gestoria-4.webp" alt="Abogado y gestoría" loading="lazy" decoding="async"><img src="../_assets/fotos/gestoria-1.webp" alt="Abogado y gestoría" loading="lazy" decoding="async"><img src="../_assets/fotos/gestoria-2.webp" alt="Abogado y gestoría" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto al momento</b><span>Precios claros según sea autónomo, sociedad o particular.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Avisos de vencimientos</b><span>Le recordamos qué hay que presentar y qué documentos necesitamos antes de cada plazo.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Alta online</b><span>Hágase cliente sin pasar por la oficina.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Presupuesto al momento</dt><dd>Precios claros según sea autónomo, sociedad o particular.</dd></div><div><dt>Avisos de vencimientos</dt><dd>Le recordamos qué hay que presentar y qué documentos necesitamos antes de cada plazo.</dd></div><div><dt>Alta online</dt><dd>Hágase cliente sin pasar por la oficina.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -119,16 +105,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Gabino Jimeno, 28026 Madrid</span></p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a jueves</th><td><span class="fr">9:00–14:00</span><span class="fr">16:00–19:00</span></td></tr><tr><th scope="row">Viernes</th><td><span class="fr">9:00–14:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Abogado y gestoría" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Calle de Gabino Jimeno, 28026 Madrid</p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -138,7 +120,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Abogado y gestoría</p>
-    <p>Calle de Gabino Jimeno · Usera, Madrid</p>
+    <p>Calle de Gabino Jimeno, Usera, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -146,22 +128,57 @@
         <p>Los datos que nos envíe solo se usan para gestionar su cita o su solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puede pedir verlos, corregirlos o borrarlos cuando quiera: basta con escribirnos. Responsable: Abogado y gestoría.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Abogado%20y%20gestor%C3%ADa." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Abogado%20y%20gestor%C3%ADa." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Abogado y gestoría" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="AG" aria-hidden="true"></span><div><b>Abogado y gestoría</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Abogado%20y%20gestor%C3%ADa%2C%20Calle%20de%20Gabino%20Jimeno%2C%2028026%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Pedir presupuesto</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Cuéntenos qué necesita y le contestamos en el día.</p>
+    <div id="flujo">
+      <h3>¿Qué necesita?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Sus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label class="ancho">Cuéntenos su caso<textarea id="fExtra" placeholder="Soy autónomo y quiero cambiar de gestoría"></textarea></label>        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Abogado y gestoría use mis datos para contestar mi solicitud.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir presupuesto</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">Solicitud enviada</p>
+      <p id="textoOk"></p>
+      <p class="sub">La gestoría le contestaría con el presupuesto por email o WhatsApp en el día.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"extra": [["iva|modelo|303|130|vence|plazo|trimestre", "Los modelos trimestrales (303, 130\u2026) se presentan del 1 al 20 de abril, julio y octubre, y hasta el 30 de enero. Si es cliente, le avisamos antes y los presentamos nosotros."], ["papeles|documentos|qu[e\u00e9] necesito", "Para empezar: su DNI, las facturas emitidas y recibidas del trimestre y, si ya era aut\u00f3nomo, sus \u00faltimas declaraciones. Nos las puede enviar por WhatsApp."]], "hecho": "Perfecto. Elija el servicio y cu\u00e9ntenos su caso aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Abogado y gestor\u00eda. Le doy precios y plazos o le preparo un presupuesto.", "precios": "Aut\u00f3nomos: desde 45 \u20ac/mes\nSociedades: desde 120 \u20ac/mes\nRenta: desde 40 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta para aut\u00f3nomos?", "\u00bfCu\u00e1ndo vence el IVA?", "\u00bfQu\u00e9 horario tienen?", "Pedir presupuesto"]}, "direccion": "Calle de Gabino Jimeno, 28026 Madrid", "horario": {"0": [[540, 840], [960, 1140]], "1": [[540, 840], [960, 1140]], "2": [[540, 840], [960, 1140]], "3": [[540, 840], [960, 1140]], "4": [[540, 840]]}, "horario_ejemplo": true, "nombre": "Abogado y gestor\u00eda", "produccion": false, "reserva": {"cta": "Pedir presupuesto", "extra": ["Cu\u00e9ntenos su caso", "Soy aut\u00f3nomo y quiero cambiar de gestor\u00eda"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "La gestor\u00eda le contestar\u00eda con el presupuesto por email o WhatsApp en el d\u00eda.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Aut\u00f3nomos", "Contabilidad, IVA e IRPF", "desde 45 \u20ac/mes"], ["Sociedades", "Contabilidad, impuestos y cuentas anuales", "desde 120 \u20ac/mes"], ["Declaraci\u00f3n de la renta", "Particulares", "desde 40 \u20ac"], ["Alta de aut\u00f3nomo", "Gratis con la cuota mensual", "gratis"], ["Herencias y tr\u00e1mites", "Te lo hacemos todo", "a presupuesto"]], "telefono": "", "tipo": "gestoria", "tono": "profesional", "usted": true, "utilidad": {"botones": [["Enviar facturas", "Gracias, Javier. En cuanto las recibamos le confirmamos el importe antes de presentarlo."], ["Tengo una duda", "Claro, cu\u00e9ntenos. Le responde su asesora en el d\u00eda."]], "mensajes": [["negocio", "Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). \u00bfNos env\u00eda las facturas de este trimestre antes del d\u00eda 15?"]], "texto": "Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.", "tipo": "chat", "titulo": "Le avisamos antes de cada plazo"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Abogado y gestoría" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="AG" aria-hidden="true"></span><div><b>Abogado y gestoría</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["iva|modelo|303|130|vence|plazo|trimestre", "Los modelos trimestrales (303, 130\u2026) se presentan del 1 al 20 de abril, julio y octubre, y hasta el 30 de enero. Si es cliente, le avisamos antes y los presentamos nosotros."], ["papeles|documentos|qu[e\u00e9] necesito", "Para empezar: su DNI, las facturas emitidas y recibidas del trimestre y, si ya era aut\u00f3nomo, sus \u00faltimas declaraciones. Nos las puede enviar por WhatsApp."]], "hecho": "Perfecto. Elija el servicio y cu\u00e9ntenos su caso aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Abogado y gestor\u00eda. Le doy precios y plazos o le preparo un presupuesto.", "precios": "Aut\u00f3nomos: desde 45 \u20ac/mes\nSociedades: desde 120 \u20ac/mes\nRenta: desde 40 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta para aut\u00f3nomos?", "\u00bfCu\u00e1ndo vence el IVA?", "\u00bfQu\u00e9 horario tienen?", "Pedir presupuesto"]}, "direccion": "Calle de Gabino Jimeno, 28026 Madrid", "horario": {"0": [[540, 840], [960, 1140]], "1": [[540, 840], [960, 1140]], "2": [[540, 840], [960, 1140]], "3": [[540, 840], [960, 1140]], "4": [[540, 840]]}, "horario_ejemplo": true, "nombre": "Abogado y gestor\u00eda", "produccion": false, "reserva": {"corta": "Pedir presupuesto", "cta": "Pedir presupuesto", "extra": ["Cu\u00e9ntenos su caso", "Soy aut\u00f3nomo y quiero cambiar de gestor\u00eda"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "La gestor\u00eda le contestar\u00eda con el presupuesto por email o WhatsApp en el d\u00eda.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Aut\u00f3nomos", "Contabilidad, IVA e IRPF", "desde 45 \u20ac/mes"], ["Sociedades", "Contabilidad, impuestos y cuentas anuales", "desde 120 \u20ac/mes"], ["Declaraci\u00f3n de la renta", "Particulares", "desde 40 \u20ac"], ["Alta de aut\u00f3nomo", "Gratis con la cuota mensual", "gratis"], ["Herencias y tr\u00e1mites", "Te lo hacemos todo", "a presupuesto"]], "telefono": "", "tipo": "gestoria", "tono": "profesional", "usted": true, "utilidad": {"botones": [["Enviar facturas", "Gracias, Javier. En cuanto las recibamos le confirmamos el importe antes de presentarlo."], ["Tengo una duda", "Claro, cu\u00e9ntenos. Le responde su asesora en el d\u00eda."]], "mensajes": [["negocio", "Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). \u00bfNos env\u00eda las facturas de este trimestre antes del d\u00eda 15?"]], "texto": "Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.", "tipo": "chat", "titulo": "Le avisamos antes de cada plazo"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>
