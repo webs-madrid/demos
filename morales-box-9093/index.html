@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#ea580c}</style>
 </head>
 <body data-tono="cercano" data-tipo="gimnasio" data-oscuro>
@@ -25,9 +25,11 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#pesa"/></svg>
+<section class="portada con-foto completa" id="inicio">
+  <img class="portada-img" src="../_assets/fotos/gimnasio-2.webp" alt="" fetchpriority="high" decoding="async">
+  <span class="portada-velo" aria-hidden="true"></span>
   <div class="dentro">
+    <div class="portada-t">
     <p class="antetitulo">Centro deportivo · Castilla</p>
     <h1>Tu centro deportivo en Castilla</h1>
     <p class="intro">Reserva tus clases desde el móvil y ven cuando te venga bien.</p>
@@ -39,6 +41,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Rafael Herrera 3</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -108,16 +111,9 @@
   <div class="dentro">
     <h2 id="t-sobre">Morales Box</h2>
     <p class="presentacion">Morales Box es un centro deportivo de Castilla. Grupos pequeños, entrenadores que te corrigen y horarios para entrenar antes o después del trabajo.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/gimnasio-3.webp" alt="Morales Box" loading="lazy" decoding="async"><img src="../_assets/fotos/gimnasio-4.webp" alt="Morales Box" loading="lazy" decoding="async"><img src="../_assets/fotos/gimnasio-1.webp" alt="Morales Box" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Clase de prueba gratis</b><span>Reserva en un minuto y ven a conocernos.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Reserva tu plaza</b><span>Te apuntas a cada clase desde el móvil.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Grupos reducidos</b><span>Plazas limitadas para que el entrenador te vea.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elige la clase</b><span>Prueba, pilates, funcional, boxeo…</span></li><li><b>Escoge día y hora</b><span>Ves las plazas libres al momento.</span></li><li><b>Ven a entrenar</b><span>Te llega la confirmación por WhatsApp.</span></li>    </ol>
   </div>
 </section>
 
@@ -165,7 +161,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Morales Box" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="MB" aria-hidden="true"></span><div><b>Morales Box</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -174,6 +170,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"extra": [["clases|qu[e\u00e9] hay|actividades", "Tenemos sala libre, clases dirigidas (pilates, yoga, boxeo, funcional) y entrenamiento personal. \u00bfTe reservo una clase de prueba?"]], "hecho": "\u00a1Vamos! Elige la clase y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Morales Box. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Cuota mensual: 45 \u20ac\nBono 10 clases: 80 \u20ac\nEntrenamiento personal: 35 \u20ac/sesi\u00f3n\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 clases hay?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Clase de prueba"]}, "direccion": "Calle de Rafael Herrera 3, 28036 Madrid", "horario": {"0": [[420, 1320]], "1": [[420, 1320]], "2": [[420, 1320]], "3": [[420, 1320]], "4": [[420, 1320]], "5": [[540, 840]]}, "horario_ejemplo": true, "nombre": "Morales Box", "produccion": false, "reserva": {"cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te interesa", "Pilates"], "horas": {"fin": 22, "ini": 7, "pausa": [15, 16], "sabado": true}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "Te confirmar\u00edamos por WhatsApp. Trae ropa c\u00f3moda y agua.", "titulo": "\u00bfQu\u00e9 quieres probar?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Cuota mensual", "Acceso libre y clases", "45 \u20ac/mes"], ["Bono 10 clases", "Yoga, pilates o boxeo", "80 \u20ac"], ["Entrenamiento personal", "Sesi\u00f3n de 1 hora", "35 \u20ac"]], "telefono": "", "tipo": "gimnasio", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Voy", "\u00a1Genial! Te esperamos a las 19:00."], ["Liberar plaza", "Hecho, plaza liberada. \u00bfTe apunto a la del jueves a la misma hora?"]], "mensajes": [["negocio", "Hola, Sara. Ma\u00f1ana tienes Pilates a las 19:00 en Morales Box. Quedan 2 plazas libres. \u00bfVienes?"]], "texto": "Te recordamos cada clase y, si no puedes venir, liberas la plaza para otro.", "tipo": "chat", "titulo": "Tus clases, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
