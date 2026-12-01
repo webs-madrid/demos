@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
-<link rel="preload" as="image" href="../_assets/fotos/inmobiliaria-2.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.4">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.4"><link rel="preload" as="image" href="../_assets/fotos/inmobiliaria-2.webp"></head>
 <body data-tipo="inmobiliaria" data-tono="profesional" data-carta="lista" data-portada="completa">
-<div class="franja" role="note">Propuesta de diseño para Alegria Madrid. No es su web oficial.</div>
+<div class="franja" role="note"><span>Propuesta de diseño para Alegria Madrid. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -70,7 +70,7 @@
     <div class="utilidad-t">
       <h2 id="t-util">Pisos destacados</h2>
       <p class="sub">Cada vivienda con fotos, plano y visita virtual desde el móvil.</p>
-    </div>
+<p class="al-panel al-panel-util">Así lo manejas tú desde el móvil:<button type="button" class="boton fino" data-abrir-panel>Ver tu panel</button></p>    </div>
     <ul class="pisos">
       <li class="piso">
         <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano1"/></svg><span class="piso-tag">Venta</span></div>
@@ -170,7 +170,7 @@
       <p id="textoOk"></p>
       <p class="sub">Le llamaríamos en el día para concertar la visita.</p>
       <button class="boton fino" type="button" id="otra">Hacer otra</button>
-    </div>
+<p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
@@ -181,7 +181,8 @@
   <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de Alegria Madrid. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Avenida de la Reina Victoria, 28003 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Alegria Madrid", "produccion": false, "reserva": {"corta": "Valorar mi vivienda", "cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2, 2 ba\u00f1os, ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 y terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2, exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.3" defer></script>
-</body>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Alegria Madrid" hidden></div>
+<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de Alegria Madrid. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Avenida de la Reina Victoria, 28003 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "iniciales": "AM", "nombre": "Alegria Madrid", "panel": {"avisos": [{"d": "Cada comprador deja lo que busca; cuando subes un piso que encaja, le llega solo.", "m": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca: 3 dormitorios, 95 m\u00b2, 325.000 \u20ac.", "on": true, "t": "Piso nuevo, a quien lo busca"}, {"d": "El propietario deja su piso y su tel\u00e9fono a cualquier hora; te llega al momento.", "m": "Nueva valoraci\u00f3n: Rafael Ortiz, piso de 3 dormitorios, 92 m\u00b2. Ll\u00e1male hoy.", "on": true, "t": "Valoraci\u00f3n pedida desde la web"}, {"d": "Al d\u00eda siguiente de cada visita. M\u00e1s rese\u00f1as en Google es salir m\u00e1s arriba cuando alguien busca cerca.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "clase": "captacion", "compradores": 9, "cuota": 90, "ejemplo": "Luc\u00eda", "m_piso": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca en {zona}: {que}, {precio}. \u00bfQuiere verlo? Le ense\u00f1amos la visita virtual antes de ir.", "mes": {"calculo": "inmobiliaria", "campos": [["valoraciones", "Propietarios que piden valoraci\u00f3n desde la web al mes", 4, 0, 40, 1], ["firma", "De cada 10 valoraciones, cu\u00e1ntas acaban en encargo", 2, 0, 10, 1], ["comision", "Comisi\u00f3n media por venta (\u20ac)", 6000, 1000, 30000, 500]]}, "pesta\u00f1as": ["Propietarios", "Compradores", "Tu mes"], "piso": {"precio": "325.000 \u20ac", "que": "3 dormitorios, 95 m\u00b2, ascensor"}, "propietarios": [{"cliente": "Rafael Ortiz", "cuando": "Hoy, 10:05", "donde": "{zona}", "que": "Piso de 3 dormitorios, 92 m\u00b2"}, {"cliente": "Mercedes L\u00e1zaro", "cuando": "Ayer, 21:40", "donde": "{zona}", "que": "Bajo con patio, 70 m\u00b2"}], "zona": "Ciudad Universitaria"}, "produccion": false, "reserva": {"corta": "Valorar mi vivienda", "cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2, 2 ba\u00f1os, ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 y terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2, exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.4" defer></script>
+<script src="../_assets/panel.js?v=2026.12.4" defer></script></body>
 </html>
