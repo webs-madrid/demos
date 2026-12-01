@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-6ba8de1246.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-6ba8de1246.webp"></head>
 <body data-tipo="gestoria" data-tono="profesional" data-carta="lista" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Tarancón. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,21 +49,36 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-lista">
-      <li>
+      <li data-i="0">
         <span class="s-n">Autónomos</span>
-<span class="s-p">desde 45 €/mes</span><span class="s-d">Contabilidad, IVA e IRPF</span>      </li>
-      <li>
+        <span class="s-p">desde 45 €/mes</span>
+        <span class="s-d">Contabilidad, IVA e IRPF</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Pedir</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Sociedades</span>
-<span class="s-p">desde 120 €/mes</span><span class="s-d">Contabilidad, impuestos y cuentas anuales</span>      </li>
-      <li>
+        <span class="s-p">desde 120 €/mes</span>
+        <span class="s-d">Contabilidad, impuestos y cuentas anuales</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Pedir</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Declaración de la renta</span>
-<span class="s-p">desde 40 €</span><span class="s-d">Particulares</span>      </li>
-      <li>
+        <span class="s-p">desde 40 €</span>
+        <span class="s-d">Particulares</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Pedir</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Alta de autónomo</span>
-<span class="s-p">gratis</span><span class="s-d">Gratis con la cuota mensual</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Gratis con la cuota mensual</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Pedir</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Herencias y trámites</span>
-<span class="s-p">a presupuesto</span><span class="s-d">Te lo hacemos todo</span>      </li>
+        <span class="s-p">a presupuesto</span>
+        <span class="s-d">Te lo hacemos todo</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Pedir</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
   </div>
@@ -89,6 +106,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Asesoría para autónomos y empresas en Pacífico</h2>
     <p class="presentacion">Tarancón es una gestoría de Pacífico que lleva la contabilidad, los impuestos y los trámites de autónomos, pequeñas empresas y particulares.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Presupuesto al momento</dt><dd>Precios claros según sea autónomo, sociedad o particular.</dd></div><div><dt>Avisos de vencimientos</dt><dd>Le recordamos qué hay que presentar y qué documentos necesitamos antes de cada plazo.</dd></div><div><dt>Alta online</dt><dd>Hágase cliente sin pasar por la oficina.</dd></div>    </dl>
   </div>
@@ -109,7 +127,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Tarancón" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Avenida de la Ciudad de Barcelona 59, 28007 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Pacífico, a 3 min andando; Metro Menéndez Pelayo, a 8 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No le cogemos el teléfono? Le llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo le viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Tarancón use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Vea lo que dicen de nosotros en Google y, si ya nos conoce, cuéntenos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -136,7 +171,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -170,15 +205,30 @@
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Tarancón" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="T" aria-hidden="true"></span><div><b>Tarancón</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbanos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija qué necesita y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Su mensaje (puede cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Tarancón en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="T" aria-hidden="true"></span><b>Tarancón</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Tarancón" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["iva|modelo|303|130|vence|plazo|trimestre", "Los modelos trimestrales (303, 130\u2026) se presentan del 1 al 20 de abril, julio y octubre, y hasta el 30 de enero. Si es cliente, le avisamos antes y los presentamos nosotros."], ["papeles|documentos|qu[e\u00e9] necesito", "Para empezar: su DNI, las facturas emitidas y recibidas del trimestre y, si ya era aut\u00f3nomo, sus \u00faltimas declaraciones. Nos las puede enviar por WhatsApp."]], "hecho": "Perfecto. Elija el servicio y cu\u00e9ntenos su caso aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Taranc\u00f3n. Le doy precios y plazos o le preparo un presupuesto.", "precios": "Aut\u00f3nomos: desde 45 \u20ac/mes\nSociedades: desde 120 \u20ac/mes\nRenta: desde 40 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta para aut\u00f3nomos?", "\u00bfCu\u00e1ndo vence el IVA?", "\u00bfQu\u00e9 horario tienen?", "Pedir presupuesto"]}, "direccion": "Avenida de la Ciudad de Barcelona 59, 28007 Madrid", "horario": {"0": [[540, 840], [960, 1140]], "1": [[540, 840], [960, 1140]], "2": [[540, 840], [960, 1140]], "3": [[540, 840], [960, 1140]], "4": [[540, 840]]}, "horario_ejemplo": true, "iniciales": "T", "nombre": "Taranc\u00f3n", "panel": {"avisos": [{"d": "Diez d\u00edas antes de cada vencimiento, a cada cliente al que le afecta.", "m": "Hola, {cliente}. Le recordamos que el 30 de enero vence el IVA del 4\u00ba trimestre.", "on": true, "t": "Plazos a todos sus clientes"}, {"d": "Si a 5 d\u00edas del plazo falta algo, se le pide solo, con el enlace para mandarlo.", "m": "Hola, {cliente}. Para su IVA nos faltan las facturas de diciembre. M\u00e1ndelas con una foto aqu\u00ed: \u2026", "on": true, "t": "Le falta un papel"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "clase": "documentos", "ejemplo": "Laura", "m_plazo": "Hola, {cliente}. Le recordamos que el {fecha} vence \u00ab{que}\u00bb. M\u00e1ndenos lo que falte desde aqu\u00ed: \u2026", "pesta\u00f1as": ["Documentos", "Plazos"], "pide": {"boton": "Hacer la foto como cliente", "m": "Hola, {cliente}. Para preparar su IVA del trimestre nos faltan las facturas de diciembre. Puede mand\u00e1rnoslas con una foto desde aqu\u00ed: \u2026"}, "plazos": [{"clientes": 38, "fecha": "30 de enero", "que": "IVA y retenciones del 4\u00ba trimestre"}, {"clientes": 38, "fecha": "30 de enero", "que": "Resumen anual del IVA (modelo 390)"}, {"clientes": 112, "fecha": "desde el 2 de abril", "que": "Renta 2025"}], "recibidos": [{"cliente": "Bar Casa Manolo", "cuando": "Hoy, 9:12", "que": "12 facturas de noviembre"}, {"cliente": "Laura G\u00f3mez (aut\u00f3noma)", "cuando": "Hoy, 8:40", "que": "Ticket de gasolina y factura de m\u00f3vil"}, {"cliente": "Reformas Hnos. P\u00e9rez", "cuando": "Ayer, 19:03", "que": "N\u00f3minas firmadas"}], "zona": "Pac\u00edfico"}, "produccion": false, "reserva": {"corta": "Pedir presupuesto", "cta": "Pedir presupuesto", "extra": ["Cu\u00e9ntenos su caso", "Soy aut\u00f3nomo y quiero cambiar de gestor\u00eda"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "La gestor\u00eda le contestar\u00eda con el presupuesto por email o WhatsApp en el d\u00eda.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Aut\u00f3nomos", "Contabilidad, IVA e IRPF", "desde 45 \u20ac/mes"], ["Sociedades", "Contabilidad, impuestos y cuentas anuales", "desde 120 \u20ac/mes"], ["Declaraci\u00f3n de la renta", "Particulares", "desde 40 \u20ac"], ["Alta de aut\u00f3nomo", "Gratis con la cuota mensual", "gratis"], ["Herencias y tr\u00e1mites", "Te lo hacemos todo", "a presupuesto"]], "telefono": "", "tipo": "gestoria", "tono": "profesional", "usted": true, "utilidad": {"botones": [["Enviar facturas", "Gracias, Javier. En cuanto las recibamos le confirmamos el importe antes de presentarlo."], ["Tengo una duda", "Claro, cu\u00e9ntenos. Le responde su asesora en el d\u00eda."]], "mensajes": [["negocio", "Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). \u00bfNos env\u00eda las facturas de este trimestre antes del d\u00eda 15?"]], "texto": "Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.", "tipo": "chat", "titulo": "Le avisamos antes de cada plazo"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["iva|modelo|303|130|vence|plazo|trimestre", "Los modelos trimestrales (303, 130\u2026) se presentan del 1 al 20 de abril, julio y octubre, y hasta el 30 de enero. Si es cliente, le avisamos antes y los presentamos nosotros."], ["papeles|documentos|qu[e\u00e9] necesito", "Para empezar: su DNI, las facturas emitidas y recibidas del trimestre y, si ya era aut\u00f3nomo, sus \u00faltimas declaraciones. Nos las puede enviar por WhatsApp."]], "hecho": "Perfecto. Elija el servicio y cu\u00e9ntenos su caso aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Taranc\u00f3n. Le doy precios y plazos o le preparo un presupuesto.", "precios": "Aut\u00f3nomos: desde 45 \u20ac/mes\nSociedades: desde 120 \u20ac/mes\nRenta: desde 40 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta para aut\u00f3nomos?", "\u00bfCu\u00e1ndo vence el IVA?", "\u00bfQu\u00e9 horario tienen?", "Pedir presupuesto"]}, "direccion": "Avenida de la Ciudad de Barcelona 59, 28007 Madrid", "horario": {"0": [[540, 840], [960, 1140]], "1": [[540, 840], [960, 1140]], "2": [[540, 840], [960, 1140]], "3": [[540, 840], [960, 1140]], "4": [[540, 840]]}, "horario_ejemplo": true, "iniciales": "T", "nombre": "Taranc\u00f3n", "panel": {"avisos": [{"d": "Diez d\u00edas antes de cada vencimiento, a cada cliente al que le afecta.", "m": "Hola, {cliente}. Le recordamos que el 30 de enero vence el IVA del 4\u00ba trimestre.", "on": true, "t": "Plazos a todos sus clientes"}, {"d": "Si a 5 d\u00edas del plazo falta algo, se le pide solo, con el enlace para mandarlo.", "m": "Hola, {cliente}. Para su IVA nos faltan las facturas de diciembre. M\u00e1ndelas con una foto aqu\u00ed: \u2026", "on": true, "t": "Le falta un papel"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "clase": "documentos", "ejemplo": "Laura", "m_plazo": "Hola, {cliente}. Le recordamos que el {fecha} vence \u00ab{que}\u00bb. M\u00e1ndenos lo que falte desde aqu\u00ed: \u2026", "pesta\u00f1as": ["Documentos", "Plazos", "Tu web"], "pide": {"boton": "Hacer la foto como cliente", "m": "Hola, {cliente}. Para preparar su IVA del trimestre nos faltan las facturas de diciembre. Puede mand\u00e1rnoslas con una foto desde aqu\u00ed: \u2026"}, "plazos": [{"clientes": 38, "fecha": "30 de enero", "que": "IVA y retenciones del 4\u00ba trimestre"}, {"clientes": 38, "fecha": "30 de enero", "que": "Resumen anual del IVA (modelo 390)"}, {"clientes": 112, "fecha": "desde el 2 de abril", "que": "Renta 2025"}], "recibidos": [{"cliente": "Bar Casa Manolo", "cuando": "Hoy, 9:12", "que": "12 facturas de noviembre"}, {"cliente": "Laura G\u00f3mez (aut\u00f3noma)", "cuando": "Hoy, 8:40", "que": "Ticket de gasolina y factura de m\u00f3vil"}, {"cliente": "Reformas Hnos. P\u00e9rez", "cuando": "Ayer, 19:03", "que": "N\u00f3minas firmadas"}], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid", "zona": "Pac\u00edfico"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Taranc%C3%B3n%2C%20Avenida%20de%20la%20Ciudad%20de%20Barcelona%2059%2C%2028007%20Madrid", "reserva": {"corta": "Pedir presupuesto", "cta": "Pedir presupuesto", "extra": ["Cu\u00e9ntenos su caso", "Soy aut\u00f3nomo y quiero cambiar de gestor\u00eda"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "La gestor\u00eda le contestar\u00eda con el presupuesto por email o WhatsApp en el d\u00eda.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Aut\u00f3nomos", "Contabilidad, IVA e IRPF", "desde 45 \u20ac/mes"], ["Sociedades", "Contabilidad, impuestos y cuentas anuales", "desde 120 \u20ac/mes"], ["Declaraci\u00f3n de la renta", "Particulares", "desde 40 \u20ac"], ["Alta de aut\u00f3nomo", "Gratis con la cuota mensual", "gratis"], ["Herencias y tr\u00e1mites", "Te lo hacemos todo", "a presupuesto"]], "telefono": "", "tipo": "gestoria", "tono": "profesional", "usted": true, "utilidad": {"botones": [["Enviar facturas", "Gracias, Javier. En cuanto las recibamos le confirmamos el importe antes de presentarlo."], ["Tengo una duda", "Claro, cu\u00e9ntenos. Le responde su asesora en el d\u00eda."]], "mensajes": [["negocio", "Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). \u00bfNos env\u00eda las facturas de este trimestre antes del d\u00eda 15?"]], "texto": "Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.", "tipo": "chat", "titulo": "Le avisamos antes de cada plazo"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
