@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="../_assets/fotos/gimnasio-2.webp"></head>
-<body data-tipo="gimnasio" data-tono="cercano" data-carta="fichas" data-portada="completa">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-2643dd676d.webp"></head>
+<body data-tipo="gimnasio" data-tono="cercano" data-carta="fichas" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para City Fit. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -30,8 +32,7 @@
 
 <main>
 <section class="portada" id="inicio">
-  <img class="portada-img" src="../_assets/fotos/gimnasio-2.webp" alt="" fetchpriority="high" decoding="async">
-  <span class="portada-velo" aria-hidden="true"></span>
+  <div class="portada-rotulo"><img src="rotulo-2643dd676d.webp" alt="Rótulo con el nombre de City Fit" width="864" height="1080" fetchpriority="high" decoding="async"></div>
   <div class="portada-t">
     <h1 class="nombre talla-xl">City Fit</h1>
     <p class="portada-sub">Centro deportivo en Goya<br><span>Calle del General Pardiñas 48</span></p>
@@ -48,18 +49,30 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-fichas">
-      <li>
+      <li data-i="0">
         <span class="s-n">Clase de prueba</span>
-<span class="s-p">gratis</span><span class="s-d">Sin compromiso</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Sin compromiso</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Cuota mensual</span>
-<span class="s-p">45 €/mes</span><span class="s-d">Acceso libre y clases</span>      </li>
-      <li>
+        <span class="s-p">45 €/mes</span>
+        <span class="s-d">Acceso libre y clases</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Bono 10 clases</span>
-<span class="s-p">80 €</span><span class="s-d">Yoga, pilates o boxeo</span>      </li>
-      <li>
+        <span class="s-p">80 €</span>
+        <span class="s-d">Yoga, pilates o boxeo</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Entrenamiento personal</span>
-<span class="s-p">35 €</span><span class="s-d">Sesión de 1 hora</span>      </li>
+        <span class="s-p">35 €</span>
+        <span class="s-d">Sesión de 1 hora</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reserva tu clase de prueba</a>
   </div>
@@ -87,8 +100,8 @@
   <div class="dentro">
     <h2 id="t-sobre">Ven a probar: la primera clase es gratis</h2>
     <p class="presentacion">En City Fit no hace falta ser deportista: empiezas con una clase de prueba y te recomendamos el plan que encaja contigo.</p>
-    <div class="galeria"><img src="../_assets/fotos/gimnasio-3.webp" alt="City Fit" loading="lazy" decoding="async"><img src="../_assets/fotos/gimnasio-4.webp" alt="City Fit" loading="lazy" decoding="async"><img src="../_assets/fotos/gimnasio-1.webp" alt="City Fit" loading="lazy" decoding="async"></div>
-<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
+    <dl class="ventajas">
 <div><dt>Clase de prueba gratis</dt><dd>Reserva en un minuto y ven a conocernos.</dd></div><div><dt>Reserva tu plaza</dt><dd>Te apuntas a cada clase desde el móvil.</dd></div><div><dt>Grupos reducidos</dt><dd>Plazas limitadas para que el entrenador te vea.</dd></div>    </dl>
   </div>
 </section>
@@ -108,7 +121,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid&amp;z=16&amp;output=embed" title="Mapa de City Fit" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle del General Pardiñas 48, 28001 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Lista, a 4 min andando; Metro Goya, a 7 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No te cogemos el teléfono? Te llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo te viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que City Fit use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Mira lo que dicen de nosotros en Google y, si ya has venido, cuéntanos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -135,7 +165,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Clase de prueba</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -170,20 +200,35 @@
       <p class="sello">Clase reservada</p>
       <p id="textoOk"></p>
       <p class="sub">Te confirmaríamos por WhatsApp. Trae ropa cómoda y agua.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de City Fit" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="CF" aria-hidden="true"></span><div><b>City Fit</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbenos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige qué necesitas y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Tu mensaje (puedes cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe City Fit en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="CF" aria-hidden="true"></span><b>City Fit</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de City Fit" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["clases|qu[e\u00e9] hay|actividades", "Tenemos sala libre, clases dirigidas (pilates, yoga, boxeo, funcional) y entrenamiento personal. \u00bfTe reservo una clase de prueba?"]], "hecho": "\u00a1Vamos! Elige la clase y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de City Fit. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Cuota mensual: 45 \u20ac\nBono 10 clases: 80 \u20ac\nEntrenamiento personal: 35 \u20ac/sesi\u00f3n\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 clases hay?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Clase de prueba"]}, "direccion": "Calle del General Pardi\u00f1as 48, 28001 Madrid", "horario": {"0": [[420, 1320]], "1": [[420, 1320]], "2": [[420, 1320]], "3": [[420, 1320]], "4": [[420, 1320]], "5": [[540, 840]]}, "horario_ejemplo": true, "iniciales": "CF", "nombre": "City Fit", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes clase en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la clase"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Cuando un socio lleva 3 semanas sin venir (antes de que se d\u00e9 de baja).", "m": "\u00a1Hola, {cliente}! Hace 3 semanas que no te vemos por {nombre}. Esta semana hay Pilates a las 10:00 y Spinning a las 19:00. \u00bfTe apunto?", "on": true, "t": "Te echamos de menos"}], "citas": [["9:00", "Spinning", "11/12 plazas"], ["10:00", "Pilates", "8/10 plazas"], ["18:00", "", ""], ["19:00", "Yoga", "9/12 plazas"], ["20:00", "Boxeo", "10/14 plazas"]], "clase": "agenda", "ejemplo": "Sara", "extra": null, "foto": null, "grupos": true, "hueco": {"espera": 3, "hora": "18:00", "m": "\u00a1Hay sitio! Se ha liberado una plaza en Cross training hoy a las 18:00 en {nombre}. Contesta S\u00cd y es tuya.", "motivo": "Cross training (lleno): alguien se ha borrado y queda una plaza", "quien": "Lorena"}, "pesta\u00f1as": ["Clases", "Avisos solos"], "vuelve": {"aviso": "Te echamos de menos", "cliente": "Sara", "cuando": "Cuando un socio lleva 3 semanas sin venir (antes de que se d\u00e9 de baja).", "m": "\u00a1Hola, {cliente}! Hace 3 semanas que no te vemos por {nombre}. Esta semana hay Pilates a las 10:00 y Spinning a las 19:00. \u00bfTe apunto?", "n": 31, "titulo": "socios llevan 3 semanas sin venir"}, "zona": "Goya"}, "produccion": false, "reserva": {"corta": "Clase de prueba", "cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te interesa", "Pilates"], "horas": {"fin": 22, "ini": 7, "pausa": [15, 16], "sabado": true}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "Te confirmar\u00edamos por WhatsApp. Trae ropa c\u00f3moda y agua.", "titulo": "\u00bfQu\u00e9 quieres probar?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Cuota mensual", "Acceso libre y clases", "45 \u20ac/mes"], ["Bono 10 clases", "Yoga, pilates o boxeo", "80 \u20ac"], ["Entrenamiento personal", "Sesi\u00f3n de 1 hora", "35 \u20ac"]], "telefono": "", "tipo": "gimnasio", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Voy", "\u00a1Genial! Te esperamos a las 19:00."], ["Liberar plaza", "Hecho, plaza liberada. \u00bfTe apunto a la del jueves a la misma hora?"]], "mensajes": [["negocio", "Hola, Sara. Ma\u00f1ana tienes Pilates a las 19:00 en City Fit. Quedan 2 plazas libres. \u00bfVienes?"]], "texto": "Te recordamos cada clase y, si no puedes venir, liberas la plaza para otro.", "tipo": "chat", "titulo": "Tus clases, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["clases|qu[e\u00e9] hay|actividades", "Tenemos sala libre, clases dirigidas (pilates, yoga, boxeo, funcional) y entrenamiento personal. \u00bfTe reservo una clase de prueba?"]], "hecho": "\u00a1Vamos! Elige la clase y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de City Fit. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Cuota mensual: 45 \u20ac\nBono 10 clases: 80 \u20ac\nEntrenamiento personal: 35 \u20ac/sesi\u00f3n\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 clases hay?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Clase de prueba"]}, "direccion": "Calle del General Pardi\u00f1as 48, 28001 Madrid", "horario": {"0": [[420, 1320]], "1": [[420, 1320]], "2": [[420, 1320]], "3": [[420, 1320]], "4": [[420, 1320]], "5": [[540, 840]]}, "horario_ejemplo": true, "iniciales": "CF", "nombre": "City Fit", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes clase en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la clase"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Cuando un socio lleva 3 semanas sin venir (antes de que se d\u00e9 de baja).", "m": "\u00a1Hola, {cliente}! Hace 3 semanas que no te vemos por {nombre}. Esta semana hay Pilates a las 10:00 y Spinning a las 19:00. \u00bfTe apunto?", "on": true, "t": "Te echamos de menos"}], "citas": [["9:00", "Spinning", "11/12 plazas"], ["10:00", "Pilates", "8/10 plazas"], ["18:00", "", ""], ["19:00", "Yoga", "9/12 plazas"], ["20:00", "Boxeo", "10/14 plazas"]], "clase": "agenda", "ejemplo": "Sara", "extra": null, "foto": null, "grupos": true, "hueco": {"espera": 3, "hora": "18:00", "m": "\u00a1Hay sitio! Se ha liberado una plaza en Cross training hoy a las 18:00 en {nombre}. Contesta S\u00cd y es tuya.", "motivo": "Cross training (lleno): alguien se ha borrado y queda una plaza", "quien": "Lorena"}, "pesta\u00f1as": ["Clases", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid", "vuelve": {"aviso": "Te echamos de menos", "cliente": "Sara", "cuando": "Cuando un socio lleva 3 semanas sin venir (antes de que se d\u00e9 de baja).", "m": "\u00a1Hola, {cliente}! Hace 3 semanas que no te vemos por {nombre}. Esta semana hay Pilates a las 10:00 y Spinning a las 19:00. \u00bfTe apunto?", "n": 31, "titulo": "socios llevan 3 semanas sin venir"}, "zona": "Goya"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=City%20Fit%2C%20Calle%20del%20General%20Pardi%C3%B1as%2048%2C%2028001%20Madrid", "reserva": {"corta": "Clase de prueba", "cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te interesa", "Pilates"], "horas": {"fin": 22, "ini": 7, "pausa": [15, 16], "sabado": true}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "Te confirmar\u00edamos por WhatsApp. Trae ropa c\u00f3moda y agua.", "titulo": "\u00bfQu\u00e9 quieres probar?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Cuota mensual", "Acceso libre y clases", "45 \u20ac/mes"], ["Bono 10 clases", "Yoga, pilates o boxeo", "80 \u20ac"], ["Entrenamiento personal", "Sesi\u00f3n de 1 hora", "35 \u20ac"]], "telefono": "", "tipo": "gimnasio", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Voy", "\u00a1Genial! Te esperamos a las 19:00."], ["Liberar plaza", "Hecho, plaza liberada. \u00bfTe apunto a la del jueves a la misma hora?"]], "mensajes": [["negocio", "Hola, Sara. Ma\u00f1ana tienes Pilates a las 19:00 en City Fit. Quedan 2 plazas libres. \u00bfVienes?"]], "texto": "Te recordamos cada clase y, si no puedes venir, liberas la plaza para otro.", "tipo": "chat", "titulo": "Tus clases, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
