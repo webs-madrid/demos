@@ -19,25 +19,81 @@
 
   /* ---------------------------------------------------------------- abierto hoy */
   (function abiertoHoy() {
-    const li = $("abiertoHoy");
-    if (!li || D.horario_ejemplo || !Object.keys(D.horario).length) return;
+    const el = $("abiertoHoy");
+    if (!el || D.horario_ejemplo || !Object.keys(D.horario).length) return;
     const {dia, min} = ahoraMadrid();
     const hoy = franjas(dia), ahora = hoy.find(([a, b]) => a <= min && min < b);
     let txt;
-    if (ahora) txt = `Abierto ahora · hasta las ${hhmm(ahora[1])}`;
+    if (ahora) txt = `Abierto ahora, hasta las ${hhmm(ahora[1])}`;
     else {
       const luego = hoy.find(([a]) => a > min);
-      if (luego) txt = `Hoy abre a las ${hhmm(luego[0])}`;
+      if (luego) txt = `Cerrado ahora. Hoy abre a las ${hhmm(luego[0])}`;
       else for (let i = 1; i <= 7 && !txt; i++) {
         const f = franjas((dia + i) % 7);
-        if (f.length) txt = `Abre ${i === 1 ? "mañana" : "el " + DIAS[(dia + i) % 7]} a las ${hhmm(f[0][0])}`;
+        if (f.length) txt = `Cerrado ahora. Abre ${i === 1 ? "mañana" : "el " + DIAS[(dia + i) % 7]} a las ${hhmm(f[0][0])}`;
       }
     }
     if (!txt) return;
-    li.querySelector("span").textContent = txt;
-    li.classList.toggle("abierto", !!ahora);
-    li.hidden = false;
+    el.querySelector(".abierto-t").textContent = txt;
+    el.classList.toggle("si", !!ahora);
+    el.hidden = false;
   })();
+
+  /* ---------------------------------------------------------------- el nombre de la portada: ninguna palabra se parte */
+  const h1 = document.querySelector(".portada .nombre");
+  function ajustarNombre() {
+    if (!h1) return;
+    h1.style.fontSize = ""; h1.style.overflowWrap = "normal";
+    let t = parseFloat(getComputedStyle(h1).fontSize);
+    while (h1.scrollWidth > h1.clientWidth + 1 && t > 22) { t *= 0.94; h1.style.fontSize = `${t}px`; }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajustarNombre);
+  window.addEventListener("resize", ajustarNombre);
+
+  /* ---------------------------------------------------------------- cabecera: en el móvil aparece al pasar la portada */
+  const cab = document.querySelector(".cab"), port = document.querySelector(".portada");
+  if (cab && port) {
+    const ver = () => cab.classList.toggle("ver", window.scrollY > port.offsetHeight - 60);
+    window.addEventListener("scroll", ver, {passive: true});
+    ver();
+  }
+
+  /* ---------------------------------------------------------------- hoja de reserva */
+  const hoja = $("reserva");
+  let antes = null;
+  function abrirHoja() {
+    if (!hoja || !hoja.hidden) return;
+    antes = document.activeElement;
+    hoja.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    abrir(false);
+    const panel = hoja.querySelector(".hoja-panel"); panel.scrollTop = 0; panel.focus({preventScroll: true});
+  }
+  function cerrarHoja() {
+    if (!hoja || hoja.hidden) return;
+    hoja.hidden = true;
+    document.documentElement.style.overflow = "";
+    if (antes && antes.focus) antes.focus({preventScroll: true});
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-abrir-reserva]");
+    if (a) { e.preventDefault(); abrirHoja(); return; }
+    const c = e.target.closest("[data-cerrar-reserva]");
+    if (c) {
+      cerrarHoja();
+      const destino = c.getAttribute("href");
+      if (destino && destino.startsWith("#")) {
+        e.preventDefault();
+        const el = document.querySelector(destino);
+        if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({behavior: "smooth", block: "center"}); }
+      }
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (hoja && !hoja.hidden) cerrarHoja(); else if (!$("asisPanel").hidden) abrir(false);
+  });
+  if (location.hash === "#reserva") setTimeout(abrirHoja, 0);
 
   /* ---------------------------------------------------------------- reserva */
   const R = D.reserva || {}, CITA = R.modo !== "presupuesto";
@@ -68,11 +124,9 @@
         || (st.d === null ? "" : `<p class="resumen">${UD ? "Ese día ya no quedan horas: elija otro." : "Ese día ya no quedan horas: elige otro."}</p>`);
       $("bloqueDia").hidden = st.s === null;
       $("bloqueDatos").hidden = st.h === null;
-      $("pasoDatos").textContent = "Paso 3";
-      if (st.h !== null) $("resumen").textContent = `${D.servicios[st.s][0]} · ${ds[st.d].toLocaleDateString("es-ES", {weekday: "long", day: "numeric", month: "long"})} a las ${hhmm(st.h)}`;
+      if (st.h !== null) $("resumen").textContent = `${D.servicios[st.s][0]}, ${ds[st.d].toLocaleDateString("es-ES", {weekday: "long", day: "numeric", month: "long"})} a las ${hhmm(st.h)}`;
     } else {
       $("bloqueDatos").hidden = st.s === null;
-      $("pasoDatos").textContent = "Paso 2";
       if (st.s !== null) $("resumen").textContent = D.servicios[st.s][0];
     }
     $("confirmar").disabled = !listo();
@@ -88,7 +142,7 @@
     if (b.dataset.h !== undefined) st.h = +b.dataset.h;
     pintar();
     const sig = b.dataset.s !== undefined ? (CITA ? $("bloqueDia") : $("bloqueDatos")) : b.dataset.h !== undefined ? $("bloqueDatos") : null;
-    if (sig) sig.scrollIntoView({behavior: "smooth", block: "nearest"});
+    if (sig) setTimeout(() => sig.scrollIntoView({behavior: "smooth", block: "nearest"}), 30);
   });
   ["fNombre", "fTel", "fExtra", "fOk"].forEach(id => $(id) && $(id).addEventListener("input", pintar));
   $("fOk") && $("fOk").addEventListener("change", pintar);
@@ -108,7 +162,7 @@
     }
     $("textoOk").textContent = texto;
     $("flujo").hidden = true; $("hecho").hidden = false;
-    $("hecho").scrollIntoView({behavior: "smooth", block: "center"});
+    hoja.querySelector(".hoja-panel").scrollTop = 0;
   });
   $("otra").addEventListener("click", () => { st.s = st.d = st.h = null; $("flujo").hidden = false; $("hecho").hidden = true; pintar(); });
   pintar();
@@ -173,20 +227,15 @@
   function preguntar(q) {
     decir(q, "yo");
     const [r, ancla] = responder(q);
-    setTimeout(() => { decir(r, "ellos"); if (ancla) setTimeout(() => { abrir(false); document.querySelector(ancla).scrollIntoView({behavior: "smooth"}); }, 1100); }, 450);
+    setTimeout(() => { decir(r, "ellos"); if (ancla) setTimeout(abrirHoja, 1100); }, 450);
   }
   $("asisRap").innerHTML = (A.rapidas || []).map(r => `<button type="button">${esc(r)}</button>`).join("");
   $("asisRap").addEventListener("click", e => { const b = e.target.closest("button"); if (b) preguntar(b.textContent); });
   $("asisForm").addEventListener("submit", e => { e.preventDefault(); const v = $("asisTxt").value.trim(); if (v) { preguntar(v); $("asisTxt").value = ""; } });
   function abrir(si) {
-    $("asisPanel").hidden = !si; $("asisAbrir").hidden = si; $("asisAbrir").setAttribute("aria-expanded", si);
+    $("asisPanel").hidden = !si; $("asisAbrir").setAttribute("aria-expanded", si);
     if (si && !msgs.childElementCount) decir(A.hola || tu(`¡Hola! Soy el asistente de ${D.nombre}. ¿En qué te ayudo?`, `Hola, soy el asistente de ${D.nombre}. ¿En qué le puedo ayudar?`), "ellos");
   }
-  $("asisAbrir").addEventListener("click", () => abrir(true));
+  $("asisAbrir").addEventListener("click", () => abrir($("asisPanel").hidden));
   $("asisCerrar").addEventListener("click", () => abrir(false));
-  // El botón del asistente no tapa la portada: aparece cuando se ha bajado más de media portada
-  const portada = document.querySelector(".portada");
-  const mostrarBoton = () => $("asisAbrir").classList.toggle("escondido", !!portada && window.scrollY < portada.offsetHeight * 0.55);
-  window.addEventListener("scroll", mostrarBoton, {passive: true});
-  mostrarBoton();
 })();
