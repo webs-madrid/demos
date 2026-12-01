@@ -103,7 +103,7 @@
     const out = [], hoy = new Date();
     for (let i = 0; out.length < 8 && i < 21; i++) {
       const d = new Date(hoy); d.setDate(hoy.getDate() + i);
-      if (franjas(d.getDay()).length) out.push(d);
+      if (horas(d).some((m, j) => !ocupada(d, j))) out.push(d);   // solo días con alguna hora libre (hoy, si aún queda)
     }
     return out;
   }
@@ -112,7 +112,9 @@
     for (const [a, b] of franjas(d.getDay())) for (let m = Math.ceil(a / 30) * 30; m + 30 <= b; m += 30) if (!esHoy || m > min + 60) out.push(m);
     return out;
   }
-  const ocupada = (i, j) => ((i * 7 + j * 3) % 5 === 0);   // siempre las mismas: parece una agenda de verdad
+  // Demo: algunas horas salen ocupadas (siempre las mismas de cada día) para que parezca una agenda con citas.
+  // En la web real no hay agenda detrás: todas las horas de apertura se pueden pedir y el negocio confirma.
+  const ocupada = (d, j) => !D.produccion && ((d.getDate() * 7 + j * 3) % 5 === 0);
   function pintar() {
     $("opsServicio").innerHTML = D.servicios.map(([n, d, p], i) =>
       `<button class="op${st.s === i ? " on" : ""}" type="button" data-s="${i}" aria-pressed="${st.s === i}"><span>${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</span>${precio(p)}</button>`).join("");
@@ -120,7 +122,7 @@
       const ds = dias();
       $("opsDia").innerHTML = ds.map((d, i) => `<button class="op dia${st.d === i ? " on" : ""}" type="button" data-d="${i}"><small>${d.toDateString() === new Date().toDateString() ? "hoy" : CORTOS[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");
       const hs = st.d === null ? [] : horas(ds[st.d]);
-      $("opsHora").innerHTML = hs.map((m, j) => `<button class="op hora${st.h === m ? " on" : ""}" type="button" data-h="${m}" ${ocupada(st.d, j) ? `disabled aria-label="${hhmm(m)}, ocupada"` : ""}>${hhmm(m)}</button>`).join("")
+      $("opsHora").innerHTML = hs.map((m, j) => `<button class="op hora${st.h === m ? " on" : ""}" type="button" data-h="${m}" ${ocupada(ds[st.d], j) ? `disabled aria-label="${hhmm(m)}, ocupada"` : ""}>${hhmm(m)}</button>`).join("")
         || (st.d === null ? "" : `<p class="resumen">${UD ? "Ese día ya no quedan horas: elija otro." : "Ese día ya no quedan horas: elige otro."}</p>`);
       $("bloqueDia").hidden = st.s === null;
       $("bloqueDatos").hidden = st.h === null;
