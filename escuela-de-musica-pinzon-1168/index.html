@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#6d28d9}</style>
 </head>
 <body data-tono="cercano" data-tipo="academia">
@@ -25,9 +25,11 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#libro"/></svg>
+<section class="portada con-foto completa" id="inicio">
+  <img class="portada-img" src="../_assets/fotos/academia-1.webp" alt="" fetchpriority="high" decoding="async">
+  <span class="portada-velo" aria-hidden="true"></span>
   <div class="dentro">
+    <div class="portada-t">
     <p class="antetitulo">Academia · Vista Alegre</p>
     <h1>Clases que se notan</h1>
     <p class="intro">Grupos reducidos y clases particulares en Vista Alegre. Reserva tu clase de prueba gratis.</p>
@@ -39,6 +41,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle del Pinzón 23</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -109,16 +112,9 @@
   <div class="dentro">
     <h2 id="t-sobre">Escuela de Música Pinzón</h2>
     <p class="presentacion">En Escuela de Música Pinzón empezamos con una prueba de nivel gratuita y te recomendamos el grupo y el horario que mejor encajan contigo.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/academia-2.webp" alt="Escuela de Música Pinzón" loading="lazy" decoding="async"><img src="../_assets/fotos/academia-3.webp" alt="Escuela de Música Pinzón" loading="lazy" decoding="async"><img src="../_assets/fotos/academia-4.webp" alt="Escuela de Música Pinzón" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Clase de prueba gratis</b><span>Ven a una clase antes de apuntarte.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Grupos reducidos</b><span>Pocos alumnos por aula para que nadie se quede atrás.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Familias informadas</b><span>Os contamos por WhatsApp cómo va cada alumno.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elige qué te interesa</b><span>Idiomas, refuerzo o exámenes.</span></li><li><b>Reserva tu clase de prueba</b><span>Día y hora, en un minuto.</span></li><li><b>Ven a conocernos</b><span>Te llega la confirmación por WhatsApp.</span></li>    </ol>
   </div>
 </section>
 
@@ -166,7 +162,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Escuela de Música Pinzón" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="EM" aria-hidden="true"></span><div><b>Escuela de Música Pinzón</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -175,6 +171,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"extra": [["nivel|prueba de nivel", "Hacemos una prueba de nivel gratis en la clase de prueba y te ponemos en el grupo que te toca."]], "hecho": "\u00a1Genial! Elige la clase de prueba y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Escuela de M\u00fasica Pinz\u00f3n. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Ingl\u00e9s adultos: 85 \u20ac/mes\nRefuerzo Primaria/ESO: 70 \u20ac/mes\nEx\u00e1menes oficiales: 95 \u20ac/mes\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 horarios hay?", "\u00bfD\u00f3nde est\u00e1is?", "Clase de prueba"]}, "direccion": "Calle del Pinz\u00f3n 23, 28025 Madrid", "horario": {"0": [[600, 840], [960, 1260]], "1": [[600, 840], [960, 1260]], "2": [[600, 840], [960, 1260]], "3": [[600, 840], [960, 1260]], "4": [[600, 840], [960, 1260]]}, "horario_ejemplo": true, "nombre": "Escuela de M\u00fasica Pinz\u00f3n", "produccion": false, "reserva": {"cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora de tu clase de prueba", "extra": ["Curso o nivel", "3\u00ba ESO / B2"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "La academia te confirmar\u00eda por WhatsApp y te dir\u00eda qu\u00e9 traer.", "titulo": "\u00bfQu\u00e9 te interesa?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Ingl\u00e9s adultos", "2 h a la semana", "85 \u20ac/mes"], ["Refuerzo Primaria / ESO", "Grupos reducidos", "70 \u20ac/mes"], ["Ex\u00e1menes oficiales", "B1, B2, C1", "95 \u20ac/mes"], ["Clases particulares", "A tu ritmo", "25 \u20ac/h"]], "telefono": "914 65 56 19", "tipo": "academia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["All\u00ed estaremos", "\u00a1Genial! Que traiga un cuaderno; el resto lo ponemos nosotros."], ["Cambiar d\u00eda", "Claro: tambi\u00e9n podemos el jueves a las 18:00. \u00bfOs viene bien?"]], "mensajes": [["negocio", "Hola, Elena. Ma\u00f1ana a las 17:30 es la clase de prueba de Hugo en Escuela de M\u00fasica Pinz\u00f3n. \u00bfOs esperamos?"]], "texto": "Recordatorios de clase y avisos de c\u00f3mo va cada alumno, por WhatsApp.", "tipo": "chat", "titulo": "Familias al d\u00eda"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
