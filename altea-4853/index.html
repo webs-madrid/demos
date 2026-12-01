@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#1d3557}</style>
 </head>
 <body data-tono="profesional" data-tipo="inmobiliaria" data-oscuro>
@@ -25,9 +25,11 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#casa"/></svg>
+<section class="portada con-foto completa" id="inicio">
+  <img class="portada-img" src="../_assets/fotos/inmobiliaria-3.webp" alt="" fetchpriority="high" decoding="async">
+  <span class="portada-velo" aria-hidden="true"></span>
   <div class="dentro">
+    <div class="portada-t">
     <p class="antetitulo">Inmobiliaria · Niño Jesús</p>
     <h1>Compre, venda o alquile en Niño Jesús</h1>
     <p class="intro">Compra, venta y alquiler de viviendas en Niño Jesús. Valoramos su piso gratis y sin compromiso.</p>
@@ -39,6 +41,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle del Doctor Esquerdo</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -109,16 +112,9 @@
   <div class="dentro">
     <h2 id="t-sobre">Altea</h2>
     <p class="presentacion">Altea es una inmobiliaria de Niño Jesús. Le acompañamos en la compra, la venta o el alquiler de su vivienda, desde la primera visita hasta la firma.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/inmobiliaria-4.webp" alt="Altea" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-1.webp" alt="Altea" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-2.webp" alt="Altea" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Valoración gratis</b><span>Le decimos cuánto vale su vivienda con datos de ventas reales del barrio.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Visitas virtuales</b><span>Los compradores recorren el piso desde el móvil antes de ir a verlo.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Una persona de contacto</b><span>La misma de principio a fin, también por WhatsApp.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Cuéntenos qué necesita</b><span>Vender, alquilar o encontrar casa.</span></li><li><b>Le visitamos</b><span>Vemos la vivienda y le damos un precio realista.</span></li><li><b>Nos ocupamos del resto</b><span>Fotos, visitas, papeles y firma.</span></li>    </ol>
   </div>
 </section>
 
@@ -166,7 +162,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Altea" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="A" aria-hidden="true"></span><div><b>Altea</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -175,6 +171,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de Altea. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Calle del Doctor Esquerdo, 28007 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Altea", "produccion": false, "reserva": {"cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2 \u00b7 2 ba\u00f1os \u00b7 ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 \u00b7 terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2 \u00b7 exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
