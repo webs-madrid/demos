@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gala · Propuesta de web</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Propuesta de diseño de web para Gala.">
+<meta name="theme-color" content="#b45309">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23b45309%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<style>:root{--acento:#b45309}</style>
+</head>
+<body data-tono="cercano" data-tipo="autoescuela">
+<div class="franja" role="note">Propuesta de diseño para Gala. No es su web oficial.</div>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Gala, inicio">
+<span class="mono" data-ini="G" aria-hidden="true"></span>    <span class="marca-t"><b>Gala</b><small>Autoescuela · Peñagrande</small></span>
+  </a>
+  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%2C%20Plaza%20de%20la%20Carolina%2C%2028035%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#volante"/></svg>
+  <div class="dentro">
+    <p class="antetitulo">Autoescuela · Peñagrande</p>
+    <h1>Sácate el carné en Peñagrande</h1>
+    <p class="intro">Permiso de coche y de moto en Peñagrande. Reserva tus prácticas cuando te venga bien.</p>
+    <div class="acciones">
+      <a class="boton" href="#reserva">Matricúlate o reserva clase</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%2C%20Plaza%20de%20la%20Carolina%2C%2028035%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+    </div>
+    <ul class="rapidos">
+      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
+      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Plaza de la Carolina</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
+  <div class="dentro">
+    <h2 id="t-util">Tus prácticas, en tu WhatsApp</h2>
+    <p class="sub">Te recordamos cada práctica y la cambias con un toque si te surge algo.</p>
+    <div class="chat" id="chatUtil" aria-live="polite">
+      <div class="chat-cab"><span class="mono peque" data-ini="G" aria-hidden="true"></span><div><b>Gala</b><small>WhatsApp</small></div></div>
+      <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Iván. Mañana a las 9:00 tienes práctica en Gala. ¿Todo bien?</div>      </div>
+      <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar hora</button>      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="servicios">
+      <li><span class="s-n">Matrícula permiso B<small>Teórico online incluido</small></span><span class="s-p">150 €</span></li>
+      <li><span class="s-n">Clase práctica<small>45 minutos</small></span><span class="s-p">35 €</span></li>
+      <li><span class="s-n">Pack 10 prácticas<small>Ahorra 20 €</small></span><span class="s-p">330 €</span></li>
+      <li><span class="s-n">Permiso A2 (moto)<small>Matrícula y prácticas</small></span><span class="s-p">desde 350 €</span></li>
+      <li><span class="s-n">Curso intensivo teórico<small>Aprueba en 2 semanas</small></span><span class="s-p">120 €</span></li>
+    </ul>
+<p class="nota">Precios orientativos de ejemplo.</p>  </div>
+</section>
+
+<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
+  <div class="dentro">
+    <h2 id="t-res">Matricúlate o reserva clase</h2>
+    <p class="sub">Elige servicio, día y hora. Te confirmamos por WhatsApp.</p>
+    <div class="tarjeta-res" id="flujo">
+      <p class="paso">Paso 1</p>
+      <h3>¿Qué quieres sacarte?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <p class="paso">Paso 2</p>
+        <h3>Día y hora (prácticas o visita)</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <p class="paso" id="pasoDatos">Último paso</p>
+        <h3>Tus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Permiso que quieres sacar<input id="fExtra" placeholder="B (coche)"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Gala use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Matricúlate o reserva clase</button>
+      </div>
+    </div>
+    <div class="tarjeta-res hecho" id="hecho" hidden>
+      <p class="sello">¡Reserva hecha!</p>
+      <p id="textoOk"></p>
+      <p class="sub">La autoescuela te confirmaría por WhatsApp y te mandaría el acceso al teórico.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="dentro">
+    <h2 id="t-sobre">Gala</h2>
+    <p class="presentacion">Gala es una autoescuela de Peñagrande. Preparas el teórico online a tu ritmo y reservas las prácticas desde el móvil, con el mismo profesor de principio a fin.</p>
+    <ul class="ventajas">
+<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Matrícula online</b><span>Te apuntas sin pasar por la oficina.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Prácticas desde el móvil</b><span>Reservas tu hueco con tu profesor.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Precios claros</b><span>Matrícula, prácticas y tasas, sin sorpresas.</span></div></li>    </ul>
+  </div>
+</section>
+
+<section class="bloque pasos" aria-labelledby="t-pasos">
+  <div class="dentro">
+    <h2 id="t-pasos">Así de fácil</h2>
+    <ol class="lista-pasos">
+<li><b>Elige tu permiso</b><span>Coche, moto o un pack de prácticas.</span></li><li><b>Reserva día y hora</b><span>Ves los huecos libres al momento.</span></li><li><b>A conducir</b><span>Te llega la confirmación por WhatsApp.</span></li>    </ol>
+  </div>
+</section>
+
+<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+  <div class="dentro">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+<details><summary>¿Cuántas prácticas necesito?</summary><p>Depende de cada alumno; la media está entre 15 y 25. Tu profesor te dice cómo vas.</p></details><details><summary>¿El teórico es online?</summary><p>Sí, con test como los de la DGT, desde el móvil o el ordenador.</p></details><details><summary>¿Cuándo me presento al examen?</summary><p>Cuando vas preparado y según las fechas de la DGT. Te avisamos con tiempo.</p></details><details><summary>¿Puedo pagar las prácticas sueltas?</summary><p>Sí, sueltas o en packs con descuento.</p></details>    </div>
+  </div>
+</section>
+
+<section class="bloque donde" id="donde" aria-labelledby="t-donde">
+  <div class="dentro">
+    <h2 id="t-donde">Dónde estamos</h2>
+    <div class="donde-grid">
+      <div class="tarjeta">
+        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Plaza de la Carolina, 28035 Madrid</span></p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%2C%20Plaza%20de%20la%20Carolina%2C%2028035%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="tarjeta">
+        <h3>Horario <small>(de ejemplo)</small></h3>
+        <table class="horario" id="tablaHorario">
+<tr><th scope="row">Lunes a viernes</th><td><span class="fr">10:00–14:00</span><span class="fr">16:30–21:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="dentro">
+    <p class="pie-nombre">Gala</p>
+    <p>Plaza de la Carolina · Fuencarral-El Pardo, Madrid</p>
+    <div class="legal">
+      <details id="aviso-legal"><summary>Aviso legal</summary>
+<p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
+      <details id="privacidad"><summary>Privacidad</summary>
+        <p>Los datos que nos envíes solo se usan para gestionar tu cita o tu solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puedes pedir verlos, corregirlos o borrarlos cuando quieras: basta con escribirnos. Responsable: Gala.</p>
+      </details>
+      <details id="cookies"><summary>Cookies</summary>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+      </details>
+    </div>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Gala." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+  </div>
+</footer>
+
+<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Gala" hidden>
+  <div class="asis-cab"><span class="mono peque" data-ini="G" aria-hidden="true"></span><div><b>Gala</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["cu[a\u00e1]ntas pr[a\u00e1]cticas|necesito", "Depende de cada alumno: la media est\u00e1 entre 15 y 25 pr\u00e1cticas. En la primera clase el profe te dice c\u00f3mo vas."], ["examen|te[o\u00f3]rico|test", "Tienes el te\u00f3rico online incluido en la matr\u00edcula, con test como los de la DGT. Cuando vayas listo, te presentamos al examen."]], "hecho": "Perfecto. Elige qu\u00e9 quieres y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Gala. Te cuento precios, permisos o te reservo una pr\u00e1ctica.", "precios": "Matr\u00edcula permiso B: 150 \u20ac\nClase pr\u00e1ctica: 35 \u20ac\nPack 10 pr\u00e1cticas: 330 \u20ac\nPermiso A2: desde 350 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta el carn\u00e9?", "\u00bfCu\u00e1ntas pr\u00e1cticas necesito?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Reservar"]}, "direccion": "Plaza de la Carolina, 28035 Madrid", "horario": {"0": [[600, 840], [990, 1260]], "1": [[600, 840], [990, 1260]], "2": [[600, 840], [990, 1260]], "3": [[600, 840], [990, 1260]], "4": [[600, 840], [990, 1260]]}, "horario_ejemplo": true, "nombre": "Gala", "produccion": false, "reserva": {"cta": "Matric\u00falate o reserva clase", "dia_hora": "D\u00eda y hora (pr\u00e1cticas o visita)", "extra": ["Permiso que quieres sacar", "B (coche)"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "\u00a1Reserva hecha!", "ok_texto": "La autoescuela te confirmar\u00eda por WhatsApp y te mandar\u00eda el acceso al te\u00f3rico.", "titulo": "\u00bfQu\u00e9 quieres sacarte?"}, "servicios": [["Matr\u00edcula permiso B", "Te\u00f3rico online incluido", "150 \u20ac"], ["Clase pr\u00e1ctica", "45 minutos", "35 \u20ac"], ["Pack 10 pr\u00e1cticas", "Ahorra 20 \u20ac", "330 \u20ac"], ["Permiso A2 (moto)", "Matr\u00edcula y pr\u00e1cticas", "desde 350 \u20ac"], ["Curso intensivo te\u00f3rico", "Aprueba en 2 semanas", "120 \u20ac"]], "telefono": "", "tipo": "autoescuela", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Confirmar", "\u00a1Perfecto! Te esperamos a las 9:00."], ["Cambiar hora", "Sin problema: tenemos hueco a las 12:00 o el jueves a las 9:00."]], "mensajes": [["negocio", "Hola, Iv\u00e1n. Ma\u00f1ana a las 9:00 tienes pr\u00e1ctica en Gala. \u00bfTodo bien?"]], "texto": "Te recordamos cada pr\u00e1ctica y la cambias con un toque si te surge algo.", "tipo": "chat", "titulo": "Tus pr\u00e1cticas, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+</body>
+</html>
