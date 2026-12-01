@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&amp;family=Libre+Franklin:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-9cc8e5c0b4.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-9cc8e5c0b4.webp"></head>
 <body data-tipo="barberia" data-tono="cercano" data-carta="carta" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Madrid Barber. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,21 +49,36 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-carta">
-      <li>
+      <li data-i="0">
         <span class="s-n">Corte</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">15 €</span><span class="s-d">Lavado y peinado, 30 min</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">15 €</span>
+        <span class="s-d">Lavado y peinado, 30 min</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Corte + barba</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">22 €</span><span class="s-d">Navaja y toalla caliente, 45 min</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">22 €</span>
+        <span class="s-d">Navaja y toalla caliente, 45 min</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Arreglo de barba</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">10 €</span><span class="s-d">Perfilado y aceite, 20 min</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">10 €</span>
+        <span class="s-d">Perfilado y aceite, 20 min</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Rapado</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">9 €</span><span class="s-d">Máquina a un solo número, 15 min</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">9 €</span>
+        <span class="s-d">Máquina a un solo número, 15 min</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Corte infantil</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">12 €</span><span class="s-d">Hasta 12 años</span>      </li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">12 €</span>
+        <span class="s-d">Hasta 12 años</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reservar cita</a>
   </div>
@@ -89,6 +106,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Corte y barba en Las Águilas</h2>
     <p class="presentacion">Madrid Barber es una barbería de Las Águilas. Corte clásico o degradado, barba con toalla caliente y el tiempo que haga falta para que salgas como quieres.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Sin esperas</dt><dd>Reservas tu hueco y llegas a tu hora.</dd></div><div><dt>Reserva 24/7</dt><dd>Desde el móvil, también con el local cerrado.</dd></div><div><dt>Recordatorio</dt><dd>Te avisamos por WhatsApp el día antes.</dd></div>    </dl>
   </div>
@@ -109,7 +127,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Madrid Barber" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Avenida de Las Águilas, 28024 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Cercanías Las Águilas, a 2 min andando; Metro Aviación Española, a 5 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No te cogemos el teléfono? Te llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo te viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Madrid Barber use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Mira lo que dicen de nosotros en Google y, si ya has venido, cuéntanos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -136,7 +171,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Reservar cita</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -171,20 +206,35 @@
       <p class="sello">Cita reservada</p>
       <p id="textoOk"></p>
       <p class="sub">Te llegaría la confirmación por WhatsApp y un recordatorio el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Madrid Barber" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="MB" aria-hidden="true"></span><div><b>Madrid Barber</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbenos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige qué necesitas y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Tu mensaje (puedes cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Madrid Barber en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="MB" aria-hidden="true"></span><b>Madrid Barber</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Madrid Barber" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo y te llega un recordatorio por WhatsApp el d\u00eda antes.", "hola": "\u00a1Hola! Soy el asistente de Madrid Barber. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte: 15 \u20ac\nCorte + barba: 22 \u20ac\nArreglo de barba: 10 \u20ac\nRapado: 9 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta un corte?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Avenida de Las \u00c1guilas, 28024 Madrid", "horario": {"0": [[600, 840], [960, 1260]], "1": [[600, 840], [960, 1260]], "2": [[600, 840], [960, 1260]], "3": [[600, 840], [960, 1260]], "4": [[600, 840], [960, 1260]], "5": [[600, 900]]}, "horario_ejemplo": true, "iniciales": "MB", "nombre": "Madrid Barber", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes cita en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A las 5 semanas del \u00faltimo corte, si no ha vuelto a pedir cita.", "m": "\u00bfQu\u00e9 pasa, {cliente}? Hace 5 semanas de tu \u00faltimo corte en {nombre}. \u00bfTe guardo hueco esta semana?", "on": true, "t": "Te toca corte"}], "citas": [["10:00", "\u00c1lex", "Corte + barba"], ["10:45", "Rub\u00e9n", "Corte"], ["11:30", "Hugo", "Arreglo de barba"], ["12:15", "Iv\u00e1n", "Corte"], ["17:00", "Marcos", "Corte + barba"], ["17:30", "", ""], ["18:15", "Dani", "Rapado"]], "clase": "agenda", "ejemplo": "\u00c1lex", "extra": null, "foto": null, "grupos": false, "hueco": {"espera": 6, "hora": "17:30", "m": "Se ha quedado libre un hueco hoy a las 17:30 en {nombre}. \u00bfLo quieres? Contesta S\u00cd y es tuyo.", "motivo": "Sergio ha cancelado desde el WhatsApp", "quien": "Javi"}, "pesta\u00f1as": ["Hoy", "Avisos solos"], "vuelve": {"aviso": "Te toca corte", "cuando": "A las 5 semanas del \u00faltimo corte, si no ha vuelto a pedir cita.", "m": "\u00bfQu\u00e9 pasa, {cliente}? Hace 5 semanas de tu \u00faltimo corte en {nombre}. \u00bfTe guardo hueco esta semana?", "n": 14, "titulo": "clientes llevan m\u00e1s de 5 semanas sin venir"}, "zona": "Las \u00c1guilas"}, "produccion": false, "reserva": {"corta": "Reservar cita", "cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Degradado bajo"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte", "Lavado y peinado, 30 min", "15 \u20ac"], ["Corte + barba", "Navaja y toalla caliente, 45 min", "22 \u20ac"], ["Arreglo de barba", "Perfilado y aceite, 20 min", "10 \u20ac"], ["Rapado", "M\u00e1quina a un solo n\u00famero, 15 min", "9 \u20ac"], ["Corte infantil", "Hasta 12 a\u00f1os", "12 \u20ac"]], "telefono": "", "tipo": "barberia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Ah\u00ed estar\u00e9", "\u00a1Perfecto! Hasta ma\u00f1ana."], ["Cambiar hora", "Sin problema: tengo hueco el jueves a las 19:00 o el viernes a las 17:30."]], "mensajes": [["negocio", "Hola, \u00c1lex. Ma\u00f1ana a las 18:30 tienes corte + barba en Madrid Barber. \u00bfNos vemos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si no puedes venir, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo y te llega un recordatorio por WhatsApp el d\u00eda antes.", "hola": "\u00a1Hola! Soy el asistente de Madrid Barber. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte: 15 \u20ac\nCorte + barba: 22 \u20ac\nArreglo de barba: 10 \u20ac\nRapado: 9 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta un corte?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Avenida de Las \u00c1guilas, 28024 Madrid", "horario": {"0": [[600, 840], [960, 1260]], "1": [[600, 840], [960, 1260]], "2": [[600, 840], [960, 1260]], "3": [[600, 840], [960, 1260]], "4": [[600, 840], [960, 1260]], "5": [[600, 900]]}, "horario_ejemplo": true, "iniciales": "MB", "nombre": "Madrid Barber", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes cita en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A las 5 semanas del \u00faltimo corte, si no ha vuelto a pedir cita.", "m": "\u00bfQu\u00e9 pasa, {cliente}? Hace 5 semanas de tu \u00faltimo corte en {nombre}. \u00bfTe guardo hueco esta semana?", "on": true, "t": "Te toca corte"}], "citas": [["10:00", "\u00c1lex", "Corte + barba"], ["10:45", "Rub\u00e9n", "Corte"], ["11:30", "Hugo", "Arreglo de barba"], ["12:15", "Iv\u00e1n", "Corte"], ["17:00", "Marcos", "Corte + barba"], ["17:30", "", ""], ["18:15", "Dani", "Rapado"]], "clase": "agenda", "ejemplo": "\u00c1lex", "extra": null, "foto": null, "grupos": false, "hueco": {"espera": 6, "hora": "17:30", "m": "Se ha quedado libre un hueco hoy a las 17:30 en {nombre}. \u00bfLo quieres? Contesta S\u00cd y es tuyo.", "motivo": "Sergio ha cancelado desde el WhatsApp", "quien": "Javi"}, "pesta\u00f1as": ["Hoy", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid", "vuelve": {"aviso": "Te toca corte", "cuando": "A las 5 semanas del \u00faltimo corte, si no ha vuelto a pedir cita.", "m": "\u00bfQu\u00e9 pasa, {cliente}? Hace 5 semanas de tu \u00faltimo corte en {nombre}. \u00bfTe guardo hueco esta semana?", "n": 14, "titulo": "clientes llevan m\u00e1s de 5 semanas sin venir"}, "zona": "Las \u00c1guilas"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Madrid%20Barber%2C%20Avenida%20de%20Las%20%C3%81guilas%2C%2028024%20Madrid", "reserva": {"corta": "Reservar cita", "cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Degradado bajo"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte", "Lavado y peinado, 30 min", "15 \u20ac"], ["Corte + barba", "Navaja y toalla caliente, 45 min", "22 \u20ac"], ["Arreglo de barba", "Perfilado y aceite, 20 min", "10 \u20ac"], ["Rapado", "M\u00e1quina a un solo n\u00famero, 15 min", "9 \u20ac"], ["Corte infantil", "Hasta 12 a\u00f1os", "12 \u20ac"]], "telefono": "", "tipo": "barberia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Ah\u00ed estar\u00e9", "\u00a1Perfecto! Hasta ma\u00f1ana."], ["Cambiar hora", "Sin problema: tengo hueco el jueves a las 19:00 o el viernes a las 17:30."]], "mensajes": [["negocio", "Hola, \u00c1lex. Ma\u00f1ana a las 18:30 tienes corte + barba en Madrid Barber. \u00bfNos vemos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si no puedes venir, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
