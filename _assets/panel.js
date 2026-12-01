@@ -15,14 +15,13 @@
   const ico = n => `<svg aria-hidden="true"><use href="${ICONOS}#${n}"/></svg>`;
   const rellenar = (t, o = {}) => String(t || "").replace(/\{(\w+)\}/g, (m, k) =>
     k in o ? o[k] : k === "nombre" ? D.nombre : k === "zona" ? P.zona : m);
-  const euros = n => Math.round(n).toLocaleString("es-ES") + " €";
   const ahora = () => new Date().toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
 
   /* ---------------------------------------------------------------- estado */
   let E = {};
   try { E = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { E = {}; }
   E.reservas = E.reservas || []; E.el = E.el || {}; E.docs = E.docs || []; E.pisos = E.pisos || [];
-  E.avisos = E.avisos || {}; E.mes = E.mes || {}; E.hechos = E.hechos || {};
+  E.avisos = E.avisos || {}; E.hechos = E.hechos || {};
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { /* sin sitio: sigue en memoria */ } };
   let pestaña = 0, sel = null;
 
@@ -72,7 +71,7 @@
     <div class="pn">
       <header class="pn-cab">
         <button type="button" class="pn-volver" data-cerrar-panel>${ico("flecha")}<span>Web</span></button>
-        <div class="pn-tit"><b>Panel de ${esc(D.nombre)}</b><small>Lo que usas tú desde el móvil. Tócalo todo: funciona.</small></div>
+        <div class="pn-tit"><b>Panel de ${esc(D.nombre)}</b><small>Lo que manejas tú desde el móvil. Pruébalo.</small></div>
       </header>
       <nav class="pn-tabs" role="tablist"></nav>
       <main class="pn-cuerpo" tabindex="-1"></main>
@@ -102,10 +101,10 @@
   function pintar() {
     tabs.innerHTML = P.pestañas.map((t, i) =>
       `<button type="button" role="tab" aria-selected="${i === pestaña}" data-tab="${i}">${esc(t)}${i === 0 && E.reservas.some(r => r.nueva) ? `<i class="pn-punto" aria-label="hay nuevas"></i>` : ""}</button>`).join("");
-    const vistas = {agenda: [vAgenda, vAvisos, vMes], seguimiento: [vSeguimiento, vAvisos, vMes],
-                    documentos: [vDocumentos, vPlazos, vMes], captacion: [vPropietarios, vCompradores, vMes]}[P.clase];
+    const vistas = {agenda: [vAgenda, vAvisos], seguimiento: [vSeguimiento, vAvisos],
+                    documentos: [vDocumentos, vPlazos], captacion: [vPropietarios, vCompradores]}[P.clase];
+    if (pestaña >= vistas.length) pestaña = 0;
     cuerpo.innerHTML = vistas[pestaña]();
-    if (vistas[pestaña] === vMes) calcular();
   }
 
   /* ---------------------------------------------------------------- piezas */
@@ -122,8 +121,7 @@
   }
   function bloqueWeb(titulo) {
     if (!E.reservas.length) return "";
-    return `<section class="pn-bloque"><h3>${esc(titulo)}</h3><ul class="pn-lista">${E.reservas.map(filaWeb).join("")}</ul>
-      <p class="pn-nota">Han entrado desde tu web mientras tú atendías. Sin una llamada.</p></section>`;
+    return `<section class="pn-bloque"><h3>${esc(titulo)}</h3><ul class="pn-lista">${E.reservas.map(filaWeb).join("")}</ul></section>`;
   }
 
   /* ---------------------------------------------------------------- AGENDA */
@@ -159,7 +157,7 @@
     }
     const v = P.vuelve, enviado = E.hechos.vuelve;
     h += `<section class="pn-tarjeta"><p class="pn-grande">${v.n}</p><h3>${esc(v.titulo)}</h3><p>${esc(v.cuando)}</p>
-      ${enviado ? `<p class="pn-hecho">${ico("check")} Aviso enviado a ${v.n}. ${Math.max(2, Math.round(v.n * 0.2))} ya han contestado (ejemplo).</p>`
+      ${enviado ? `<p class="pn-hecho">${ico("check")} Aviso enviado a ${v.n}.</p>`
                 : boton("Mandarles el aviso ahora", "vuelve")}</section>`;
     return h;
   }
@@ -194,14 +192,14 @@
       <ol class="pn-pasos">${P.pasos.map((p, i) => `<li class="${i < s.paso ? "hecho" : i === s.paso ? "ahora" : ""}">${esc(p)}</li>`).join("")}</ol>`;
     if (s.paso < ultimo) h += boton(`Pasar a «${esc(P.pasos[s.paso + 1])}»`, "paso", `data-id="${el.id}"`, "pn-ancho");
     else h += `<p class="pn-hecho">${ico("check")} ${esc(el.cliente)} ya sabe que puede pasar a recogerlo.</p>`;
-    h += `<p class="pn-nota">Con cada paso le llega un WhatsApp a ${esc(el.cliente)}. Ya no te llama para preguntar.</p>`;
+    h += `<p class="pn-nota">Con cada paso le llega un WhatsApp a ${esc(el.cliente)}.</p>`;
     h += `<section class="pn-tarjeta pn-foto-t"><h3>${ico("camara")} ${esc(P.foto.boton)}</h3>`;
     if (s.decision && s.foto) {
       h += `<img class="pn-foto" src="${s.foto}" alt="Foto enviada a ${esc(el.cliente)}">
         <p>${esc(s.nota)}</p><p class="pn-precio">${esc(s.precio)} €</p>`;
       h += s.decision === "esperando" ? `<p class="pn-espera">Enviado a las ${esc(s.hora)}. ${esc(el.cliente)} lo está viendo en su móvil.</p>
           ${boton(`Ver lo que le ha llegado a ${esc(el.cliente)}`, "ver-cliente", `data-id="${el.id}"`, "pn-claro")}`
-        : s.decision === "si" ? `<p class="pn-hecho">${ico("check")} ${esc(el.cliente)} ha dicho que sí desde su móvil: +${esc(s.precio)} € sin una llamada.</p>`
+        : s.decision === "si" ? `<p class="pn-hecho">${ico("check")} ${esc(el.cliente)} ha dicho que sí desde su móvil (${esc(s.precio)} €).</p>`
         : `<p>${esc(el.cliente)} prefiere dejarlo para otro día. Queda apuntado en su ficha.</p>`;
       h += boton("Hacer otra foto", "camara", `data-id="${el.id}"`, "pn-claro pn-peq");
     } else if (s.borrador) {
@@ -278,83 +276,6 @@
       }).join("")}</ul></section>`;
   }
 
-  /* ---------------------------------------------------------------- TU MES */
-  function vMes() {
-    return `<section class="pn-bloque"><h3>Tu mes, con tus números</h3>
-      <p class="pn-nota">Mueve las barras con los datos de tu negocio. Es una estimación, no una promesa: depende de ti y de tus clientes.</p>
-      <div class="pn-campos">${P.mes.campos.map(([k, t, v, a, b, paso]) => {
-        const val = E.mes[k] ?? v;
-        return `<label class="pn-barra"><span>${esc(t)}<output data-salida="${k}">${val.toLocaleString("es-ES")}</output></span>
-          <input type="range" min="${a}" max="${b}" step="${paso}" value="${val}" data-mes="${k}"></label>`;
-      }).join("")}</div>
-      <div class="pn-resultados" aria-live="polite"></div>
-      <p class="pn-cuota">Web, panel y avisos: <b>${P.cuota} € al mes</b>, sin permanencia. Montaje gratis.</p></section>`;
-  }
-  function calcular() {
-    const v = k => +(E.mes[k] ?? (P.mes.campos.find(c => c[0] === k) || [])[2] ?? 0);
-    const r = [];
-    switch (P.mes.calculo) {
-      case "agenda": {
-        const plantones = Math.round(v("citas") * v("faltas") / 100 * 0.5);
-        const vuelven = Math.round(v("dormidos") * 0.15);
-        const llamadas = Math.round(v("citas") * 0.4);
-        r.push([plantones, "citas que ya no se pierden", "El recordatorio hace que avise quien no puede venir, y el hueco se vuelve a llenar."],
-               [vuelven, "clientes que vuelven", "Con el aviso de «te toca», de los que llevaban tiempo sin venir."],
-               [llamadas, "llamadas menos", `Reservan solos desde la web. Son unas ${Math.round(llamadas * 3 / 60)} horas de teléfono.`]);
-        r.total = (plantones + vuelven) * v("ticket");
-        break;
-      }
-      case "gimnasio": case "academia": {
-        const base = P.mes.calculo === "gimnasio" ? v("socios") : v("alumnos");
-        const quedan = Math.max(0, Math.round(base * v("bajas") / 100 * 0.2));
-        const altas = Math.round(v("pruebas") * 0.35);
-        r.push([quedan, P.mes.calculo === "gimnasio" ? "socios que no se dan de baja" : "alumnos que no lo dejan",
-                "El aviso llega a tiempo, antes de que se vayan."],
-               [altas, "altas desde la clase de prueba", "Reservan la prueba en la web y les llega el recordatorio."],
-               [Math.round(base * 0.3), "mensajes de «¿hay plaza?» menos", "Lo ven en la web y reservan solos."]);
-        r.total = (quedan + altas) * v("cuota");
-        break;
-      }
-      case "taller": {
-        const llamadas = Math.round(v("coches") * v("llamadas") * 0.7);
-        const extra = v("coches") * v("extra") / 100 * 0.5 * v("mejora") / 100;
-        r.push([llamadas, "llamadas menos", `De «¿cómo va mi coche?». Unas ${Math.round(llamadas * 3 / 60)} horas para trabajar en vez de coger el teléfono.`],
-               [Math.round(v("coches") * v("extra") / 100), "presupuestos con foto", "El cliente ve lo que tú ves y decide en el momento: el coche no se queda parado esperando."],
-               [Math.max(0, Math.round(extra * 10) / 10), "trabajos de más aceptados", "Los que antes decían que no y con la foto dicen que sí."]);
-        r.total = extra * v("ticket");
-        break;
-      }
-      case "reformas": {
-        const visitas = v("obras") * v("visitas");
-        const mas = v("presupuestos") * v("mejora") / 100;
-        r.push([visitas, "visitas a la obra menos", `Ven la foto del avance cada día. Unas ${Math.round(visitas * 0.75)} horas tuyas libres.`],
-               [Math.round(mas * 10) / 10, "obras de más", "Por contestar antes y con fotos."]);
-        r.total = mas * v("ticket");
-        break;
-      }
-      case "gestoria": {
-        const horas = v("clientes") * v("minutos") * 0.6 / 60;
-        r.push([Math.round(horas), "horas que no pasas persiguiendo papeles", "Los plazos se avisan solos y te mandan los papeles con una foto."],
-               [v("nuevos"), "clientes nuevos", "Que te encuentran en Google con una web que se ve bien en el móvil."]);
-        r.total = horas * v("hora") + v("nuevos") * v("cuota");
-        break;
-      }
-      case "inmobiliaria": {
-        const encargos = v("valoraciones") * v("firma") / 10;
-        const ventas = encargos * 12 * 0.6;
-        r.push([Math.round(encargos * 10) / 10, "encargos nuevos al mes", "Propietarios que piden valoración desde tu web, también de noche."],
-               [Math.round(ventas), "ventas al año", "Si se venden 6 de cada 10 encargos."]);
-        r.total = ventas * v("comision") / 12;
-        break;
-      }
-    }
-    const caja = cuerpo.querySelector(".pn-resultados");
-    if (!caja) return;
-    caja.innerHTML = r.map(([n, t, d]) => `<div class="pn-res"><b>${(+n).toLocaleString("es-ES")}</b><span>${esc(t)}</span><small>${esc(d)}</small></div>`).join("")
-      + `<div class="pn-total"><span>Lo que puede suponer al mes</span><b>${euros(r.total || 0)}</b>
-         <small>${r.total > P.cuota ? `${Math.round(r.total / P.cuota)} veces lo que cuesta.` : "Con tus números, ajusta las barras."}</small></div>`;
-  }
-
   /* ---------------------------------------------------------------- el móvil del cliente */
   let pasos = [];
   function abrirMovil(titulo, cliente) {
@@ -404,14 +325,6 @@
   });
 
   /* ---------------------------------------------------------------- acciones */
-  raiz.addEventListener("input", e => {
-    const m = e.target.dataset.mes;
-    if (m) {
-      E.mes[m] = +e.target.value; guardar();
-      const o = cuerpo.querySelector(`[data-salida="${m}"]`); if (o) o.textContent = (+e.target.value).toLocaleString("es-ES");
-      calcular();
-    }
-  });
   raiz.addEventListener("change", e => {
     const a = e.target.dataset.aviso;
     if (a !== undefined) { E.avisos[a] = e.target.checked; guardar(); aviso(e.target.checked ? "Activado: se manda solo." : "Desactivado."); }
