@@ -7,116 +7,95 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Clínica Veterinaria Guzmán el Bueno.">
 <meta name="theme-color" content="#15803d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2315803d%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2315803d%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#15803d}</style>
-</head>
-<body data-tono="clinica" data-tipo="veterinario">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/veterinario-1.webp"></head>
+<body data-tipo="veterinario" data-tono="clinica" data-carta="fichas" data-portada="partida">
 <div class="franja" role="note">Propuesta de diseño para Clínica Veterinaria Guzmán el Bueno. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Clínica Veterinaria Guzmán el Bueno, inicio">
-<span class="mono" data-ini="CV" aria-hidden="true"></span>    <span class="marca-t"><b>Clínica Veterinaria Guzmán el Bueno</b><small>Clínica veterinaria · Gaztambide</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Clínica Veterinaria Guzmán el Bueno</span>
   </a>
-  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Pedir cita</a>
 </header>
 
 <main>
-<section class="portada con-foto partida" id="inicio">
-  <div class="dentro">
-<img class="portada-img" src="../_assets/fotos/veterinario-1.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
-    <p class="antetitulo">Clínica veterinaria · Gaztambide</p>
-    <h1>Veterinaria de barrio en Gaztambide</h1>
+<section class="portada" id="inicio">
+  <div class="portada-t">
+    <h1 class="nombre talla-s">Clínica Veterinaria Guzmán el Bueno</h1>
+    <p class="portada-sub">Clínica veterinaria en Gaztambide<br><span>Calle de Guzmán el Bueno 58</span></p>
     <p class="intro">Consultas, vacunas y peluquería con cita previa en Gaztambide. Pida cita online en un minuto.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Pedir cita</a>
-      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Guzmán el Bueno 58</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+  <div class="portada-marco"><img class="portada-img" src="../_assets/fotos/veterinario-1.webp" alt="" fetchpriority="high" decoding="async"></div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="carta-fichas">
+      <li>
+        <span class="s-n">Consulta general</span>
+<span class="s-p">35 €</span><span class="s-d">Exploración completa</span>      </li>
+      <li>
+        <span class="s-n">Vacuna anual</span>
+<span class="s-p">desde 45 €</span><span class="s-d">Incluye revisión</span>      </li>
+      <li>
+        <span class="s-n">Desparasitación</span>
+<span class="s-p">desde 15 €</span><span class="s-d">Interna y externa</span>      </li>
+      <li>
+        <span class="s-n">Peluquería</span>
+<span class="s-p">desde 25 €</span><span class="s-d">Baño, corte y uñas</span>      </li>
+      <li>
+        <span class="s-n">Urgencia</span>
+<span class="s-p">llámanos</span><span class="s-d">Te atendemos hoy</span>      </li>
     </ul>
-    </div>
+<p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Le avisamos de cada vacuna</h2>
-    <p class="sub">Cuando a su mascota le toca la vacuna o la desparasitación, le llega un mensaje y pide cita con un toque.</p>
-    <div class="chat" id="chatUtil" aria-live="polite">
-      <div class="chat-cab"><span class="mono peque" data-ini="CV" aria-hidden="true"></span><div><b>Clínica Veterinaria Guzmán el Bueno</b><small>WhatsApp</small></div></div>
-      <div class="chat-msgs" id="chatMsgs">
-<div class="msg ellos">Hola, Marta. A Luna le toca la vacuna anual esta semana. ¿Le reservamos cita en Clínica Veterinaria Guzmán el Bueno?</div>      </div>
-      <div class="chat-botones" id="chatBotones">
-<button type="button" data-i="0">Reservar</button><button type="button" data-i="1">Más adelante</button>      </div>
+    <div class="utilidad-t">
+      <h2 id="t-util">Le avisamos de cada vacuna</h2>
+      <p class="sub">Cuando a su mascota le toca la vacuna o la desparasitación, le llega un mensaje y pide cita con un toque.</p>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Servicios y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Consulta general<small>Exploración completa</small></span><span class="s-p">35 €</span></li>
-      <li><span class="s-n">Vacuna anual<small>Incluye revisión</small></span><span class="s-p">desde 45 €</span></li>
-      <li><span class="s-n">Desparasitación<small>Interna y externa</small></span><span class="s-p">desde 15 €</span></li>
-      <li><span class="s-n">Peluquería<small>Baño, corte y uñas</small></span><span class="s-p">desde 25 €</span></li>
-      <li><span class="s-n">Urgencia<small>Te atendemos hoy</small></span><span class="s-p">llámanos</span></li>
-    </ul>
-<p class="nota">Precios orientativos de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Pedir cita</h2>
-    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué necesita su mascota?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDia" hidden>
-        <p class="paso">Paso 2</p>
-        <h3>Día y hora</h3>
-        <div class="ops dias" id="opsDia"></div>
-        <div class="ops horas" id="opsHora"></div>
+    <div class="movil">
+      <div class="chat" id="chatUtil" aria-live="polite">
+        <div class="chat-cab"><span class="avatar" data-ini="CV" aria-hidden="true"></span><div><b>Clínica Veterinaria Guzmán el Bueno</b><small>WhatsApp</small></div></div>
+        <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Marta. A Luna le toca la vacuna anual esta semana. ¿Le reservamos cita en Clínica Veterinaria Guzmán el Bueno?</div>        </div>
+        <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Reservar</button><button type="button" data-i="1">Más adelante</button>        </div>
       </div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Sus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label>Su mascota (nombre y especie)<input id="fExtra" placeholder="Luna, perra"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Clínica Veterinaria Guzmán el Bueno use mis datos para gestionar mi cita.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir cita</button>
-      </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">Cita pedida</p>
-      <p id="textoOk"></p>
-      <p class="sub">Le confirmaríamos por WhatsApp y le avisaríamos cuando le toque la próxima vacuna.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
     </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Clínica Veterinaria Guzmán el Bueno</h2>
+    <h2 id="t-sobre">Veterinaria de barrio en Gaztambide</h2>
     <p class="presentacion">En Clínica Veterinaria Guzmán el Bueno llevamos la cartilla de cada mascota al día y le avisamos de sus vacunas y desparasitaciones, para que no se le pase ninguna.</p>
     <div class="galeria"><img src="../_assets/fotos/veterinario-2.webp" alt="Clínica Veterinaria Guzmán el Bueno" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-3.webp" alt="Clínica Veterinaria Guzmán el Bueno" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-4.webp" alt="Clínica Veterinaria Guzmán el Bueno" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Cita online</b><span>Elija consulta, vacuna o peluquería y el hueco que mejor le venga.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Aviso de vacunas</b><span>Le escribimos por WhatsApp cuando le toca la próxima vacuna o desparasitación.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Urgencias</b><span>Si es urgente, llámenos y le atendemos en cuanto llegue.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Cita online</dt><dd>Elija consulta, vacuna o peluquería y el hueco que mejor le venga.</dd></div><div><dt>Aviso de vacunas</dt><dd>Le escribimos por WhatsApp cuando le toca la próxima vacuna o desparasitación.</dd></div><div><dt>Urgencias</dt><dd>Si es urgente, llámenos y le atendemos en cuanto llegue.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -126,16 +105,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Guzmán el Bueno 58, 28015 Madrid</span></p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a viernes</th><td><span class="fr">10:00–14:00</span><span class="fr">17:00–20:30</span></td></tr><tr><th scope="row">Sábado</th><td><span class="fr">10:00–14:00</span></td></tr><tr><th scope="row">Domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Clínica Veterinaria Guzmán el Bueno" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Calle de Guzmán el Bueno 58, 28015 Madrid</p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -145,7 +120,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Clínica Veterinaria Guzmán el Bueno</p>
-    <p>Calle de Guzmán el Bueno 58 · Chamberí, Madrid</p>
+    <p>Calle de Guzmán el Bueno 58, Chamberí, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -153,22 +128,63 @@
         <p>Los datos que nos envíe solo se usan para gestionar su cita o su solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puede pedir verlos, corregirlos o borrarlos cuando quiera: basta con escribirnos. Responsable: Clínica Veterinaria Guzmán el Bueno.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Clínica Veterinaria Guzmán el Bueno" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="CV" aria-hidden="true"></span><div><b>Clínica Veterinaria Guzmán el Bueno</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Guzm%C3%A1n%20el%20Bueno%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2058%2C%2028015%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Pedir cita</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Pedir cita</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
+    <div id="flujo">
+      <h3>¿Qué necesita su mascota?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <h3>Día y hora</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Sus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Su mascota (nombre y especie)<input id="fExtra" placeholder="Luna, perra"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Clínica Veterinaria Guzmán el Bueno use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir cita</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">Cita pedida</p>
+      <p id="textoOk"></p>
+      <p class="sub">Le confirmaríamos por WhatsApp y le avisaríamos cuando le toque la próxima vacuna.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|vomit|no come|sangr|cojea|envenen", "Si es grave, venga ya o ll\u00e1menos. Si puede esperar, elija \u00abUrgencia\u00bb al pedir cita y le damos el primer hueco de hoy."]], "hecho": "Claro. Elija el servicio, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno. Le pido cita, le digo precios o le ayudo con una urgencia.", "precios": "Consulta: 35 \u20ac\nVacuna anual: desde 45 \u20ac\nDesparasitaci\u00f3n: desde 15 \u20ac\nPeluquer\u00eda: desde 25 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la vacuna?", "Es una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Guzm\u00e1n el Bueno 58, 28015 Madrid", "horario": {"0": [[600, 840], [1020, 1230]], "1": [[600, 840], [1020, 1230]], "2": [[600, 840], [1020, 1230]], "3": [[600, 840], [1020, 1230]], "4": [[600, 840], [1020, 1230]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno", "produccion": false, "reserva": {"cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Su mascota (nombre y especie)", "Luna, perra"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "Le confirmar\u00edamos por WhatsApp y le avisar\u00edamos cuando le toque la pr\u00f3xima vacuna.", "titulo": "\u00bfQu\u00e9 necesita su mascota?"}, "servicios": [["Consulta general", "Exploraci\u00f3n completa", "35 \u20ac"], ["Vacuna anual", "Incluye revisi\u00f3n", "desde 45 \u20ac"], ["Desparasitaci\u00f3n", "Interna y externa", "desde 15 \u20ac"], ["Peluquer\u00eda", "Ba\u00f1o, corte y u\u00f1as", "desde 25 \u20ac"], ["Urgencia", "Te atendemos hoy", "ll\u00e1manos"]], "telefono": "", "tipo": "veterinario", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Reservar", "Perfecto: el jueves a las 17:30. Les esperamos a Luna y a usted."], ["M\u00e1s adelante", "De acuerdo, se lo recordamos dentro de dos semanas."]], "mensajes": [["negocio", "Hola, Marta. A Luna le toca la vacuna anual esta semana. \u00bfLe reservamos cita en Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno?"]], "texto": "Cuando a su mascota le toca la vacuna o la desparasitaci\u00f3n, le llega un mensaje y pide cita con un toque.", "tipo": "chat", "titulo": "Le avisamos de cada vacuna"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Clínica Veterinaria Guzmán el Bueno" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="CV" aria-hidden="true"></span><div><b>Clínica Veterinaria Guzmán el Bueno</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|vomit|no come|sangr|cojea|envenen", "Si es grave, venga ya o ll\u00e1menos. Si puede esperar, elija \u00abUrgencia\u00bb al pedir cita y le damos el primer hueco de hoy."]], "hecho": "Claro. Elija el servicio, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno. Le pido cita, le digo precios o le ayudo con una urgencia.", "precios": "Consulta: 35 \u20ac\nVacuna anual: desde 45 \u20ac\nDesparasitaci\u00f3n: desde 15 \u20ac\nPeluquer\u00eda: desde 25 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la vacuna?", "Es una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Guzm\u00e1n el Bueno 58, 28015 Madrid", "horario": {"0": [[600, 840], [1020, 1230]], "1": [[600, 840], [1020, 1230]], "2": [[600, 840], [1020, 1230]], "3": [[600, 840], [1020, 1230]], "4": [[600, 840], [1020, 1230]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno", "produccion": false, "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Su mascota (nombre y especie)", "Luna, perra"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "Le confirmar\u00edamos por WhatsApp y le avisar\u00edamos cuando le toque la pr\u00f3xima vacuna.", "titulo": "\u00bfQu\u00e9 necesita su mascota?"}, "servicios": [["Consulta general", "Exploraci\u00f3n completa", "35 \u20ac"], ["Vacuna anual", "Incluye revisi\u00f3n", "desde 45 \u20ac"], ["Desparasitaci\u00f3n", "Interna y externa", "desde 15 \u20ac"], ["Peluquer\u00eda", "Ba\u00f1o, corte y u\u00f1as", "desde 25 \u20ac"], ["Urgencia", "Te atendemos hoy", "ll\u00e1manos"]], "telefono": "", "tipo": "veterinario", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Reservar", "Perfecto: el jueves a las 17:30. Les esperamos a Luna y a usted."], ["M\u00e1s adelante", "De acuerdo, se lo recordamos dentro de dos semanas."]], "mensajes": [["negocio", "Hola, Marta. A Luna le toca la vacuna anual esta semana. \u00bfLe reservamos cita en Cl\u00ednica Veterinaria Guzm\u00e1n el Bueno?"]], "texto": "Cuando a su mascota le toca la vacuna o la desparasitaci\u00f3n, le llega un mensaje y pide cita con un toque.", "tipo": "chat", "titulo": "Le avisamos de cada vacuna"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>

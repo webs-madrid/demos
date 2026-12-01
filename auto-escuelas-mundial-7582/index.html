@@ -7,118 +7,96 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Auto Escuelas Mundial.">
 <meta name="theme-color" content="#b45309">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23b45309%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23b45309%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#b45309}</style>
-</head>
-<body data-tono="cercano" data-tipo="autoescuela">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&amp;family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/autoescuela-1.webp"></head>
+<body data-tipo="autoescuela" data-tono="cercano" data-carta="lista" data-portada="completa">
 <div class="franja" role="note">Propuesta de diseño para Auto Escuelas Mundial. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Auto Escuelas Mundial, inicio">
-<span class="mono" data-ini="AE" aria-hidden="true"></span>    <span class="marca-t"><b>Auto Escuelas Mundial</b><small>Autoescuela · Concepción</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Auto Escuelas Mundial</span>
   </a>
-  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Matricúlate o reserva clase</a>
 </header>
 
 <main>
-<section class="portada con-foto completa" id="inicio">
+<section class="portada" id="inicio">
   <img class="portada-img" src="../_assets/fotos/autoescuela-1.webp" alt="" fetchpriority="high" decoding="async">
   <span class="portada-velo" aria-hidden="true"></span>
-  <div class="dentro">
-    <div class="portada-t">
-    <p class="antetitulo">Autoescuela · Concepción</p>
-    <h1>Sácate el carné en Concepción</h1>
+  <div class="portada-t">
+    <h1 class="nombre talla-m">Auto Escuelas Mundial</h1>
+    <p class="portada-sub">Autoescuela en Concepción<br><span>Calle de José del Hierro</span></p>
     <p class="intro">Permiso de coche y de moto en Concepción. Reserva tus prácticas cuando te venga bien.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Matricúlate o reserva clase</a>
-      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Matricúlate o reserva clase</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de José del Hierro</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="carta-lista">
+      <li>
+        <span class="s-n">Matrícula permiso B</span>
+<span class="s-p">150 €</span><span class="s-d">Teórico online incluido</span>      </li>
+      <li>
+        <span class="s-n">Clase práctica</span>
+<span class="s-p">35 €</span><span class="s-d">45 minutos</span>      </li>
+      <li>
+        <span class="s-n">Pack 10 prácticas</span>
+<span class="s-p">330 €</span><span class="s-d">Ahorra 20 €</span>      </li>
+      <li>
+        <span class="s-n">Permiso A2 (moto)</span>
+<span class="s-p">desde 350 €</span><span class="s-d">Matrícula y prácticas</span>      </li>
+      <li>
+        <span class="s-n">Curso intensivo teórico</span>
+<span class="s-p">120 €</span><span class="s-d">Aprueba en 2 semanas</span>      </li>
     </ul>
-    </div>
+<p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Matricúlate o reserva clase</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Tus prácticas, en tu WhatsApp</h2>
-    <p class="sub">Te recordamos cada práctica y la cambias con un toque si te surge algo.</p>
-    <div class="chat" id="chatUtil" aria-live="polite">
-      <div class="chat-cab"><span class="mono peque" data-ini="AE" aria-hidden="true"></span><div><b>Auto Escuelas Mundial</b><small>WhatsApp</small></div></div>
-      <div class="chat-msgs" id="chatMsgs">
-<div class="msg ellos">Hola, Iván. Mañana a las 9:00 tienes práctica en Auto Escuelas Mundial. ¿Todo bien?</div>      </div>
-      <div class="chat-botones" id="chatBotones">
-<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar hora</button>      </div>
+    <div class="utilidad-t">
+      <h2 id="t-util">Tus prácticas, en tu WhatsApp</h2>
+      <p class="sub">Te recordamos cada práctica y la cambias con un toque si te surge algo.</p>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Servicios y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Matrícula permiso B<small>Teórico online incluido</small></span><span class="s-p">150 €</span></li>
-      <li><span class="s-n">Clase práctica<small>45 minutos</small></span><span class="s-p">35 €</span></li>
-      <li><span class="s-n">Pack 10 prácticas<small>Ahorra 20 €</small></span><span class="s-p">330 €</span></li>
-      <li><span class="s-n">Permiso A2 (moto)<small>Matrícula y prácticas</small></span><span class="s-p">desde 350 €</span></li>
-      <li><span class="s-n">Curso intensivo teórico<small>Aprueba en 2 semanas</small></span><span class="s-p">120 €</span></li>
-    </ul>
-<p class="nota">Precios orientativos de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Matricúlate o reserva clase</h2>
-    <p class="sub">Elige servicio, día y hora. Te confirmamos por WhatsApp.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué quieres sacarte?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDia" hidden>
-        <p class="paso">Paso 2</p>
-        <h3>Día y hora (prácticas o visita)</h3>
-        <div class="ops dias" id="opsDia"></div>
-        <div class="ops horas" id="opsHora"></div>
+    <div class="movil">
+      <div class="chat" id="chatUtil" aria-live="polite">
+        <div class="chat-cab"><span class="avatar" data-ini="AE" aria-hidden="true"></span><div><b>Auto Escuelas Mundial</b><small>WhatsApp</small></div></div>
+        <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Iván. Mañana a las 9:00 tienes práctica en Auto Escuelas Mundial. ¿Todo bien?</div>        </div>
+        <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar hora</button>        </div>
       </div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Tus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label>Permiso que quieres sacar<input id="fExtra" placeholder="B (coche)"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Auto Escuelas Mundial use mis datos para gestionar mi cita.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Matricúlate o reserva clase</button>
-      </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">¡Reserva hecha!</p>
-      <p id="textoOk"></p>
-      <p class="sub">La autoescuela te confirmaría por WhatsApp y te mandaría el acceso al teórico.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
     </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Auto Escuelas Mundial</h2>
+    <h2 id="t-sobre">Sácate el carné en Concepción</h2>
     <p class="presentacion">Auto Escuelas Mundial es una autoescuela de Concepción. Preparas el teórico online a tu ritmo y reservas las prácticas desde el móvil, con el mismo profesor de principio a fin.</p>
     <div class="galeria"><img src="../_assets/fotos/autoescuela-2.webp" alt="Auto Escuelas Mundial" loading="lazy" decoding="async"><img src="../_assets/fotos/autoescuela-3.webp" alt="Auto Escuelas Mundial" loading="lazy" decoding="async"><img src="../_assets/fotos/autoescuela-4.webp" alt="Auto Escuelas Mundial" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Matrícula online</b><span>Te apuntas sin pasar por la oficina.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Prácticas desde el móvil</b><span>Reservas tu hueco con tu profesor.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Precios claros</b><span>Matrícula, prácticas y tasas, sin sorpresas.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Matrícula online</dt><dd>Te apuntas sin pasar por la oficina.</dd></div><div><dt>Prácticas desde el móvil</dt><dd>Reservas tu hueco con tu profesor.</dd></div><div><dt>Precios claros</dt><dd>Matrícula, prácticas y tasas, sin sorpresas.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -128,16 +106,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de José del Hierro, 28027 Madrid</span></p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a viernes</th><td><span class="fr">10:00–14:00</span><span class="fr">16:30–21:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Auto Escuelas Mundial" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Calle de José del Hierro, 28027 Madrid</p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -147,7 +121,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Auto Escuelas Mundial</p>
-    <p>Calle de José del Hierro · Ciudad Lineal, Madrid</p>
+    <p>Calle de José del Hierro, Ciudad Lineal, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -155,22 +129,63 @@
         <p>Los datos que nos envíes solo se usan para gestionar tu cita o tu solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puedes pedir verlos, corregirlos o borrarlos cuando quieras: basta con escribirnos. Responsable: Auto Escuelas Mundial.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Auto%20Escuelas%20Mundial." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Auto%20Escuelas%20Mundial." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Auto Escuelas Mundial" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="AE" aria-hidden="true"></span><div><b>Auto Escuelas Mundial</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Escuelas%20Mundial%2C%20Calle%20de%20Jos%C3%A9%20del%20Hierro%2C%2028027%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Matricularme</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Matricúlate o reserva clase</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige servicio, día y hora. Te confirmamos por WhatsApp.</p>
+    <div id="flujo">
+      <h3>¿Qué quieres sacarte?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <h3>Día y hora (prácticas o visita)</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Tus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Permiso que quieres sacar<input id="fExtra" placeholder="B (coche)"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Auto Escuelas Mundial use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Matricúlate o reserva clase</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">¡Reserva hecha!</p>
+      <p id="textoOk"></p>
+      <p class="sub">La autoescuela te confirmaría por WhatsApp y te mandaría el acceso al teórico.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"extra": [["cu[a\u00e1]ntas pr[a\u00e1]cticas|necesito", "Depende de cada alumno: la media est\u00e1 entre 15 y 25 pr\u00e1cticas. En la primera clase el profe te dice c\u00f3mo vas."], ["examen|te[o\u00f3]rico|test", "Tienes el te\u00f3rico online incluido en la matr\u00edcula, con test como los de la DGT. Cuando vayas listo, te presentamos al examen."]], "hecho": "Perfecto. Elige qu\u00e9 quieres y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Auto Escuelas Mundial. Te cuento precios, permisos o te reservo una pr\u00e1ctica.", "precios": "Matr\u00edcula permiso B: 150 \u20ac\nClase pr\u00e1ctica: 35 \u20ac\nPack 10 pr\u00e1cticas: 330 \u20ac\nPermiso A2: desde 350 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta el carn\u00e9?", "\u00bfCu\u00e1ntas pr\u00e1cticas necesito?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Reservar"]}, "direccion": "Calle de Jos\u00e9 del Hierro, 28027 Madrid", "horario": {"0": [[600, 840], [990, 1260]], "1": [[600, 840], [990, 1260]], "2": [[600, 840], [990, 1260]], "3": [[600, 840], [990, 1260]], "4": [[600, 840], [990, 1260]]}, "horario_ejemplo": true, "nombre": "Auto Escuelas Mundial", "produccion": false, "reserva": {"cta": "Matric\u00falate o reserva clase", "dia_hora": "D\u00eda y hora (pr\u00e1cticas o visita)", "extra": ["Permiso que quieres sacar", "B (coche)"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "\u00a1Reserva hecha!", "ok_texto": "La autoescuela te confirmar\u00eda por WhatsApp y te mandar\u00eda el acceso al te\u00f3rico.", "titulo": "\u00bfQu\u00e9 quieres sacarte?"}, "servicios": [["Matr\u00edcula permiso B", "Te\u00f3rico online incluido", "150 \u20ac"], ["Clase pr\u00e1ctica", "45 minutos", "35 \u20ac"], ["Pack 10 pr\u00e1cticas", "Ahorra 20 \u20ac", "330 \u20ac"], ["Permiso A2 (moto)", "Matr\u00edcula y pr\u00e1cticas", "desde 350 \u20ac"], ["Curso intensivo te\u00f3rico", "Aprueba en 2 semanas", "120 \u20ac"]], "telefono": "", "tipo": "autoescuela", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Confirmar", "\u00a1Perfecto! Te esperamos a las 9:00."], ["Cambiar hora", "Sin problema: tenemos hueco a las 12:00 o el jueves a las 9:00."]], "mensajes": [["negocio", "Hola, Iv\u00e1n. Ma\u00f1ana a las 9:00 tienes pr\u00e1ctica en Auto Escuelas Mundial. \u00bfTodo bien?"]], "texto": "Te recordamos cada pr\u00e1ctica y la cambias con un toque si te surge algo.", "tipo": "chat", "titulo": "Tus pr\u00e1cticas, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Auto Escuelas Mundial" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="AE" aria-hidden="true"></span><div><b>Auto Escuelas Mundial</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["cu[a\u00e1]ntas pr[a\u00e1]cticas|necesito", "Depende de cada alumno: la media est\u00e1 entre 15 y 25 pr\u00e1cticas. En la primera clase el profe te dice c\u00f3mo vas."], ["examen|te[o\u00f3]rico|test", "Tienes el te\u00f3rico online incluido en la matr\u00edcula, con test como los de la DGT. Cuando vayas listo, te presentamos al examen."]], "hecho": "Perfecto. Elige qu\u00e9 quieres y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Auto Escuelas Mundial. Te cuento precios, permisos o te reservo una pr\u00e1ctica.", "precios": "Matr\u00edcula permiso B: 150 \u20ac\nClase pr\u00e1ctica: 35 \u20ac\nPack 10 pr\u00e1cticas: 330 \u20ac\nPermiso A2: desde 350 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta el carn\u00e9?", "\u00bfCu\u00e1ntas pr\u00e1cticas necesito?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Reservar"]}, "direccion": "Calle de Jos\u00e9 del Hierro, 28027 Madrid", "horario": {"0": [[600, 840], [990, 1260]], "1": [[600, 840], [990, 1260]], "2": [[600, 840], [990, 1260]], "3": [[600, 840], [990, 1260]], "4": [[600, 840], [990, 1260]]}, "horario_ejemplo": true, "nombre": "Auto Escuelas Mundial", "produccion": false, "reserva": {"corta": "Matricularme", "cta": "Matric\u00falate o reserva clase", "dia_hora": "D\u00eda y hora (pr\u00e1cticas o visita)", "extra": ["Permiso que quieres sacar", "B (coche)"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "\u00a1Reserva hecha!", "ok_texto": "La autoescuela te confirmar\u00eda por WhatsApp y te mandar\u00eda el acceso al te\u00f3rico.", "titulo": "\u00bfQu\u00e9 quieres sacarte?"}, "servicios": [["Matr\u00edcula permiso B", "Te\u00f3rico online incluido", "150 \u20ac"], ["Clase pr\u00e1ctica", "45 minutos", "35 \u20ac"], ["Pack 10 pr\u00e1cticas", "Ahorra 20 \u20ac", "330 \u20ac"], ["Permiso A2 (moto)", "Matr\u00edcula y pr\u00e1cticas", "desde 350 \u20ac"], ["Curso intensivo te\u00f3rico", "Aprueba en 2 semanas", "120 \u20ac"]], "telefono": "", "tipo": "autoescuela", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Confirmar", "\u00a1Perfecto! Te esperamos a las 9:00."], ["Cambiar hora", "Sin problema: tenemos hueco a las 12:00 o el jueves a las 9:00."]], "mensajes": [["negocio", "Hola, Iv\u00e1n. Ma\u00f1ana a las 9:00 tienes pr\u00e1ctica en Auto Escuelas Mundial. \u00bfTodo bien?"]], "texto": "Te recordamos cada pr\u00e1ctica y la cambias con un toque si te surge algo.", "tipo": "chat", "titulo": "Tus pr\u00e1cticas, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>
