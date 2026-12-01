@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#0e7c86}</style>
 </head>
 <body data-tono="clinica" data-tipo="dentista">
@@ -25,9 +25,9 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#diente"/></svg>
+<section class="portada con-foto partida" id="inicio">
   <div class="dentro">
+<img class="portada-img" src="../_assets/fotos/dentista-3.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
     <p class="antetitulo">Clínica dental · Lavapiés</p>
     <h1>Cuidamos su sonrisa en Lavapiés</h1>
     <p class="intro">Diagnóstico claro y presupuesto por escrito desde la primera visita. Reserve cuando le venga bien.</p>
@@ -39,6 +39,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Buenavista</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -110,16 +111,9 @@
   <div class="dentro">
     <h2 id="t-sobre">Santa Isabel</h2>
     <p class="presentacion">En Santa Isabel creemos que ir al dentista no tiene por qué ser un mal trago: diagnóstico claro, presupuesto por escrito y tiempo para resolver todas sus dudas.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/dentista-4.webp" alt="Santa Isabel" loading="lazy" decoding="async"><img src="../_assets/fotos/dentista-1.webp" alt="Santa Isabel" loading="lazy" decoding="async"><img src="../_assets/fotos/dentista-2.webp" alt="Santa Isabel" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Cita en un minuto</b><span>Elija tratamiento, día y hora desde el móvil, a cualquier hora.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Recordatorio por WhatsApp</b><span>El día antes le recordamos la cita; si no puede venir, la cambia con un mensaje.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto claro</b><span>Sabe lo que cuesta cada tratamiento antes de empezar.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elija el tratamiento</b><span>Primera visita, limpieza, urgencia…</span></li><li><b>Escoja día y hora</b><span>Ve los huecos libres al momento.</span></li><li><b>Reciba la confirmación</b><span>Le llega por WhatsApp, con un recordatorio el día antes.</span></li>    </ol>
   </div>
 </section>
 
@@ -167,7 +161,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Santa Isabel" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="SI" aria-hidden="true"></span><div><b>Santa Isabel</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -176,6 +170,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"extra": [["urgen|duele|dolor|rot|inflam|flem\u00f3n|flemon", "Lo siento. Para urgencias le buscamos hueco hoy mismo: elija \u00abUrgencia dental\u00bb al pedir cita o ll\u00e1menos y le atendemos en cuanto llegue."], ["financ|plazos|pagar", "S\u00ed: los tratamientos de mayor importe se pueden pagar a plazos. Se lo explicamos en la primera visita, que es gratuita."]], "hecho": "Claro. Elija tratamiento, d\u00eda y hora aqu\u00ed mismo y le llegar\u00e1 un recordatorio por WhatsApp el d\u00eda antes.", "hola": "Hola, soy el asistente de Santa Isabel. Le ayudo a pedir cita, le doy precios orientativos o le atiendo una urgencia.", "precios": "Primera visita y revisi\u00f3n: gratis\nLimpieza dental: 45 \u20ac\nEmpaste: desde 50 \u20ac\nBlanqueamiento: desde 190 \u20ac\nFinanciaci\u00f3n en tratamientos\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una limpieza?", "Tengo una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Buenavista, 28012 Madrid", "horario": {"0": [[570, 840], [960, 1200]], "1": [[570, 840], [960, 1200]], "2": [[570, 840], [960, 1200]], "3": [[570, 840], [960, 1200]], "4": [[570, 840], [960, 1200]]}, "horario_ejemplo": true, "nombre": "Santa Isabel", "produccion": false, "reserva": {"cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Motivo (opcional)", "Me duele una muela"], "horas": {"fin": 20, "ini": 9, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "La cl\u00ednica le confirmar\u00eda la cita por WhatsApp y se la recordar\u00eda el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Primera visita", "Revisi\u00f3n y diagn\u00f3stico", "gratis"], ["Limpieza dental", "Con revisi\u00f3n incluida", "45 \u20ac"], ["Empaste", "Composite est\u00e9tico", "desde 50 \u20ac"], ["Ortodoncia invisible", "Estudio sin compromiso", "gratis"], ["Blanqueamiento", "En cl\u00ednica", "desde 190 \u20ac"], ["Urgencia dental", "Dolor, rotura o inflamaci\u00f3n", "hoy mismo"]], "telefono": "915 27 41 10", "tipo": "dentista", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Laura. Le esperamos ma\u00f1ana a las 10:30."], ["Cambiar cita", "Sin problema. Tenemos hueco el jueves a las 17:00 o el viernes a las 9:30. \u00bfCu\u00e1l prefiere?"]], "mensajes": [["negocio", "Hola, Laura. Le recordamos su cita en Santa Isabel ma\u00f1ana, martes, a las 10:30. \u00bfConfirma su asistencia?"]], "texto": "El d\u00eda antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.", "tipo": "chat", "titulo": "Le recordamos su cita por WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>

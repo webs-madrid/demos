@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#be185d}</style>
 </head>
 <body data-tono="cercano" data-tipo="peluqueria">
@@ -25,9 +25,11 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#tijeras"/></svg>
+<section class="portada con-foto completa" id="inicio">
+  <img class="portada-img" src="../_assets/fotos/peluqueria-1.webp" alt="" fetchpriority="high" decoding="async">
+  <span class="portada-velo" aria-hidden="true"></span>
   <div class="dentro">
+    <div class="portada-t">
     <p class="antetitulo">Peluquería y estética · Prosperidad</p>
     <h1>Peluquería y estética en Prosperidad</h1>
     <p class="intro">Corte, color y estética con cita previa en Prosperidad. Reserva en 30 segundos, a cualquier hora.</p>
@@ -39,6 +41,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Avenida de América 23</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -109,16 +112,9 @@
   <div class="dentro">
     <h2 id="t-sobre">División</h2>
     <p class="presentacion">División es un salón de peluquería y estética de Prosperidad. Te escuchamos antes de coger las tijeras y te decimos el precio antes de empezar.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/peluqueria-2.webp" alt="División" loading="lazy" decoding="async"><img src="../_assets/fotos/peluqueria-3.webp" alt="División" loading="lazy" decoding="async"><img src="../_assets/fotos/peluqueria-4.webp" alt="División" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Reserva 24/7</b><span>Coge cita de noche o en domingo, cuando mejor te venga.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Precios claros</b><span>Sabes lo que cuesta cada servicio antes de venir.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Recordatorio</b><span>Te avisamos por WhatsApp el día antes.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elige servicio</b><span>Corte, color, mechas, manicura…</span></li><li><b>Escoge día y hora</b><span>Ves los huecos libres al momento.</span></li><li><b>Listo</b><span>Te llega la confirmación por WhatsApp.</span></li>    </ol>
   </div>
 </section>
 
@@ -166,7 +162,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de División" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="D" aria-hidden="true"></span><div><b>División</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -175,6 +171,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Divisi\u00f3n. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte y peinado: 28 \u20ac\nColor ra\u00edz: desde 38 \u20ac\nMechas: desde 65 \u20ac\nManicura semipermanente: 20 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuestan las mechas?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Avenida de Am\u00e9rica 23, 28002 Madrid", "horario": {"1": [[600, 1200]], "2": [[600, 1200]], "3": [[600, 1200]], "4": [[600, 1200]], "5": [[570, 900]]}, "horario_ejemplo": true, "nombre": "Divisi\u00f3n", "produccion": false, "reserva": {"cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Pelo largo"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte y peinado", "Lavar, cortar y secar", "28 \u20ac"], ["Color ra\u00edz", "Incluye peinado", "desde 38 \u20ac"], ["Mechas / balayage", "Seg\u00fan largo", "desde 65 \u20ac"], ["Manicura semipermanente", "45 minutos", "20 \u20ac"], ["Limpieza facial", "60 minutos", "40 \u20ac"]], "telefono": "915 63 73 14", "tipo": "peluqueria", "tono": "cercano", "usted": false, "utilidad": {"botones": [["S\u00ed, all\u00ed estar\u00e9", "\u00a1Genial! Hasta ma\u00f1ana, Luc\u00eda."], ["Cambiar hora", "Sin problema: tenemos hueco el jueves a las 12:30 o el s\u00e1bado a las 10:00."]], "mensajes": [["negocio", "Hola, Luc\u00eda. Te recordamos tu cita de color en Divisi\u00f3n ma\u00f1ana a las 11:00. \u00bfTe esperamos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si te surge algo, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
