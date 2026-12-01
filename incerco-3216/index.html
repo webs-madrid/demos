@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Incerco · Propuesta de web</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Propuesta de diseño de web para Incerco.">
+<meta name="theme-color" content="#0369a1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230369a1%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<style>:root{--acento:#0369a1}</style>
+</head>
+<body data-tono="directo" data-tipo="reformas" data-oscuro>
+<div class="franja" role="note">Propuesta de diseño para Incerco. No es su web oficial.</div>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Incerco, inicio">
+<span class="mono" data-ini="I" aria-hidden="true"></span>    <span class="marca-t"><b>Incerco</b><small>Reformas y reparaciones · Pacífico</small></span>
+  </a>
+  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Incerco%2C%20Avenida%20del%20Mediterr%C3%A1neo%2016%2C%2028007%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#llave"/></svg>
+  <div class="dentro">
+    <p class="antetitulo">Reformas y reparaciones · Pacífico</p>
+    <h1>Lo arreglamos rápido y bien</h1>
+    <p class="intro">Fontanería, electricidad, cerrajería y reformas en Pacífico. Pide presupuesto con fotos y te contestamos en el día.</p>
+    <div class="acciones">
+      <a class="boton" href="#reserva">Pedir presupuesto</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Incerco%2C%20Avenida%20del%20Mediterr%C3%A1neo%2016%2C%2028007%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+    </div>
+    <ul class="rapidos">
+      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
+      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Avenida del Mediterráneo 16</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
+  <div class="dentro">
+    <h2 id="t-util">Presupuesto por WhatsApp, con foto</h2>
+    <p class="sub">Nos mandas una foto, te decimos el precio y quedamos. Sin visitas para nada.</p>
+    <div class="chat" id="chatUtil" aria-live="polite">
+      <div class="chat-cab"><span class="mono peque" data-ini="I" aria-hidden="true"></span><div><b>Incerco</b><small>WhatsApp</small></div></div>
+      <div class="chat-msgs" id="chatMsgs">
+<div class="msg yo">Hola, gotea el grifo de la cocina. Os mando foto.</div><div class="msg yo foto"><svg><use href="../_assets/iconos.svg#camara"/></svg><span>grifo.jpg</span></div>
+<div class="msg ellos">Gracias, Carmen. Es el cartucho: 65 € con material. ¿Te viene bien mañana a las 10:00?</div>      </div>
+      <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Sí, perfecto</button><button type="button" data-i="1">Otro día</button>      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="servicios">
+      <li><span class="s-n">Fontanería<small>Fugas, atascos, termos y grifos</small></span><span class="s-p">desde 45 € la salida</span></li>
+      <li><span class="s-n">Electricidad<small>Averías, cuadros y boletines</small></span><span class="s-p">desde 45 € la salida</span></li>
+      <li><span class="s-n">Cerrajería urgente<small>Aperturas 24 h</small></span><span class="s-p">desde 70 €</span></li>
+      <li><span class="s-n">Reforma de baño<small>Llave en mano</small></span><span class="s-p">a presupuesto</span></li>
+      <li><span class="s-n">Reforma de cocina<small>Llave en mano</small></span><span class="s-p">a presupuesto</span></li>
+      <li><span class="s-n">Pintura<small>Pisos y locales</small></span><span class="s-p">a presupuesto</span></li>
+    </ul>
+<p class="nota">Precios orientativos de ejemplo.</p>  </div>
+</section>
+
+<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
+  <div class="dentro">
+    <h2 id="t-res">Pedir presupuesto</h2>
+    <p class="sub">Cuéntanos qué necesitas y te contestamos en el día.</p>
+    <div class="tarjeta-res" id="flujo">
+      <p class="paso">Paso 1</p>
+      <h3>¿Qué necesitas?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDatos" hidden>
+        <p class="paso" id="pasoDatos">Último paso</p>
+        <h3>Tus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label class="ancho">Describe el trabajo<textarea id="fExtra" placeholder="Gotea el grifo de la cocina"></textarea></label>        </div>
+<label class="check"><input type="checkbox" id="fUrgente"> Es urgente</label>        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Incerco use mis datos para contestar mi solicitud.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir presupuesto</button>
+      </div>
+    </div>
+    <div class="tarjeta-res hecho" id="hecho" hidden>
+      <p class="sello">Presupuesto pedido</p>
+      <p id="textoOk"></p>
+      <p class="sub">Te contestaríamos por WhatsApp con el presupuesto o para ir a verlo.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="dentro">
+    <h2 id="t-sobre">Incerco</h2>
+    <p class="presentacion">Incerco hace reparaciones y reformas en Pacífico y alrededores. Antes de empezar te damos el precio por escrito, y cumplimos la fecha que te decimos.</p>
+    <ul class="ventajas">
+<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto con fotos</b><span>Sabes lo que cuesta antes de que vayamos.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Urgencias</b><span>Fugas, cortes de luz o puertas cerradas: te atendemos en el día.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Precio cerrado</b><span>Lo que te decimos es lo que pagas.</span></div></li>    </ul>
+  </div>
+</section>
+
+<section class="bloque pasos" aria-labelledby="t-pasos">
+  <div class="dentro">
+    <h2 id="t-pasos">Así de fácil</h2>
+    <ol class="lista-pasos">
+<li><b>Cuéntanos qué pasa</b><span>Con una foto si puedes.</span></li><li><b>Te damos el precio</b><span>Por WhatsApp, en el día.</span></li><li><b>Lo arreglamos</b><span>En la fecha acordada.</span></li>    </ol>
+  </div>
+</section>
+
+<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+  <div class="dentro">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+<details><summary>¿Cuánto cuesta la salida?</summary><p>Desde 45 € con la primera hora incluida.</p></details><details><summary>¿Hacéis urgencias?</summary><p>Sí. Marca «Es urgente» al pedir presupuesto o llámanos.</p></details><details><summary>¿Trabajáis en mi zona?</summary><p>En todo Madrid y alrededores. Dinos tu código postal y te lo confirmamos.</p></details><details><summary>¿Dais factura?</summary><p>Sí, siempre, con el IVA desglosado.</p></details>    </div>
+  </div>
+</section>
+
+<section class="bloque donde" id="donde" aria-labelledby="t-donde">
+  <div class="dentro">
+    <h2 id="t-donde">Dónde estamos</h2>
+    <div class="donde-grid">
+      <div class="tarjeta">
+        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Avenida del Mediterráneo 16, 28007 Madrid</span></p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Incerco%2C%20Avenida%20del%20Mediterr%C3%A1neo%2016%2C%2028007%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="tarjeta">
+        <h3>Horario <small>(de ejemplo)</small></h3>
+        <table class="horario" id="tablaHorario">
+<tr><th scope="row">Lunes a viernes</th><td><span class="fr">8:00–19:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="dentro">
+    <p class="pie-nombre">Incerco</p>
+    <p>Avenida del Mediterráneo 16 · Retiro, Madrid</p>
+    <div class="legal">
+      <details id="aviso-legal"><summary>Aviso legal</summary>
+<p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
+      <details id="privacidad"><summary>Privacidad</summary>
+        <p>Los datos que nos envíes solo se usan para gestionar tu cita o tu solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puedes pedir verlos, corregirlos o borrarlos cuando quieras: basta con escribirnos. Responsable: Incerco.</p>
+      </details>
+      <details id="cookies"><summary>Cookies</summary>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+      </details>
+    </div>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Incerco." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+  </div>
+</footer>
+
+<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Incerco" hidden>
+  <div class="asis-cab"><span class="mono peque" data-ini="I" aria-hidden="true"></span><div><b>Incerco</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|\\bya\\b|ahora mismo|inund|sin luz|cerrad|llaves", "Entendido, es urgente. D\u00e9janos tu m\u00f3vil y la direcci\u00f3n en el formulario y te llamamos en minutos."], ["zona|barrio|vienes|trabaj[a\u00e1]is", "Trabajamos en todo Madrid y alrededores. Dime tu c\u00f3digo postal y te confirmo."]], "hecho": "Perfecto: elige el servicio, cu\u00e9ntanos el trabajo y, si puedes, m\u00e1ndanos una foto por WhatsApp \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Incerco. Cu\u00e9ntame qu\u00e9 necesitas, en qu\u00e9 zona y si es urgente, y te damos presupuesto.", "precios": "Salida y primera hora: desde 45 \u20ac\nAperturas de puerta: desde 70 \u20ac\nReformas: presupuesto gratis y sin compromiso\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la salida?", "Es urgente", "\u00bfTrabaj\u00e1is en mi zona?", "Pedir presupuesto"]}, "direccion": "Avenida del Mediterr\u00e1neo 16, 28007 Madrid", "horario": {"0": [[480, 1140]], "1": [[480, 1140]], "2": [[480, 1140]], "3": [[480, 1140]], "4": [[480, 1140]]}, "horario_ejemplo": true, "nombre": "Incerco", "produccion": false, "reserva": {"cta": "Pedir presupuesto", "extra": ["Describe el trabajo", "Gotea el grifo de la cocina"], "modo": "presupuesto", "ok": "Presupuesto pedido", "ok_texto": "Te contestar\u00edamos por WhatsApp con el presupuesto o para ir a verlo.", "titulo": "\u00bfQu\u00e9 necesitas?", "urgente": true}, "servicios": [["Fontaner\u00eda", "Fugas, atascos, termos y grifos", "desde 45 \u20ac la salida"], ["Electricidad", "Aver\u00edas, cuadros y boletines", "desde 45 \u20ac la salida"], ["Cerrajer\u00eda urgente", "Aperturas 24 h", "desde 70 \u20ac"], ["Reforma de ba\u00f1o", "Llave en mano", "a presupuesto"], ["Reforma de cocina", "Llave en mano", "a presupuesto"], ["Pintura", "Pisos y locales", "a presupuesto"]], "telefono": "", "tipo": "reformas", "tono": "directo", "usted": false, "utilidad": {"botones": [["S\u00ed, perfecto", "Apuntado: ma\u00f1ana a las 10:00. Te avisamos al salir para all\u00e1."], ["Otro d\u00eda", "Sin problema. \u00bfTe va el jueves por la tarde?"]], "mensajes": [["cliente", "Hola, gotea el grifo de la cocina. Os mando foto."], ["foto", "grifo.jpg"], ["negocio", "Gracias, Carmen. Es el cartucho: 65 \u20ac con material. \u00bfTe viene bien ma\u00f1ana a las 10:00?"]], "texto": "Nos mandas una foto, te decimos el precio y quedamos. Sin visitas para nada.", "tipo": "chat", "titulo": "Presupuesto por WhatsApp, con foto"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+</body>
+</html>
