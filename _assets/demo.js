@@ -293,6 +293,18 @@
   document.addEventListener("web-cambiada", aplicarCambios);
   window.addEventListener("storage", e => { if (e.key === CLAVE) aplicarCambios(); });
 
+  /* ---------------------------------------------------------------- horario de clases: un día cada vez (empieza por hoy) */
+  if ($("clases")) {
+    const botones = [...document.querySelectorAll(".clases-dias [data-dia]")];
+    const ver = i => {
+      botones.forEach(b => b.setAttribute("aria-selected", String(+b.dataset.dia === i)));
+      document.querySelectorAll(".clases-lista").forEach(l => { l.hidden = +l.dataset.lista !== i; });
+    };
+    botones.forEach(b => b.addEventListener("click", () => ver(+b.dataset.dia)));
+    const hoy = (ahoraMadrid().dia + 6) % 7;   // 0 = lunes
+    ver(hoy < botones.length ? hoy : 0);
+  }
+
   /* ---------------------------------------------------------------- chat de ejemplo (recordatorios, presupuestos) */
   const U = D.utilidad || {};
   if (U.tipo === "chat" && $("chatBotones")) {
