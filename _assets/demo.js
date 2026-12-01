@@ -1,4 +1,5 @@
-/* Webs de negocios: reserva, «abierto hoy», chat de ejemplo, seguimiento del vehículo y asistente.
+/* Webs de negocios: reserva, «abierto hoy», WhatsApp con el mensaje ya escrito, «te llamamos», calendario,
+   chat de ejemplo, seguimiento del vehículo y, en la demo, lo que el dueño cambia desde su panel (aviso, precios, fotos).
    Lee los datos de <script id="datos" type="application/json">. Sin dependencias. */
 (() => {
   "use strict";
@@ -6,10 +7,12 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const UD = !!D.usted;
+  const tu = (t, u) => UD ? u : t;
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const CORTOS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
   const hhmm = m => m >= 1440 ? "24:00" : `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
   const franjas = jsDia => D.horario[String((jsDia + 6) % 7)] || [];   // JS: 0 = domingo; datos: 0 = lunes
+  const CLAVE = "panel1:" + location.pathname;                        // lo que guarda el panel del dueño (panel.js)
 
   function ahoraMadrid() {
     const p = new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"})
@@ -58,26 +61,38 @@
     ver();
   }
 
-  /* ---------------------------------------------------------------- hoja de reserva */
-  const hoja = $("reserva");
+  /* ---------------------------------------------------------------- hojas que suben desde abajo (reserva y WhatsApp) */
   let antes = null;
-  function abrirHoja() {
-    if (!hoja || !hoja.hidden) return;
+  const abierta = () => document.querySelector(".hoja:not([hidden])");
+  function abrirHoja(h) {
+    if (!h || !h.hidden) return;
+    const otra = abierta(); if (otra) otra.hidden = true;
     antes = document.activeElement;
-    hoja.hidden = false;
+    h.hidden = false;
     document.documentElement.style.overflow = "hidden";
-    abrir(false);
-    const panel = hoja.querySelector(".hoja-panel"); panel.scrollTop = 0; panel.focus({preventScroll: true});
+    const panel = h.querySelector(".hoja-panel"); panel.scrollTop = 0; panel.focus({preventScroll: true});
   }
   function cerrarHoja() {
-    if (!hoja || hoja.hidden) return;
-    hoja.hidden = true;
+    const h = abierta();
+    if (!h) return;
+    h.hidden = true;
     document.documentElement.style.overflow = "";
     if (antes && antes.focus) antes.focus({preventScroll: true});
   }
+  const hoja = $("reserva");
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-abrir-reserva]");
-    if (a) { e.preventDefault(); abrirHoja(); return; }
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.servicio !== undefined) { st.s = +a.dataset.servicio; st.d = st.h = null; pintar(); }
+      abrirHoja(hoja);
+      if (a.dataset.servicio !== undefined) {
+        const sig = CITA ? $("bloqueDia") : $("bloqueDatos");
+        if (sig) setTimeout(() => sig.scrollIntoView({behavior: "smooth", block: "nearest"}), 60);
+      }
+      return;
+    }
+    if (e.target.closest("[data-abrir-wa]")) { e.preventDefault(); abrirHoja($("wa")); return; }
     const c = e.target.closest("[data-cerrar-reserva]");
     if (c) {
       cerrarHoja();
@@ -89,11 +104,8 @@
       }
     }
   });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    if (hoja && !hoja.hidden) cerrarHoja(); else if (!$("asisPanel").hidden) abrir(false);
-  });
-  if (location.hash === "#reserva") setTimeout(abrirHoja, 0);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarHoja(); });
+  if (location.hash === "#reserva") setTimeout(() => abrirHoja(hoja), 0);
 
   /* ---------------------------------------------------------------- reserva */
   const R = D.reserva || {}, CITA = R.modo !== "presupuesto";
@@ -123,7 +135,7 @@
       $("opsDia").innerHTML = ds.map((d, i) => `<button class="op dia${st.d === i ? " on" : ""}" type="button" data-d="${i}"><small>${d.toDateString() === new Date().toDateString() ? "hoy" : CORTOS[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");
       const hs = st.d === null ? [] : horas(ds[st.d]);
       $("opsHora").innerHTML = hs.map((m, j) => `<button class="op hora${st.h === m ? " on" : ""}" type="button" data-h="${m}" ${ocupada(ds[st.d], j) ? `disabled aria-label="${hhmm(m)}, ocupada"` : ""}>${hhmm(m)}</button>`).join("")
-        || (st.d === null ? "" : `<p class="resumen">${UD ? "Ese día ya no quedan horas: elija otro." : "Ese día ya no quedan horas: elige otro."}</p>`);
+        || (st.d === null ? "" : `<p class="resumen">${tu("Ese día ya no quedan horas: elige otro.", "Ese día ya no quedan horas: elija otro.")}</p>`);
       $("bloqueDia").hidden = st.s === null;
       $("bloqueDatos").hidden = st.h === null;
       if (st.h !== null) $("resumen").textContent = `${D.servicios[st.s][0]}, ${ds[st.d].toLocaleDateString("es-ES", {weekday: "long", day: "numeric", month: "long"})} a las ${hhmm(st.h)}`;
@@ -148,15 +160,17 @@
   });
   ["fNombre", "fTel", "fExtra", "fOk"].forEach(id => $(id) && $(id).addEventListener("input", pintar));
   $("fOk") && $("fOk").addEventListener("change", pintar);
+  let cita = null;   // la última cita pedida (para el calendario)
   $("confirmar").addEventListener("click", () => {
     const s = D.servicios[st.s][0], nombre = $("fNombre").value.trim(), extra = $("fExtra") ? $("fExtra").value.trim() : "";
     let texto;
     if (CITA) {
       const d = dias()[st.d];
       texto = `${nombre}: ${s.toLowerCase()} el ${d.toLocaleDateString("es-ES", {weekday: "long", day: "numeric", month: "long"})} a las ${hhmm(st.h)}.`;
+      cita = {servicio: s, dia: d, min: st.h};
     } else {
       const urg = $("fUrgente") && $("fUrgente").checked;
-      texto = `${nombre}, ${UD ? "hemos recibido su solicitud" : "hemos recibido tu solicitud"}: ${s.toLowerCase()}.${urg ? " Marcada como urgente." : ""}`;
+      texto = `${nombre}, ${tu("hemos recibido tu solicitud", "hemos recibido su solicitud")}: ${s.toLowerCase()}.${urg ? " Marcada como urgente." : ""}`;
     }
     if (!D.produccion) {   // demo: la reserva aparece en el panel del dueño (panel.js)
       const d = CITA ? dias()[st.d] : null;
@@ -174,6 +188,110 @@
   });
   $("otra").addEventListener("click", () => { st.s = st.d = st.h = null; $("flujo").hidden = false; $("hecho").hidden = true; pintar(); });
   pintar();
+
+  /* La cita, en el calendario del móvil del cliente (archivo .ics con aviso dos horas antes): avisa su propio móvil, gratis */
+  const ics = t => t.replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const utc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  $("calendario") && $("calendario").addEventListener("click", () => {
+    if (!cita) return;
+    const ini = new Date(cita.dia); ini.setHours(Math.floor(cita.min / 60), cita.min % 60, 0, 0);
+    const fin = new Date(ini.getTime() + 45 * 60000);
+    const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Panteon//Cita//ES", "BEGIN:VEVENT",
+      `UID:${ini.getTime()}-${Math.random().toString(36).slice(2)}@cita`, `DTSTAMP:${utc(new Date())}`, `DTSTART:${utc(ini)}`, `DTEND:${utc(fin)}`,
+      `SUMMARY:${ics(`${cita.servicio} en ${D.nombre}`)}`, `LOCATION:${ics(D.direccion || "")}`,
+      `DESCRIPTION:${ics(`Cita en ${D.nombre}${D.telefono ? ". Teléfono: " + D.telefono : ""}`)}`,
+      "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", `DESCRIPTION:${ics("Cita en " + D.nombre)}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], {type: "text/calendar;charset=utf-8"}));
+    a.download = "cita.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+
+  /* ---------------------------------------------------------------- WhatsApp con el mensaje ya escrito */
+  if ($("wa")) {
+    const servicio = () => (D.servicios[0] || [""])[0].toLowerCase();
+    const MOTIVOS = CITA ? [
+      [R.cta || "Pedir cita", tu(`Hola, quería pedir cita para ${servicio()}. ¿Tenéis hueco esta semana?`, `Hola, quería pedir cita para ${servicio()}. ¿Tienen hueco esta semana?`)],
+      ["Preguntar un precio", tu(`Hola, ¿cuánto cuesta ${servicio()}?`, `Hola, ¿podrían decirme cuánto cuesta ${servicio()}?`)],
+      ["Cambiar o anular mi cita", tu("Hola, tengo cita el … a las … y necesito cambiarla.", "Hola, tengo cita el … a las … y necesito cambiarla.")],
+      ["Otra cosa", "Hola, "],
+    ] : [
+      [R.cta || "Pedir presupuesto", tu(`Hola, quería pedir presupuesto para ${servicio()}.`, `Hola, quería pedir presupuesto para ${servicio()}.`)],
+      ["Mandar fotos de lo que necesito", tu("Hola, os mando unas fotos de lo que necesito: …", "Hola, les mando unas fotos de lo que necesito: …")],
+      ["Preguntar un precio", tu(`Hola, ¿cuánto cuesta ${servicio()}?`, `Hola, ¿podrían decirme cuánto cuesta ${servicio()}?`)],
+      ["Otra cosa", "Hola, "],
+    ];
+    $("waMotivos").innerHTML = MOTIVOS.map(([t], i) => `<button class="op" type="button" data-m="${i}">${esc(t)}</button>`).join("");
+    $("waMotivos").addEventListener("click", e => {
+      const b = e.target.closest("[data-m]"); if (!b) return;
+      $("waMotivos").querySelectorAll(".op").forEach(x => x.classList.toggle("on", x === b));
+      $("waTexto").value = MOTIVOS[+b.dataset.m][1];
+      $("waBloque").hidden = false;
+      if ($("waDemo")) $("waDemo").hidden = true;
+      setTimeout(() => $("waBloque").scrollIntoView({behavior: "smooth", block: "nearest"}), 30);
+    });
+    $("waEnviar").addEventListener("click", () => {
+      const txt = $("waTexto").value.trim();
+      if (!txt) return;
+      if (D.produccion && D.whatsapp_negocio) {
+        window.open(`https://wa.me/${D.whatsapp_negocio}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+      } else if ($("waDemo")) {
+        $("waDemoMsg").textContent = txt;
+        $("waDemo").hidden = false;
+        setTimeout(() => $("waDemo").scrollIntoView({behavior: "smooth", block: "nearest"}), 30);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- «¿No te cogemos el teléfono? Te llamamos» */
+  if ($("formLlamar")) {
+    const valido = () => $("lNombre").value.trim().length > 1 && $("lTel").value.replace(/\D/g, "").length >= 9 && $("lOk").checked;
+    ["lNombre", "lTel", "lOk"].forEach(id => $(id).addEventListener("input", () => { $("lEnviar").disabled = !valido(); }));
+    $("lOk").addEventListener("change", () => { $("lEnviar").disabled = !valido(); });
+    $("formLlamar").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!valido()) return;
+      const n = $("lNombre").value.trim(), t = $("lTel").value.trim(), f = $("lFranja").value;
+      if (D.produccion && D.whatsapp_negocio) {
+        window.open(`https://wa.me/${D.whatsapp_negocio}?text=${encodeURIComponent(`Hola, soy ${n}. ¿Me podéis llamar al ${t}? ${f}.`)}`, "_blank", "noopener");
+      } else {
+        document.dispatchEvent(new CustomEvent("llamada-demo", {detail: {nombre: n, telefono: t, franja: f}}));
+      }
+      $("formLlamar").hidden = true;
+      $("llamarOk").textContent = D.produccion ? tu(`Gracias, ${n}. Te llamamos ${f.toLowerCase()}.`, `Gracias, ${n}. Le llamamos ${f.toLowerCase()}.`)
+        : `Hecho, ${n}. ${D.nombre} lo recibe en su panel para llamarte ${f.toLowerCase()}.`;
+      $("llamarOk").hidden = false;
+    });
+  }
+
+  /* ---------------------------------------------------------------- demo: lo que el dueño cambia desde su panel */
+  function aplicarCambios() {
+    if (D.produccion) return;
+    let E = {};
+    try { E = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { E = {}; }
+    const W = E.web || {};
+    const aviso = $("avisoWeb");
+    if (aviso) {
+      aviso.hidden = !(W.avisoOn && (W.aviso || "").trim());
+      aviso.querySelector("span").textContent = (W.aviso || "").trim();
+    }
+    Object.entries(W.precios || {}).forEach(([i, v]) => {
+      const li = document.querySelector(`#servicios li[data-i="${i}"] .s-p`);
+      if (li) li.textContent = v;
+      if (D.servicios[+i]) D.servicios[+i][2] = v;
+    });
+    const fotos = (W.fotos || []).filter(Boolean);
+    if ($("trabajos")) {
+      $("trabajos").hidden = !fotos.length;
+      $("galTrabajos").innerHTML = fotos.map(f => `<img src="${f}" alt="Trabajo de ${esc(D.nombre)}" loading="lazy">`).join("");
+    }
+    if (st.s === null) pintar();
+  }
+  aplicarCambios();
+  document.addEventListener("web-cambiada", aplicarCambios);
+  window.addEventListener("storage", e => { if (e.key === CLAVE) aplicarCambios(); });
 
   /* ---------------------------------------------------------------- chat de ejemplo (recordatorios, presupuestos) */
   const U = D.utilidad || {};
@@ -210,40 +328,4 @@
     $("segAvanzar").addEventListener("click", () => { paso = paso === pasos.length - 1 ? 0 : paso + 1; if (!paso) aceptado = false; pintarSeg(); });
     pintarSeg();
   }
-
-  /* ---------------------------------------------------------------- asistente */
-  const A = D.asistente || {};
-  const textoHorario = () => {
-    const filas = [...document.querySelectorAll("#tablaHorario tr")].map(tr => `${tr.cells[0].textContent}: ${[...tr.cells[1].querySelectorAll(".fr")].map(s => s.textContent).join(" y ")}`);
-    return filas.join("\n") + (D.horario_ejemplo ? "\n(horario de ejemplo)" : "");
-  };
-  const tu = (t, u) => UD ? u : t;
-  function responder(q) {
-    const t = q.toLowerCase();
-    for (const [patron, respuesta] of (A.extra || [])) if (new RegExp(patron, "i").test(t)) return [respuesta];
-    if (/hora|abr|cerr|horario/.test(t)) return ["Nuestro horario:\n" + textoHorario()];
-    if (/d[oó]nde|direcci|llegar|ubicaci|calle|zona/.test(t)) return [`Estamos en ${D.direccion}.`];
-    if (/precio|cu[aá]nto|cuesta|tarifa|vale|alquiler|compra|revisi|aceite|neum|mes/.test(t)) return [A.precios || tu("Te paso los precios por WhatsApp.", "Le paso los precios por WhatsApp.")];
-    if (/reserv|cita|pedir|visita|prueba|presupuesto|matr[ií]c|apunt|valor|vender|clase/.test(t)) return [A.hecho || tu("Claro, te llevo a las reservas 👇", "Claro, le llevo a las reservas 👇"), "#reserva"];
-    if (/hola|buenas|hey/.test(t)) return [A.hola];
-    if (/tel[eé]fono|llamar|whatsapp/.test(t) && D.telefono) return [`${tu("Llámanos", "Llámenos")} o ${tu("escríbenos", "escríbanos")} al ${D.telefono}.`];
-    return [tu(`Eso te lo contesta en persona el equipo de ${D.nombre}: les paso tu mensaje y te escriben por WhatsApp en cuanto puedan.`,
-               `Eso se lo contesta en persona el equipo de ${D.nombre}: les paso su mensaje y le escriben por WhatsApp en cuanto puedan.`)];
-  }
-  const msgs = $("asisMsgs");
-  function decir(t, quien) { const el = document.createElement("div"); el.className = `msg ${quien}`; el.textContent = t; msgs.appendChild(el); msgs.scrollTop = msgs.scrollHeight; }
-  function preguntar(q) {
-    decir(q, "yo");
-    const [r, ancla] = responder(q);
-    setTimeout(() => { decir(r, "ellos"); if (ancla) setTimeout(abrirHoja, 1100); }, 450);
-  }
-  $("asisRap").innerHTML = (A.rapidas || []).map(r => `<button type="button">${esc(r)}</button>`).join("");
-  $("asisRap").addEventListener("click", e => { const b = e.target.closest("button"); if (b) preguntar(b.textContent); });
-  $("asisForm").addEventListener("submit", e => { e.preventDefault(); const v = $("asisTxt").value.trim(); if (v) { preguntar(v); $("asisTxt").value = ""; } });
-  function abrir(si) {
-    $("asisPanel").hidden = !si; $("asisAbrir").setAttribute("aria-expanded", si);
-    if (si && !msgs.childElementCount) decir(A.hola || tu(`¡Hola! Soy el asistente de ${D.nombre}. ¿En qué te ayudo?`, `Hola, soy el asistente de ${D.nombre}. ¿En qué le puedo ayudar?`), "ellos");
-  }
-  $("asisAbrir").addEventListener("click", () => abrir($("asisPanel").hidden));
-  $("asisCerrar").addEventListener("click", () => abrir(false));
 })();

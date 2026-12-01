@@ -21,10 +21,18 @@
   let E = {};
   try { E = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { E = {}; }
   E.reservas = E.reservas || []; E.el = E.el || {}; E.docs = E.docs || []; E.pisos = E.pisos || [];
+  E.llamadas = E.llamadas || []; E.web = Object.assign({aviso: "", avisoOn: false, precios: {}, fotos: []}, E.web || {});
+  E.recordados = E.recordados || {};
   E.avisos = E.avisos || {}; E.hechos = E.hechos || {};
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { /* sin sitio: sigue en memoria */ } };
   let pestaña = 0, sel = null;
 
+  /* «Te llamamos»: lo que dejan en la web llega aquí (demo.js lanza «llamada-demo») */
+  document.addEventListener("llamada-demo", ev => {
+    E.llamadas.unshift(Object.assign({cuando: ahora(), nueva: true}, ev.detail));
+    E.llamadas = E.llamadas.slice(0, 5);
+    guardar();
+  });
   /* Las reservas de la web llegan aquí (demo.js lanza «reserva-demo») */
   document.addEventListener("reserva-demo", ev => {
     E.reservas.unshift(Object.assign({cuando: ahora(), nueva: true}, ev.detail));
@@ -49,7 +57,7 @@
     cerrarMovil();
     document.documentElement.style.overflow = "";
     if (location.hash === "#panel") history.replaceState(null, "", location.pathname + location.search);
-    E.reservas.forEach(r => r.nueva = false); guardar();
+    E.reservas.forEach(r => r.nueva = false); E.llamadas.forEach(r => r.nueva = false); guardar();
     antes?.focus?.({preventScroll: true});
   }
   document.addEventListener("click", e => {
@@ -100,11 +108,12 @@
 
   function pintar() {
     tabs.innerHTML = P.pestañas.map((t, i) =>
-      `<button type="button" role="tab" aria-selected="${i === pestaña}" data-tab="${i}">${esc(t)}${i === 0 && E.reservas.some(r => r.nueva) ? `<i class="pn-punto" aria-label="hay nuevas"></i>` : ""}</button>`).join("");
-    const vistas = {agenda: [vAgenda, vAvisos], seguimiento: [vSeguimiento, vAvisos],
-                    documentos: [vDocumentos, vPlazos], captacion: [vPropietarios, vCompradores]}[P.clase];
+      `<button type="button" role="tab" aria-selected="${i === pestaña}" data-tab="${i}">${esc(t)}${i === 0 && (E.reservas.some(r => r.nueva) || E.llamadas.some(r => r.nueva)) ? `<i class="pn-punto" aria-label="hay nuevas"></i>` : ""}</button>`).join("");
+    const vistas = {agenda: [vAgenda, vAvisos, vWeb], seguimiento: [vSeguimiento, vAvisos, vWeb],
+                    documentos: [vDocumentos, vPlazos, vWeb], captacion: [vPropietarios, vCompradores, vWeb]}[P.clase];
     if (pestaña >= vistas.length) pestaña = 0;
     cuerpo.innerHTML = vistas[pestaña]();
+    pintarQR();
   }
 
   /* ---------------------------------------------------------------- piezas */
@@ -119,6 +128,12 @@
       <div><b>${esc(r.nombre)}</b><small>${esc(r.servicio)}${r.dia ? ", " + esc(r.dia) : ""}</small></div>
       ${chip("Desde tu web", "pn-chip-web")}</li>`;
   }
+  function bloqueLlamadas() {
+    if (!E.llamadas.length) return "";
+    return `<section class="pn-bloque"><h3>Te han pedido que les llames</h3><ul class="pn-lista">${E.llamadas.map(l =>
+      `<li class="pn-fila${l.nueva ? " pn-nueva" : ""}"><span class="pn-hora">${esc(l.cuando)}</span><div><b>${esc(l.nombre)}</b><small>${esc(l.telefono)}, ${esc((l.franja || "").toLowerCase())}</small></div>
+       <a class="pn-boton pn-peq" href="tel:${esc((l.telefono || "").replace(/[^\d+]/g, ""))}">${ico("tel")} Llamar</a></li>`).join("")}</ul></section>`;
+  }
   function bloqueWeb(titulo) {
     if (!E.reservas.length) return "";
     return `<section class="pn-bloque"><h3>${esc(titulo)}</h3><ul class="pn-lista">${E.reservas.map(filaWeb).join("")}</ul></section>`;
@@ -127,7 +142,7 @@
   /* ---------------------------------------------------------------- AGENDA */
   function vAgenda() {
     const clases = !!P.grupos;
-    let h = `<p class="pn-fecha">${esc(hoy())}</p>`;
+    let h = `<p class="pn-fecha">${esc(hoy())}</p>` + bloqueLlamadas();
     h += bloqueWeb(clases ? "Reservas nuevas desde tu web" : "Citas nuevas desde tu web");
     h += `<section class="pn-bloque"><h3>${esc(P.pestañas[0] === "Hoy" ? "Tu agenda de hoy" : P.pestañas[0] + " de hoy")}</h3><ul class="pn-lista">`;
     P.citas.forEach(([hora, quien, que], i) => {
@@ -136,7 +151,7 @@
           h += `<li class="pn-fila"><span class="pn-hora">${esc(hora)}</span><div><b>${esc(P.hueco.quien)}</b><small>Desde la lista de espera</small></div>${chip("Hueco rellenado", "pn-chip-ok")}</li>`;
         } else {
           h += `<li class="pn-fila pn-hueco"><span class="pn-hora">${esc(hora)}</span><div><b>${P.grupos ? "Plaza libre" : "Hueco libre"}</b><small>${esc(P.hueco.motivo)}</small>
-            ${boton(`Avisar a la lista de espera (${P.hueco.espera})`, "hueco", "", "pn-peq")}</div></li>`;
+            ${boton(`Avisar al primero de la lista de espera`, "hueco", "", "pn-peq")}</div></li>`;
         }
         return;
       }
@@ -157,8 +172,8 @@
     }
     const v = P.vuelve, enviado = E.hechos.vuelve;
     h += `<section class="pn-tarjeta"><p class="pn-grande">${v.n}</p><h3>${esc(v.titulo)}</h3><p>${esc(v.cuando)}</p>
-      ${enviado ? `<p class="pn-hecho">${ico("check")} Aviso enviado a ${v.n}.</p>`
-                : boton("Mandarles el aviso ahora", "vuelve")}</section>`;
+      ${enviado ? `<p class="pn-hecho">${ico("check")} Así con cada uno: un toque y se abre tu WhatsApp con su nombre y el mensaje escrito.</p>`
+                : boton(`Avisar a ${esc(P.vuelve.cliente || P.ejemplo)}`, "vuelve")}</section>`;
     return h;
   }
 
@@ -170,7 +185,7 @@
   }
   function vSeguimiento() {
     if (sel) return vDetalle(P.elementos.find(e => e.id === sel));
-    let h = `<p class="pn-fecha">${esc(hoy())}</p>`;
+    let h = `<p class="pn-fecha">${esc(hoy())}</p>` + bloqueLlamadas();
     h += bloqueWeb(P.que === "obra" ? "Presupuestos pedidos desde tu web" : "Citas nuevas desde tu web");
     h += `<section class="pn-bloque"><h3>${P.que === "obra" ? "Obras en marcha" : `${P.que === "moto" ? "Motos" : "Coches"} en el taller`}</h3><ul class="pn-tarjetas">`;
     P.elementos.forEach(el => {
@@ -217,7 +232,7 @@
 
   /* ---------------------------------------------------------------- DOCUMENTOS (gestorías) */
   function vDocumentos() {
-    let h = `<p class="pn-fecha">${esc(hoy())}</p>` + bloqueWeb("Consultas nuevas desde tu web");
+    let h = `<p class="pn-fecha">${esc(hoy())}</p>` + bloqueLlamadas() + bloqueWeb("Consultas nuevas desde tu web");
     h += `<section class="pn-bloque"><h3>Lo que te han mandado tus clientes</h3><ul class="pn-lista">`;
     E.docs.forEach(d => h += `<li class="pn-fila pn-nueva"><img class="pn-mini" src="${d.foto}" alt=""><div><b>${esc(d.cliente)}</b><small>${esc(d.que)}</small></div>${chip(d.cuando, "pn-chip-web")}</li>`);
     P.recibidos.forEach(d => h += `<li class="pn-fila"><span class="pn-icono">${ico("documento")}</span><div><b>${esc(d.cliente)}</b><small>${esc(d.que)}</small></div>${chip(d.cuando)}</li>`);
@@ -231,19 +246,19 @@
     P.plazos.forEach((p, i) => {
       const hecho = E.hechos["plazo" + i];
       h += `<li><div class="pn-coche"><b>${esc(p.que)}</b><small>Vence el ${esc(p.fecha)}. Afecta a ${p.clientes} clientes.</small>
-        ${hecho ? `<p class="pn-hecho">${ico("check")} Avisados los ${p.clientes}</p>` : boton(`Avisar a los ${p.clientes}`, "plazo", `data-i="${i}"`, "pn-peq")}</div></li>`;
+        ${hecho ? `<p class="pn-hecho">${ico("check")} Aviso por correo a los ${p.clientes}</p>` : boton(`Avisar por correo a los ${p.clientes}`, "plazo", `data-i="${i}"`, "pn-peq")}</div></li>`;
     });
-    return h + `</ul></section>` + vAvisos();
+    return h + `</ul></section>` + vResenas();
   }
 
   /* ---------------------------------------------------------------- CAPTACIÓN (inmobiliarias) */
   function vPropietarios() {
-    let h = `<p class="pn-fecha">${esc(hoy())}</p>`;
+    let h = `<p class="pn-fecha">${esc(hoy())}</p>` + bloqueLlamadas();
     h += `<section class="pn-bloque"><h3>Propietarios que quieren vender</h3><ul class="pn-lista">`;
     E.reservas.forEach(r => h += `<li class="pn-fila pn-nueva"><span class="pn-icono">${ico("casa")}</span><div><b>${esc(r.nombre)}</b><small>${esc(r.servicio)}${r.extra ? ": " + esc(r.extra) : ""}</small></div>${chip("Desde tu web, " + r.cuando, "pn-chip-web")}</li>`);
     P.propietarios.forEach(r => h += `<li class="pn-fila"><span class="pn-icono">${ico("casa")}</span><div><b>${esc(r.cliente)}</b><small>${esc(r.que)}, ${esc(rellenar(r.donde))}</small></div>${chip(r.cuando)}</li>`);
     h += `</ul><p class="pn-nota">Piden la valoración desde tu web a cualquier hora y te llega al momento. Pruébalo en la web: «${esc(D.reserva?.cta || "Valorar")}».</p></section>`;
-    return h + vAvisos();
+    return h + vResenas();
   }
   function vCompradores() {
     const piso = E.pisos[0];
@@ -263,17 +278,102 @@
     return h + `</section>`;
   }
 
-  /* ---------------------------------------------------------------- AVISOS SOLOS */
+  /* ---------------------------------------------------------------- AVISOS: un toque cada uno */
   function vAvisos() {
-    const ejemplo = {cliente: P.clase === "seguimiento" ? (P.elementos[0] || {}).cliente : P.ejemplo,
-                     hora: (P.citas || [["10:30"]])[0][0], servicio: (D.servicios[0] || [""])[0].toLowerCase()};
-    return `<section class="pn-bloque"><h3>Lo que se manda solo</h3><p class="pn-nota">Lo dejas puesto una vez y no vuelves a pensar en ello.</p>
-      <ul class="pn-avisos">${P.avisos.map((a, i) => {
-        const on = E.avisos[i] ?? a.on;
-        return `<li><label class="pn-interruptor"><input type="checkbox" data-aviso="${i}" ${on ? "checked" : ""}><span></span></label>
-          <div><b>${esc(a.t)}</b><small>${esc(a.d)}</small>
-          <details><summary>Ver el mensaje</summary><p class="pn-burbuja">${esc(rellenar(a.m, ejemplo))}</p></details></div></li>`;
-      }).join("")}</ul></section>`;
+    let h = "";
+    if (P.clase === "agenda") {
+      const manana = (P.citas || []).filter(c => c[1]).slice(0, 4);
+      h += `<section class="pn-bloque"><h3>${P.grupos ? "Clases de mañana" : "Citas de mañana"}</h3>
+        <p class="pn-nota">Un toque y se abre tu WhatsApp con el recordatorio escrito; tú le das a enviar. Y quien reserva en tu web se lo apunta en su calendario.</p>
+        <ul class="pn-lista">${manana.map(([hora, quien, que], i) => `<li class="pn-fila"><span class="pn-hora">${esc(hora)}</span>
+          <div><b>${esc(quien)}</b><small>${esc(que)}</small></div>
+          ${E.recordados[i] ? chip("Recordado", "pn-chip-ok") : boton("Recordar", "recordar", `data-i="${i}"`, "pn-peq")}</li>`).join("")}</ul></section>`;
+    } else {
+      const otros = P.avisos.filter(a => !/reseña/i.test(a.t));
+      h += `<section class="pn-bloque"><h3>Avisos con un toque</h3>
+        <p class="pn-nota">Se abre tu WhatsApp con el mensaje escrito y el nombre de tu cliente; tú le das a enviar.</p>
+        <ul class="pn-avisos">${otros.map((a, i) => `<li><span class="pn-icono">${ico("chat")}</span><div><b>${esc(a.t)}</b><small>${esc(a.d)}</small>
+          ${boton("Ver el mensaje", "aviso-ej", `data-i="${P.avisos.indexOf(a)}"`, "pn-peq pn-claro")}</div></li>`).join("")}</ul></section>`;
+    }
+    return h + vResenas();
+  }
+
+  /* ---------------------------------------------------------------- RESEÑAS: pedirlas con un toque y cartel con QR */
+  function vResenas() {
+    const r = P.avisos.find(a => /reseña/i.test(a.t));
+    return `<section class="pn-tarjeta pn-resenas"><h3>${ico("check")} Opiniones en Google</h3>
+      <p>Después de atender a alguien, un toque y le llega tu enlace para que deje su opinión.</p>
+      ${r ? boton(`Pedir opinión a ${esc(P.ejemplo)}`, "pedir-resena", "", "pn-ancho") : ""}
+      <div class="pn-qr"><div class="pn-qr-img" id="qrResena" aria-label="Código QR para dejar una opinión"></div>
+      <div><b>Cartel para el mostrador</b><small>Tus clientes lo escanean y dejan su opinión en tu ficha de Google.</small>
+      ${boton("Descargar el cartel", "cartel", "", "pn-peq pn-claro")}</div></div></section>`;
+  }
+  function pintarQR() {
+    const caja = cuerpo.querySelector("#qrResena");
+    if (!caja || typeof qrcode !== "function") return;
+    const q = qrcode(0, "M"); q.addData(P.resena_url || location.href); q.make();
+    caja.innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
+  }
+  function cartel() {
+    if (typeof qrcode !== "function") return;
+    const q = qrcode(0, "M"); q.addData(P.resena_url || location.href); q.make();
+    const n = q.getModuleCount(), lado = 1200, celda = Math.floor(620 / n), x0 = (lado - celda * n) / 2, y0 = 360;
+    const c = document.createElement("canvas"); c.width = lado; c.height = 1600;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#14161a"; g.textAlign = "center";
+    g.font = "700 74px -apple-system, Segoe UI, Roboto, sans-serif"; g.fillText("¿Te hemos atendido bien?", lado / 2, 170);
+    g.font = "400 48px -apple-system, Segoe UI, Roboto, sans-serif"; g.fillText("Déjanos tu opinión en Google", lado / 2, 260);
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + k * celda, y0 + r * celda, celda, celda);
+    g.font = "700 64px -apple-system, Segoe UI, Roboto, sans-serif"; g.fillText(D.nombre, lado / 2, y0 + celda * n + 150);
+    g.font = "400 40px -apple-system, Segoe UI, Roboto, sans-serif"; g.fillStyle = "#5b6370"; g.fillText("Apunta la cámara del móvil al código", lado / 2, y0 + celda * n + 230);
+    const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "cartel-opiniones.png";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------------------------------------------------------------- TU WEB: lo cambias tú desde el móvil */
+  function vWeb() {
+    const W = E.web;
+    return `<p class="pn-nota pn-intro">Lo que cambies aquí sale al momento en tu web. Pruébalo y dale a «Ver mi web».</p>
+      <section class="pn-tarjeta"><h3>Aviso en tu web</h3>
+        <p>Sale arriba del todo, para cierres, vacaciones o cambios de horario.</p>
+        <label class="pn-campo">Texto del aviso<textarea data-web="aviso" placeholder="Cerrado el lunes 8 por festivo. El martes, horario normal.">${esc(W.aviso)}</textarea></label>
+        <div class="pn-botones">${boton(W.avisoOn ? "Cambiar el aviso" : "Poner el aviso", "web-aviso")}${W.avisoOn ? boton("Quitarlo", "web-quitar", "", "pn-claro") : ""}</div>
+      </section>
+      <section class="pn-tarjeta"><h3>Precios</h3>
+        <p>Cambia un precio y dale a guardar.</p>
+        <ul class="pn-precios">${D.servicios.map((x, i) => `<li><span>${esc(x[0])}</span><input data-precio="${i}" value="${esc(W.precios[i] ?? x[2])}" aria-label="Precio de ${esc(x[0])}"></li>`).join("")}</ul>
+        ${boton("Guardar precios", "web-precios", "", "pn-ancho")}
+      </section>
+      <section class="pn-tarjeta pn-foto-t"><h3>${ico("camara")} Fotos de tus trabajos</h3>
+        <p>Haz una foto con el móvil y sale en tu web, en «Nuestros trabajos».</p>
+        <div class="pn-fotos">${W.fotos.map((f, i) => `<figure><img src="${f}" alt=""><button type="button" data-accion="quitar-foto" data-i="${i}" aria-label="Quitar foto">${ico("cerrar")}</button></figure>`).join("")}</div>
+        ${boton(`${ico("camara")} Añadir una foto`, "web-foto", "", "pn-ancho")}
+      </section>
+      <section class="pn-tarjeta"><h3>Tus clientes, en una hoja de cálculo</h3>
+        <p>Nombre, teléfono y último servicio de cada cliente. Te la descargas cuando quieras: son tuyos.</p>
+        ${boton("Descargar mis clientes", "descargar", "", "pn-claro")}
+      </section>
+      ${boton("Ver mi web", "ver-web", "", "pn-ancho")}`;
+  }
+  function avisarWeb(texto) {
+    guardar();
+    document.dispatchEvent(new CustomEvent("web-cambiada"));
+    aviso(texto, ["Ver mi web", "ver-web"]);
+  }
+  function descargarClientes() {
+    const filas = [["Nombre", "Teléfono", "Último servicio", "Desde"]];
+    E.reservas.forEach(r => filas.push([r.nombre, "", r.servicio, "tu web"]));
+    (P.citas || []).filter(c => c[1] && !P.grupos).forEach((c, i) => filas.push([c[1], `6${String(10000000 + i * 1234567).slice(0, 8)}`, c[2], "agenda"]));
+    (P.elementos || []).forEach((e, i) => filas.push([e.cliente, `6${String(20000000 + i * 7654321).slice(0, 8)}`, `${e.titulo} (${e.placa}): ${e.trabajo}`, "taller"]));
+    (P.recibidos || []).forEach(d => filas.push([d.cliente, "", d.que, "documentos"]));
+    (P.propietarios || []).forEach(d => filas.push([d.cliente, "", d.que, "valoración"]));
+    const csv = "\ufeff" + filas.map(f => f.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+    a.download = "mis-clientes.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso("Descargada: mis-clientes.csv (con los datos de ejemplo de esta demo).");
   }
 
   /* ---------------------------------------------------------------- el móvil del cliente */
@@ -325,10 +425,6 @@
   });
 
   /* ---------------------------------------------------------------- acciones */
-  raiz.addEventListener("change", e => {
-    const a = e.target.dataset.aviso;
-    if (a !== undefined) { E.avisos[a] = e.target.checked; guardar(); aviso(e.target.checked ? "Activado: se manda solo." : "Desactivado."); }
-  });
   raiz.addEventListener("click", e => {
     if (e.target.closest("[data-cerrar-panel]")) return cerrar();
     if (e.target.closest("[data-cerrar-movil]")) return cerrarMovil();
@@ -341,11 +437,59 @@
     const st = el ? (E.el[id] = E.el[id] || {}) : null;
     switch (acc) {
       case "ver": sel = id; pintar(); cuerpo.scrollTop = 0; break;
+      case "recordar": {
+        const c = (P.citas || []).filter(x => x[1])[+b.dataset.i];
+        const msgs = abrirMovil(`Tu WhatsApp, con el recordatorio para ${primerNombre(c[1])}`);
+        burbuja(msgs, esc(rellenar(P.avisos[0].m, {cliente: primerNombre(c[1]), hora: c[0], servicio: (c[2] || "").toLowerCase()})), "ellos", 150);
+        burbuja(msgs, "1", "yo", 1700);
+        E.recordados[b.dataset.i] = true; guardar();
+        break;
+      }
+      case "aviso-ej": {
+        const a = P.avisos[+b.dataset.i], quien = P.clase === "seguimiento" ? (P.elementos[0] || {}).cliente : P.ejemplo;
+        const msgs = abrirMovil(`Así le llega a ${quien}`);
+        burbuja(msgs, esc(rellenar(a.m, {cliente: quien})), "ellos", 150);
+        break;
+      }
+      case "pedir-resena": {
+        const a = P.avisos.find(x => /reseña/i.test(x.t));
+        const msgs = abrirMovil(`Así le llega a ${P.ejemplo}`);
+        burbuja(msgs, esc(rellenar(a.m, {cliente: P.ejemplo})).replace("g.page/r/…", "<u>enlace a tu ficha de Google</u>"), "ellos", 150);
+        burbuja(msgs, UD ? "Hecha. Muy contento con el trato." : "¡Hecho! Cinco estrellas.", "yo", 1900);
+        break;
+      }
+      case "cartel": cartel(); break;
+      case "web-aviso": {
+        const t = cuerpo.querySelector('[data-web="aviso"]').value.trim();
+        if (!t) { aviso("Escribe primero el texto del aviso."); break; }
+        Object.assign(E.web, {aviso: t, avisoOn: true}); pintar(); avisarWeb("Aviso puesto: ya sale arriba en tu web.");
+        break;
+      }
+      case "web-quitar": E.web.avisoOn = false; pintar(); avisarWeb("Aviso quitado de tu web."); break;
+      case "web-precios": {
+        cuerpo.querySelectorAll("[data-precio]").forEach(inp => {
+          const i = inp.dataset.precio, v = inp.value.trim(), orig = (D.servicios[+i] || [])[2];
+          if (v && v !== orig) E.web.precios[i] = v; else if (!v || v === orig) delete E.web.precios[i];
+        });
+        avisarWeb("Precios guardados: ya salen en tu web.");
+        break;
+      }
+      case "web-foto":
+        pedirFoto(dato => { E.web.fotos.unshift(dato); E.web.fotos = E.web.fotos.slice(0, 6); pintar(); avisarWeb("Foto subida: ya sale en «Nuestros trabajos»."); });
+        break;
+      case "quitar-foto": E.web.fotos.splice(+b.dataset.i, 1); pintar(); avisarWeb("Foto quitada de tu web."); break;
+      case "descargar": descargarClientes(); break;
+      case "ver-web": {
+        cerrar();
+        const destino = E.web.avisoOn ? document.getElementById("avisoWeb") : E.web.fotos.length ? document.getElementById("trabajos") : document.getElementById("servicios");
+        if (destino) setTimeout(() => destino.scrollIntoView({behavior: "smooth", block: "start"}), 80);
+        break;
+      }
       case "lista": sel = null; pintar(); break;
       case "paso": {
         const s = estadoEl(el);
         st.paso = Math.min(P.pasos.length - 1, s.paso + 1); guardar(); pintar();
-        aviso(`Aviso enviado a ${el.cliente}: «${P.pasos[st.paso]}».`, ["Ver lo que le llega", "ver-paso:" + id]);
+        aviso(`Listo el aviso para ${el.cliente}: «${P.pasos[st.paso]}».`, ["Ver lo que le llega", "ver-paso:" + id]);
         break;
       }
       case "camara":
@@ -365,7 +509,7 @@
       }
       case "ver-cliente": verCliente(el, false); break;
       case "hueco": {
-        const msgs = abrirMovil(`Así les llega a los ${P.hueco.espera} de la lista de espera`);
+        const msgs = abrirMovil(`Así le llega a ${P.hueco.quien}, el primero de la lista de espera`);
         burbuja(msgs, esc(rellenar(P.hueco.m)), "ellos", 150);
         burbuja(msgs, "SÍ", "yo", 1700);
         burbuja(msgs, esc(UD ? `Perfecto, ${P.hueco.quien}. Le esperamos hoy a las ${P.hueco.hora}.` : `¡Hecho, ${P.hueco.quien}! Te esperamos hoy a las ${P.hueco.hora}.`), "ellos", 2600);
@@ -374,7 +518,7 @@
       }
       case "vuelve": {
         const nombre = P.vuelve.cliente || P.ejemplo;
-        const msgs = abrirMovil(`Así le llega a cada uno (${P.vuelve.n} clientes)`);
+        const msgs = abrirMovil(`Así le llega a ${nombre}`);
         burbuja(msgs, esc(rellenar(P.vuelve.m, {cliente: nombre})), "ellos", 150);
         burbuja(msgs, UD ? "Sí, por favor. ¿Tiene algo el jueves por la tarde?" : "¡Sí! ¿Tienes algo el jueves por la tarde?", "yo", 1900);
         pasos.push(setTimeout(() => { E.hechos.vuelve = true; guardar(); }, 2000));
@@ -427,7 +571,7 @@
         break;
       case "plazo": {
         const p = P.plazos[+b.dataset.i];
-        const msgs = abrirMovil(`Así les llega a los ${p.clientes} clientes`);
+        const msgs = abrirMovil(`Así le llega a cada uno de los ${p.clientes}`);
         burbuja(msgs, esc(rellenar(P.m_plazo, {cliente: "Manuel", fecha: p.fecha, que: p.que})), "ellos", 150);
         burbuja(msgs, "Gracias. Mañana se las mando.", "yo", 1800);
         E.hechos["plazo" + b.dataset.i] = true; guardar();
