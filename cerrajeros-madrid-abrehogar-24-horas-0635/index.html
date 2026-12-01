@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-e6600efd61.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-e6600efd61.webp"></head>
 <body data-tipo="reformas" data-tono="directo" data-carta="lista" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Cerrajeros Madrid Abrehogar 24 horas. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,24 +49,42 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-lista">
-      <li>
+      <li data-i="0">
         <span class="s-n">Fontanería</span>
-<span class="s-p">desde 45 € la salida</span><span class="s-d">Fugas, atascos, termos y grifos</span>      </li>
-      <li>
+        <span class="s-p">desde 45 € la salida</span>
+        <span class="s-d">Fugas, atascos, termos y grifos</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Pedir</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Electricidad</span>
-<span class="s-p">desde 45 € la salida</span><span class="s-d">Averías, cuadros y boletines</span>      </li>
-      <li>
+        <span class="s-p">desde 45 € la salida</span>
+        <span class="s-d">Averías, cuadros y boletines</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Pedir</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Cerrajería urgente</span>
-<span class="s-p">desde 70 €</span><span class="s-d">Aperturas 24 h</span>      </li>
-      <li>
+        <span class="s-p">desde 70 €</span>
+        <span class="s-d">Aperturas 24 h</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Pedir</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Reforma de baño</span>
-<span class="s-p">a presupuesto</span><span class="s-d">Llave en mano</span>      </li>
-      <li>
+        <span class="s-p">a presupuesto</span>
+        <span class="s-d">Llave en mano</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Pedir</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Reforma de cocina</span>
-<span class="s-p">a presupuesto</span><span class="s-d">Llave en mano</span>      </li>
-      <li>
+        <span class="s-p">a presupuesto</span>
+        <span class="s-d">Llave en mano</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Pedir</button>
+      </li>
+      <li data-i="5">
         <span class="s-n">Pintura</span>
-<span class="s-p">a presupuesto</span><span class="s-d">Pisos y locales</span>      </li>
+        <span class="s-p">a presupuesto</span>
+        <span class="s-d">Pisos y locales</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="5">Pedir</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
   </div>
@@ -93,6 +113,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Reformas y reparaciones en Argüelles</h2>
     <p class="presentacion">Cerrajeros Madrid Abrehogar 24 horas hace reparaciones y reformas en Argüelles y alrededores. Antes de empezar te damos el precio por escrito, y cumplimos la fecha que te decimos.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Presupuesto con fotos</dt><dd>Sabes lo que cuesta antes de que vayamos.</dd></div><div><dt>Urgencias</dt><dd>Fugas, cortes de luz o puertas cerradas: te atendemos en el día.</dd></div><div><dt>Precio cerrado</dt><dd>Lo que te decimos es lo que pagas.</dd></div>    </dl>
   </div>
@@ -113,7 +134,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Cerrajeros Madrid Abrehogar 24 horas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle de Juan Álvarez Mendizábal 12, 28008 Madrid</p>
-<p><a class="enlace-fuerte" href="tel:+34647199208">647 199 208</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Plaza de España, a 5 min andando; Metro Ventura Rodríguez, a 5 min andando.</span></p><p><a class="enlace-fuerte" href="tel:+34647199208">647 199 208</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No te cogemos el teléfono? Te llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo te viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Cerrajeros Madrid Abrehogar 24 horas use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Mira lo que dicen de nosotros en Google y, si ya has venido, cuéntanos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
         <h3>Horario</h3>
         <table class="horario" id="tablaHorario">
 <tr><th scope="row">Lunes a domingo</th><td><span class="fr">0:00–24:00</span></td></tr>        </table>
@@ -144,7 +182,7 @@
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="tel:+34647199208"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>Llamar</a>
   <a class="principal" href="#reserva" data-abrir-reserva>Pedir presupuesto</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -178,15 +216,30 @@
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Cerrajeros Madrid Abrehogar 24 horas" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="CM" aria-hidden="true"></span><div><b>Cerrajeros Madrid Abrehogar 24 horas</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbenos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige qué necesitas y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Tu mensaje (puedes cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Cerrajeros Madrid Abrehogar 24 horas en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="CM" aria-hidden="true"></span><b>Cerrajeros Madrid Abrehogar 24 horas</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Cerrajeros Madrid Abrehogar 24 horas" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|\\bya\\b|ahora mismo|inund|sin luz|cerrad|llaves", "Entendido, es urgente. D\u00e9janos tu m\u00f3vil y la direcci\u00f3n en el formulario y te llamamos en minutos."], ["zona|barrio|vienes|trabaj[a\u00e1]is", "Trabajamos en todo Madrid y alrededores. Dime tu c\u00f3digo postal y te confirmo."]], "hecho": "Perfecto: elige el servicio, cu\u00e9ntanos el trabajo y, si puedes, m\u00e1ndanos una foto por WhatsApp \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Cerrajeros Madrid Abrehogar 24 horas. Cu\u00e9ntame qu\u00e9 necesitas, en qu\u00e9 zona y si es urgente, y te damos presupuesto.", "precios": "Salida y primera hora: desde 45 \u20ac\nAperturas de puerta: desde 70 \u20ac\nReformas: presupuesto gratis y sin compromiso\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la salida?", "Es urgente", "\u00bfTrabaj\u00e1is en mi zona?", "Pedir presupuesto"]}, "direccion": "Calle de Juan \u00c1lvarez Mendiz\u00e1bal 12, 28008 Madrid", "horario": {"0": [[0, 1440]], "1": [[0, 1440]], "2": [[0, 1440]], "3": [[0, 1440]], "4": [[0, 1440]], "5": [[0, 1440]], "6": [[0, 1440]]}, "horario_ejemplo": false, "iniciales": "CM", "nombre": "Cerrajeros Madrid Abrehogar 24 horas", "panel": {"avisos": [{"d": "Al terminar la jornada, el cliente ve c\u00f3mo va su obra sin tener que pasarse.", "m": "As\u00ed va tu reforma de ba\u00f1o, {cliente}: hoy hemos terminado el alicatado.", "on": true, "t": "Foto del avance cada d\u00eda"}, {"d": "El cliente manda fotos desde la web y t\u00fa contestas con precio sin desplazarte.", "m": "Hola, {cliente}: con las fotos que nos has mandado, el arreglo sale por 180 \u20ac con material. \u00bfTe va bien el jueves?", "on": true, "t": "Presupuesto con foto"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "avisos_paso": ["Hola, {cliente}: gracias por recibirnos. Te mandamos el presupuesto de la {titulo} por aqu\u00ed en 24 horas.", "Presupuesto aceptado, {cliente}. Empezamos el lunes a las 8:00. Cada d\u00eda te mandamos foto del avance.", "As\u00ed va tu {titulo}, {cliente}: hoy hemos terminado el alicatado. Ma\u00f1ana, plato de ducha y mampara.", "\u00a1Terminada, {cliente}! Te mandamos las fotos del resultado. Gracias por confiar en {nombre}."], "clase": "seguimiento", "ejemplo": "Laura", "elementos": [{"cliente": "Carmen", "id": "o1", "paso": 2, "placa": "C/ Ibiza 14, 3\u00baB", "titulo": "Reforma de ba\u00f1o", "trabajo": "Plato de ducha y azulejos"}, {"cliente": "Roberto", "id": "o2", "paso": 1, "placa": "C/ Alcal\u00e1 210, 1\u00baA", "titulo": "Cocina completa", "trabajo": "Muebles, encimera y electricidad"}, {"cliente": "Isabel", "id": "o3", "paso": 0, "placa": "C/ Toledo 88, 5\u00baC", "titulo": "Pintura del piso", "trabajo": "3 habitaciones y sal\u00f3n"}], "foto": {"boton": "Foto del avance o de un imprevisto", "no": "Llamadme antes", "nota": "Al quitar el plato viejo, la tuber\u00eda de desag\u00fce est\u00e1 rota. Hay que cambiarla antes de seguir.", "precio": "120", "si": "S\u00ed, adelante"}, "pasos": ["Visita hecha", "Presupuesto aceptado", "En obra", "Terminada"], "pesta\u00f1as": ["Obras", "Avisos solos"], "que": "obra", "zona": "Arg\u00fcelles"}, "produccion": false, "reserva": {"corta": "Pedir presupuesto", "cta": "Pedir presupuesto", "extra": ["Describe el trabajo", "Gotea el grifo de la cocina"], "modo": "presupuesto", "ok": "Presupuesto pedido", "ok_texto": "Te contestar\u00edamos por WhatsApp con el presupuesto o para ir a verlo.", "titulo": "\u00bfQu\u00e9 necesitas?", "urgente": true}, "servicios": [["Fontaner\u00eda", "Fugas, atascos, termos y grifos", "desde 45 \u20ac la salida"], ["Electricidad", "Aver\u00edas, cuadros y boletines", "desde 45 \u20ac la salida"], ["Cerrajer\u00eda urgente", "Aperturas 24 h", "desde 70 \u20ac"], ["Reforma de ba\u00f1o", "Llave en mano", "a presupuesto"], ["Reforma de cocina", "Llave en mano", "a presupuesto"], ["Pintura", "Pisos y locales", "a presupuesto"]], "telefono": "647 199 208", "tipo": "reformas", "tono": "directo", "usted": false, "utilidad": {"botones": [["S\u00ed, perfecto", "Apuntado: ma\u00f1ana a las 10:00. Te avisamos al salir para all\u00e1."], ["Otro d\u00eda", "Sin problema. \u00bfTe va el jueves por la tarde?"]], "mensajes": [["cliente", "Hola, gotea el grifo de la cocina. Os mando foto."], ["foto", "grifo.jpg"], ["negocio", "Gracias, Carmen. Es el cartucho: 65 \u20ac con material. \u00bfTe viene bien ma\u00f1ana a las 10:00?"]], "texto": "Nos mandas una foto, te decimos el precio y quedamos. Sin visitas para nada.", "tipo": "chat", "titulo": "Presupuesto por WhatsApp, con foto"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|\\bya\\b|ahora mismo|inund|sin luz|cerrad|llaves", "Entendido, es urgente. D\u00e9janos tu m\u00f3vil y la direcci\u00f3n en el formulario y te llamamos en minutos."], ["zona|barrio|vienes|trabaj[a\u00e1]is", "Trabajamos en todo Madrid y alrededores. Dime tu c\u00f3digo postal y te confirmo."]], "hecho": "Perfecto: elige el servicio, cu\u00e9ntanos el trabajo y, si puedes, m\u00e1ndanos una foto por WhatsApp \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Cerrajeros Madrid Abrehogar 24 horas. Cu\u00e9ntame qu\u00e9 necesitas, en qu\u00e9 zona y si es urgente, y te damos presupuesto.", "precios": "Salida y primera hora: desde 45 \u20ac\nAperturas de puerta: desde 70 \u20ac\nReformas: presupuesto gratis y sin compromiso\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la salida?", "Es urgente", "\u00bfTrabaj\u00e1is en mi zona?", "Pedir presupuesto"]}, "direccion": "Calle de Juan \u00c1lvarez Mendiz\u00e1bal 12, 28008 Madrid", "horario": {"0": [[0, 1440]], "1": [[0, 1440]], "2": [[0, 1440]], "3": [[0, 1440]], "4": [[0, 1440]], "5": [[0, 1440]], "6": [[0, 1440]]}, "horario_ejemplo": false, "iniciales": "CM", "nombre": "Cerrajeros Madrid Abrehogar 24 horas", "panel": {"avisos": [{"d": "Al terminar la jornada, el cliente ve c\u00f3mo va su obra sin tener que pasarse.", "m": "As\u00ed va tu reforma de ba\u00f1o, {cliente}: hoy hemos terminado el alicatado.", "on": true, "t": "Foto del avance cada d\u00eda"}, {"d": "El cliente manda fotos desde la web y t\u00fa contestas con precio sin desplazarte.", "m": "Hola, {cliente}: con las fotos que nos has mandado, el arreglo sale por 180 \u20ac con material. \u00bfTe va bien el jueves?", "on": true, "t": "Presupuesto con foto"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "avisos_paso": ["Hola, {cliente}: gracias por recibirnos. Te mandamos el presupuesto de la {titulo} por aqu\u00ed en 24 horas.", "Presupuesto aceptado, {cliente}. Empezamos el lunes a las 8:00. Cada d\u00eda te mandamos foto del avance.", "As\u00ed va tu {titulo}, {cliente}: hoy hemos terminado el alicatado. Ma\u00f1ana, plato de ducha y mampara.", "\u00a1Terminada, {cliente}! Te mandamos las fotos del resultado. Gracias por confiar en {nombre}."], "clase": "seguimiento", "ejemplo": "Laura", "elementos": [{"cliente": "Carmen", "id": "o1", "paso": 2, "placa": "C/ Ibiza 14, 3\u00baB", "titulo": "Reforma de ba\u00f1o", "trabajo": "Plato de ducha y azulejos"}, {"cliente": "Roberto", "id": "o2", "paso": 1, "placa": "C/ Alcal\u00e1 210, 1\u00baA", "titulo": "Cocina completa", "trabajo": "Muebles, encimera y electricidad"}, {"cliente": "Isabel", "id": "o3", "paso": 0, "placa": "C/ Toledo 88, 5\u00baC", "titulo": "Pintura del piso", "trabajo": "3 habitaciones y sal\u00f3n"}], "foto": {"boton": "Foto del avance o de un imprevisto", "no": "Llamadme antes", "nota": "Al quitar el plato viejo, la tuber\u00eda de desag\u00fce est\u00e1 rota. Hay que cambiarla antes de seguir.", "precio": "120", "si": "S\u00ed, adelante"}, "pasos": ["Visita hecha", "Presupuesto aceptado", "En obra", "Terminada"], "pesta\u00f1as": ["Obras", "Avisos", "Tu web"], "que": "obra", "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid", "zona": "Arg\u00fcelles"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Cerrajeros%20Madrid%20Abrehogar%2024%20horas%2C%20Calle%20de%20Juan%20%C3%81lvarez%20Mendiz%C3%A1bal%2012%2C%2028008%20Madrid", "reserva": {"corta": "Pedir presupuesto", "cta": "Pedir presupuesto", "extra": ["Describe el trabajo", "Gotea el grifo de la cocina"], "modo": "presupuesto", "ok": "Presupuesto pedido", "ok_texto": "Te contestar\u00edamos por WhatsApp con el presupuesto o para ir a verlo.", "titulo": "\u00bfQu\u00e9 necesitas?", "urgente": true}, "servicios": [["Fontaner\u00eda", "Fugas, atascos, termos y grifos", "desde 45 \u20ac la salida"], ["Electricidad", "Aver\u00edas, cuadros y boletines", "desde 45 \u20ac la salida"], ["Cerrajer\u00eda urgente", "Aperturas 24 h", "desde 70 \u20ac"], ["Reforma de ba\u00f1o", "Llave en mano", "a presupuesto"], ["Reforma de cocina", "Llave en mano", "a presupuesto"], ["Pintura", "Pisos y locales", "a presupuesto"]], "telefono": "647 199 208", "tipo": "reformas", "tono": "directo", "usted": false, "utilidad": {"botones": [["S\u00ed, perfecto", "Apuntado: ma\u00f1ana a las 10:00. Te avisamos al salir para all\u00e1."], ["Otro d\u00eda", "Sin problema. \u00bfTe va el jueves por la tarde?"]], "mensajes": [["cliente", "Hola, gotea el grifo de la cocina. Os mando foto."], ["foto", "grifo.jpg"], ["negocio", "Gracias, Carmen. Es el cartucho: 65 \u20ac con material. \u00bfTe viene bien ma\u00f1ana a las 10:00?"]], "texto": "Nos mandas una foto, te decimos el precio y quedamos. Sin visitas para nada.", "tipo": "chat", "titulo": "Presupuesto por WhatsApp, con foto"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>

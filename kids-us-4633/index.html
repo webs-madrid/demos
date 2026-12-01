@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-4b916928f2.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-4b916928f2.webp"></head>
 <body data-tipo="academia" data-tono="cercano" data-carta="fichas" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Kids&amp;Us. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,21 +49,36 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-fichas">
-      <li>
+      <li data-i="0">
         <span class="s-n">Clase de prueba</span>
-<span class="s-p">gratis</span><span class="s-d">Sin compromiso</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Sin compromiso</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Inglés adultos</span>
-<span class="s-p">85 €/mes</span><span class="s-d">2 h a la semana</span>      </li>
-      <li>
+        <span class="s-p">85 €/mes</span>
+        <span class="s-d">2 h a la semana</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Refuerzo Primaria / ESO</span>
-<span class="s-p">70 €/mes</span><span class="s-d">Grupos reducidos</span>      </li>
-      <li>
+        <span class="s-p">70 €/mes</span>
+        <span class="s-d">Grupos reducidos</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Exámenes oficiales</span>
-<span class="s-p">95 €/mes</span><span class="s-d">B1, B2, C1</span>      </li>
-      <li>
+        <span class="s-p">95 €/mes</span>
+        <span class="s-d">B1, B2, C1</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Clases particulares</span>
-<span class="s-p">25 €/h</span><span class="s-d">A tu ritmo</span>      </li>
+        <span class="s-p">25 €/h</span>
+        <span class="s-d">A tu ritmo</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reserva tu clase de prueba</a>
   </div>
@@ -89,6 +106,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Aprende con nosotros en El Cañaveral</h2>
     <p class="presentacion">Kids&amp;Us es una academia de El Cañaveral. Trabajamos en grupos reducidos para que cada alumno avance a su ritmo, y contamos a las familias cómo va.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Clase de prueba gratis</dt><dd>Ven a una clase antes de apuntarte.</dd></div><div><dt>Grupos reducidos</dt><dd>Pocos alumnos por aula para que nadie se quede atrás.</dd></div><div><dt>Familias informadas</dt><dd>Os contamos por WhatsApp cómo va cada alumno.</dd></div>    </dl>
   </div>
@@ -110,6 +128,23 @@
       <div class="donde-datos">
         <p class="dir">Calle de Victoria Kent, 28052 Madrid</p>
 <p><a class="enlace-fuerte" href="tel:+34664756704">664 756 704</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Kids%26Us%2C%20Calle%20de%20Victoria%20Kent%2C%2028052%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No te cogemos el teléfono? Te llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo te viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Kids&amp;Us use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Mira lo que dicen de nosotros en Google y, si ya has venido, cuéntanos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Kids%26Us%2C%20Calle%20de%20Victoria%20Kent%2C%2028052%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Kids%26Us%2C%20Calle%20de%20Victoria%20Kent%2C%2028052%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
         <h3>Horario</h3>
         <table class="horario" id="tablaHorario">
 <tr><th scope="row">Lunes a viernes</th><td><span class="fr">12:00–14:00</span><span class="fr">16:00–20:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
@@ -140,7 +175,7 @@
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="tel:+34664756704"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>Llamar</a>
   <a class="principal" href="#reserva" data-abrir-reserva>Clase de prueba</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -175,20 +210,35 @@
       <p class="sello">Clase reservada</p>
       <p id="textoOk"></p>
       <p class="sub">La academia te confirmaría por WhatsApp y te diría qué traer.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Kids&amp;Us" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="KU" aria-hidden="true"></span><div><b>Kids&amp;Us</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbenos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige qué necesitas y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Tu mensaje (puedes cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Kids&amp;Us en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="KU" aria-hidden="true"></span><b>Kids&amp;Us</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Kids&amp;Us" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["nivel|prueba de nivel", "Hacemos una prueba de nivel gratis en la clase de prueba y te ponemos en el grupo que te toca."]], "hecho": "\u00a1Genial! Elige la clase de prueba y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Kids\u0026Us. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Ingl\u00e9s adultos: 85 \u20ac/mes\nRefuerzo Primaria/ESO: 70 \u20ac/mes\nEx\u00e1menes oficiales: 95 \u20ac/mes\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 horarios hay?", "\u00bfD\u00f3nde est\u00e1is?", "Clase de prueba"]}, "direccion": "Calle de Victoria Kent, 28052 Madrid", "horario": {"0": [[720, 840], [960, 1200]], "1": [[720, 840], [960, 1200]], "2": [[720, 840], [960, 1200]], "3": [[720, 840], [960, 1200]], "4": [[720, 840], [960, 1200]]}, "horario_ejemplo": false, "iniciales": "KU", "nombre": "Kids\u0026Us", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes clase en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la clase"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Faltas, notas de los ex\u00e1menes y avisos de la academia, al momento.", "m": "Hola, familia de {cliente}: hoy ha hecho el examen de la unidad 4 y ha sacado un 8,5. \u00a1Muy bien!", "on": true, "t": "Aviso a las familias"}], "citas": [["16:00", "Ingl\u00e9s B1", "8 alumnos"], ["17:00", "Refuerzo matem\u00e1ticas 3\u00ba ESO", "6 alumnos"], ["17:00", "Clase de prueba: Marcos", "Ingl\u00e9s para ni\u00f1os"], ["18:00", "", ""], ["18:00", "Preparaci\u00f3n EBAU", "7 alumnos"], ["19:30", "Ingl\u00e9s adultos", "9 alumnos"]], "clase": "agenda", "ejemplo": "Irene", "extra": null, "foto": null, "grupos": true, "hueco": {"espera": 4, "hora": "18:00", "m": "Hola. Ha quedado una plaza libre en Ingl\u00e9s B2 (lunes y mi\u00e9rcoles, 18:00) en {nombre}. Si os interesa, contestad S\u00cd y os la guardamos.", "motivo": "Queda una plaza en Ingl\u00e9s B2 por una baja", "quien": "Familia de Irene"}, "pesta\u00f1as": ["Clases", "Avisos solos"], "vuelve": {"aviso": "Aviso a las familias", "cliente": "Irene", "cuando": "Faltas, notas de los ex\u00e1menes y avisos de la academia, al momento.", "m": "Hola, familia de {cliente}: hoy ha hecho el examen de la unidad 4 y ha sacado un 8,5. \u00a1Muy bien!", "n": 48, "titulo": "familias reciben los avisos por WhatsApp"}, "zona": "El Ca\u00f1averal"}, "produccion": false, "reserva": {"corta": "Clase de prueba", "cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora de tu clase de prueba", "extra": ["Curso o nivel", "3\u00ba ESO / B2"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "La academia te confirmar\u00eda por WhatsApp y te dir\u00eda qu\u00e9 traer.", "titulo": "\u00bfQu\u00e9 te interesa?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Ingl\u00e9s adultos", "2 h a la semana", "85 \u20ac/mes"], ["Refuerzo Primaria / ESO", "Grupos reducidos", "70 \u20ac/mes"], ["Ex\u00e1menes oficiales", "B1, B2, C1", "95 \u20ac/mes"], ["Clases particulares", "A tu ritmo", "25 \u20ac/h"]], "telefono": "664 756 704", "tipo": "academia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["All\u00ed estaremos", "\u00a1Genial! Que traiga un cuaderno; el resto lo ponemos nosotros."], ["Cambiar d\u00eda", "Claro: tambi\u00e9n podemos el jueves a las 18:00. \u00bfOs viene bien?"]], "mensajes": [["negocio", "Hola, Elena. Ma\u00f1ana a las 17:30 es la clase de prueba de Hugo en Kids\u0026Us. \u00bfOs esperamos?"]], "texto": "Recordatorios de clase y avisos de c\u00f3mo va cada alumno, por WhatsApp.", "tipo": "chat", "titulo": "Familias al d\u00eda"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["nivel|prueba de nivel", "Hacemos una prueba de nivel gratis en la clase de prueba y te ponemos en el grupo que te toca."]], "hecho": "\u00a1Genial! Elige la clase de prueba y el d\u00eda aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Kids\u0026Us. Te cuento horarios y precios o te reservo una clase de prueba gratis.", "precios": "Ingl\u00e9s adultos: 85 \u20ac/mes\nRefuerzo Primaria/ESO: 70 \u20ac/mes\nEx\u00e1menes oficiales: 95 \u20ac/mes\nClase de prueba: gratis\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta al mes?", "\u00bfQu\u00e9 horarios hay?", "\u00bfD\u00f3nde est\u00e1is?", "Clase de prueba"]}, "direccion": "Calle de Victoria Kent, 28052 Madrid", "horario": {"0": [[720, 840], [960, 1200]], "1": [[720, 840], [960, 1200]], "2": [[720, 840], [960, 1200]], "3": [[720, 840], [960, 1200]], "4": [[720, 840], [960, 1200]]}, "horario_ejemplo": false, "iniciales": "KU", "nombre": "Kids\u0026Us", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes clase en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la clase"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Faltas, notas de los ex\u00e1menes y avisos de la academia, al momento.", "m": "Hola, familia de {cliente}: hoy ha hecho el examen de la unidad 4 y ha sacado un 8,5. \u00a1Muy bien!", "on": true, "t": "Aviso a las familias"}], "citas": [["16:00", "Ingl\u00e9s B1", "8 alumnos"], ["17:00", "Refuerzo matem\u00e1ticas 3\u00ba ESO", "6 alumnos"], ["17:00", "Clase de prueba: Marcos", "Ingl\u00e9s para ni\u00f1os"], ["18:00", "", ""], ["18:00", "Preparaci\u00f3n EBAU", "7 alumnos"], ["19:30", "Ingl\u00e9s adultos", "9 alumnos"]], "clase": "agenda", "ejemplo": "Irene", "extra": null, "foto": null, "grupos": true, "hueco": {"espera": 4, "hora": "18:00", "m": "Hola. Ha quedado una plaza libre en Ingl\u00e9s B2 (lunes y mi\u00e9rcoles, 18:00) en {nombre}. Si os interesa, contestad S\u00cd y os la guardamos.", "motivo": "Queda una plaza en Ingl\u00e9s B2 por una baja", "quien": "Familia de Irene"}, "pesta\u00f1as": ["Clases", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Kids%26Us%2C%20Calle%20de%20Victoria%20Kent%2C%2028052%20Madrid", "vuelve": {"aviso": "Aviso a las familias", "cliente": "Irene", "cuando": "Faltas, notas de los ex\u00e1menes y avisos de la academia, al momento.", "m": "Hola, familia de {cliente}: hoy ha hecho el examen de la unidad 4 y ha sacado un 8,5. \u00a1Muy bien!", "n": 48, "titulo": "familias reciben los avisos por WhatsApp"}, "zona": "El Ca\u00f1averal"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Kids%26Us%2C%20Calle%20de%20Victoria%20Kent%2C%2028052%20Madrid", "reserva": {"corta": "Clase de prueba", "cta": "Reserva tu clase de prueba", "dia_hora": "D\u00eda y hora de tu clase de prueba", "extra": ["Curso o nivel", "3\u00ba ESO / B2"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Clase reservada", "ok_texto": "La academia te confirmar\u00eda por WhatsApp y te dir\u00eda qu\u00e9 traer.", "titulo": "\u00bfQu\u00e9 te interesa?"}, "servicios": [["Clase de prueba", "Sin compromiso", "gratis"], ["Ingl\u00e9s adultos", "2 h a la semana", "85 \u20ac/mes"], ["Refuerzo Primaria / ESO", "Grupos reducidos", "70 \u20ac/mes"], ["Ex\u00e1menes oficiales", "B1, B2, C1", "95 \u20ac/mes"], ["Clases particulares", "A tu ritmo", "25 \u20ac/h"]], "telefono": "664 756 704", "tipo": "academia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["All\u00ed estaremos", "\u00a1Genial! Que traiga un cuaderno; el resto lo ponemos nosotros."], ["Cambiar d\u00eda", "Claro: tambi\u00e9n podemos el jueves a las 18:00. \u00bfOs viene bien?"]], "mensajes": [["negocio", "Hola, Elena. Ma\u00f1ana a las 17:30 es la clase de prueba de Hugo en Kids\u0026Us. \u00bfOs esperamos?"]], "texto": "Recordatorios de clase y avisos de c\u00f3mo va cada alumno, por WhatsApp.", "tipo": "chat", "titulo": "Familias al d\u00eda"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>

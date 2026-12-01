@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="../_assets/fotos/veterinario-4.webp"></head>
-<body data-tipo="veterinario" data-tono="clinica" data-carta="fichas" data-portada="partida">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-8fffceb30c.webp"></head>
+<body data-tipo="veterinario" data-tono="clinica" data-carta="fichas" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Hospital Veterinario Parque de Berlín. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -30,6 +32,7 @@
 
 <main>
 <section class="portada" id="inicio">
+  <div class="portada-rotulo"><img src="rotulo-8fffceb30c.webp" alt="Rótulo con el nombre de Hospital Veterinario Parque de Berlín" width="864" height="1080" fetchpriority="high" decoding="async"></div>
   <div class="portada-t">
     <h1 class="nombre talla-s">Hospital Veterinario Parque de Berlín</h1>
     <p class="portada-sub">Clínica veterinaria en Ciudad Jardín<br><span>Avenida de Ramón y Cajal</span></p>
@@ -40,28 +43,42 @@
     </div>
     <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
   </div>
-  <div class="portada-marco"><img class="portada-img" src="../_assets/fotos/veterinario-4.webp" alt="" fetchpriority="high" decoding="async"></div>
 </section>
 
 <section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-fichas">
-      <li>
+      <li data-i="0">
         <span class="s-n">Consulta general</span>
-<span class="s-p">35 €</span><span class="s-d">Exploración completa</span>      </li>
-      <li>
+        <span class="s-p">35 €</span>
+        <span class="s-d">Exploración completa</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Vacuna anual</span>
-<span class="s-p">desde 45 €</span><span class="s-d">Incluye revisión</span>      </li>
-      <li>
+        <span class="s-p">desde 45 €</span>
+        <span class="s-d">Incluye revisión</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Desparasitación</span>
-<span class="s-p">desde 15 €</span><span class="s-d">Interna y externa</span>      </li>
-      <li>
+        <span class="s-p">desde 15 €</span>
+        <span class="s-d">Interna y externa</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Peluquería</span>
-<span class="s-p">desde 25 €</span><span class="s-d">Baño, corte y uñas</span>      </li>
-      <li>
+        <span class="s-p">desde 25 €</span>
+        <span class="s-d">Baño, corte y uñas</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Urgencia</span>
-<span class="s-p">llámanos</span><span class="s-d">Te atendemos hoy</span>      </li>
+        <span class="s-p">llámanos</span>
+        <span class="s-d">Te atendemos hoy</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
   </div>
@@ -89,8 +106,8 @@
   <div class="dentro">
     <h2 id="t-sobre">Cuidamos de su mascota</h2>
     <p class="presentacion">Hospital Veterinario Parque de Berlín es una clínica veterinaria de Ciudad Jardín. Atendemos a perros y gatos con cita previa, y le explicamos cada tratamiento y su precio antes de empezar.</p>
-    <div class="galeria"><img src="../_assets/fotos/veterinario-1.webp" alt="Hospital Veterinario Parque de Berlín" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-2.webp" alt="Hospital Veterinario Parque de Berlín" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-3.webp" alt="Hospital Veterinario Parque de Berlín" loading="lazy" decoding="async"></div>
-<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
+    <dl class="ventajas">
 <div><dt>Cita online</dt><dd>Elija consulta, vacuna o peluquería y el hueco que mejor le venga.</dd></div><div><dt>Aviso de vacunas</dt><dd>Le escribimos por WhatsApp cuando le toca la próxima vacuna o desparasitación.</dd></div><div><dt>Urgencias</dt><dd>Si es urgente, llámenos y le atendemos en cuanto llegue.</dd></div>    </dl>
   </div>
 </section>
@@ -110,7 +127,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Hospital Veterinario Parque de Berlín" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Avenida de Ramón y Cajal, 28016 Madrid</p>
-<p><a class="enlace-fuerte" href="tel:+34911138726">911 13 87 26</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Concha Espina, a 2 min andando; Metro Colombia, a 10 min andando.</span></p><p><a class="enlace-fuerte" href="tel:+34911138726">911 13 87 26</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No le cogemos el teléfono? Le llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo le viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Hospital Veterinario Parque de Berlín use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Vea lo que dicen de nosotros en Google y, si ya nos conoce, cuéntenos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
         <h3>Horario</h3>
         <table class="horario" id="tablaHorario">
 <tr><th scope="row">Lunes a domingo</th><td><span class="fr">0:00–24:00</span></td></tr>        </table>
@@ -141,7 +175,7 @@
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="tel:+34911138726"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>Llamar</a>
   <a class="principal" href="#reserva" data-abrir-reserva>Pedir cita</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -176,20 +210,35 @@
       <p class="sello">Cita pedida</p>
       <p id="textoOk"></p>
       <p class="sub">Le confirmaríamos por WhatsApp y le avisaríamos cuando le toque la próxima vacuna.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Hospital Veterinario Parque de Berlín" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="HV" aria-hidden="true"></span><div><b>Hospital Veterinario Parque de Berlín</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbanos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija qué necesita y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Su mensaje (puede cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Hospital Veterinario Parque de Berlín en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="HV" aria-hidden="true"></span><b>Hospital Veterinario Parque de Berlín</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Hospital Veterinario Parque de Berlín" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|vomit|no come|sangr|cojea|envenen", "Si es grave, venga ya o ll\u00e1menos. Si puede esperar, elija \u00abUrgencia\u00bb al pedir cita y le damos el primer hueco de hoy."]], "hecho": "Claro. Elija el servicio, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Hospital Veterinario Parque de Berl\u00edn. Le pido cita, le digo precios o le ayudo con una urgencia.", "precios": "Consulta: 35 \u20ac\nVacuna anual: desde 45 \u20ac\nDesparasitaci\u00f3n: desde 15 \u20ac\nPeluquer\u00eda: desde 25 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la vacuna?", "Es una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Avenida de Ram\u00f3n y Cajal, 28016 Madrid", "horario": {"0": [[0, 1440]], "1": [[0, 1440]], "2": [[0, 1440]], "3": [[0, 1440]], "4": [[0, 1440]], "5": [[0, 1440]], "6": [[0, 1440]]}, "horario_ejemplo": false, "iniciales": "HV", "nombre": "Hospital Veterinario Parque de Berl\u00edn", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Una semana antes de que caduque cada vacuna.", "m": "Hola, {cliente}. A Toby le toca la vacuna antirr\u00e1bica la semana que viene en {nombre}. \u00bfLe reservamos cita?", "on": true, "t": "Le toca la vacuna"}], "citas": [["10:00", "Toby (Carmen)", "Vacuna anual"], ["10:30", "Luna (Ra\u00fal)", "Consulta"], ["11:15", "Coco (Ana)", "Desparasitaci\u00f3n"], ["12:00", "Nala (Pedro)", "Revisi\u00f3n tras cirug\u00eda"], ["17:00", "", ""], ["18:00", "Simba (Marta)", "Peluquer\u00eda canina"]], "clase": "agenda", "ejemplo": "Toby", "extra": null, "foto": {"boton": "Mandar foto al due\u00f1o", "fila": "Nala (Pedro)", "nota": "Nala ya ha despertado de la anestesia y est\u00e1 tranquila. Puede venir a por ella a partir de las 18:00.", "pide": "", "quien": "Pedro"}, "grupos": false, "hueco": {"espera": 3, "hora": "17:00", "m": "Hola. Se ha liberado una cita hoy a las 17:00 en {nombre}. Si quiere traer a su mascota, responda S\u00cd.", "motivo": "Han cancelado una consulta", "quien": "Elena"}, "pesta\u00f1as": ["Hoy", "Avisos solos"], "vuelve": {"aviso": "Le toca la vacuna", "cuando": "Una semana antes de que caduque cada vacuna.", "m": "Hola, {cliente}. A Toby le toca la vacuna antirr\u00e1bica la semana que viene en {nombre}. \u00bfLe reservamos cita?", "n": 26, "titulo": "mascotas tienen una vacuna este mes"}, "zona": "Ciudad Jard\u00edn"}, "produccion": false, "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Su mascota (nombre y especie)", "Luna, perra"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "Le confirmar\u00edamos por WhatsApp y le avisar\u00edamos cuando le toque la pr\u00f3xima vacuna.", "titulo": "\u00bfQu\u00e9 necesita su mascota?"}, "servicios": [["Consulta general", "Exploraci\u00f3n completa", "35 \u20ac"], ["Vacuna anual", "Incluye revisi\u00f3n", "desde 45 \u20ac"], ["Desparasitaci\u00f3n", "Interna y externa", "desde 15 \u20ac"], ["Peluquer\u00eda", "Ba\u00f1o, corte y u\u00f1as", "desde 25 \u20ac"], ["Urgencia", "Te atendemos hoy", "ll\u00e1manos"]], "telefono": "911 13 87 26", "tipo": "veterinario", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Reservar", "Perfecto: el jueves a las 17:30. Les esperamos a Luna y a usted."], ["M\u00e1s adelante", "De acuerdo, se lo recordamos dentro de dos semanas."]], "mensajes": [["negocio", "Hola, Marta. A Luna le toca la vacuna anual esta semana. \u00bfLe reservamos cita en Hospital Veterinario Parque de Berl\u00edn?"]], "texto": "Cuando a su mascota le toca la vacuna o la desparasitaci\u00f3n, le llega un mensaje y pide cita con un toque.", "tipo": "chat", "titulo": "Le avisamos de cada vacuna"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|vomit|no come|sangr|cojea|envenen", "Si es grave, venga ya o ll\u00e1menos. Si puede esperar, elija \u00abUrgencia\u00bb al pedir cita y le damos el primer hueco de hoy."]], "hecho": "Claro. Elija el servicio, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Hospital Veterinario Parque de Berl\u00edn. Le pido cita, le digo precios o le ayudo con una urgencia.", "precios": "Consulta: 35 \u20ac\nVacuna anual: desde 45 \u20ac\nDesparasitaci\u00f3n: desde 15 \u20ac\nPeluquer\u00eda: desde 25 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la vacuna?", "Es una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Avenida de Ram\u00f3n y Cajal, 28016 Madrid", "horario": {"0": [[0, 1440]], "1": [[0, 1440]], "2": [[0, 1440]], "3": [[0, 1440]], "4": [[0, 1440]], "5": [[0, 1440]], "6": [[0, 1440]]}, "horario_ejemplo": false, "iniciales": "HV", "nombre": "Hospital Veterinario Parque de Berl\u00edn", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Una semana antes de que caduque cada vacuna.", "m": "Hola, {cliente}. A Toby le toca la vacuna antirr\u00e1bica la semana que viene en {nombre}. \u00bfLe reservamos cita?", "on": true, "t": "Le toca la vacuna"}], "citas": [["10:00", "Toby (Carmen)", "Vacuna anual"], ["10:30", "Luna (Ra\u00fal)", "Consulta"], ["11:15", "Coco (Ana)", "Desparasitaci\u00f3n"], ["12:00", "Nala (Pedro)", "Revisi\u00f3n tras cirug\u00eda"], ["17:00", "", ""], ["18:00", "Simba (Marta)", "Peluquer\u00eda canina"]], "clase": "agenda", "ejemplo": "Toby", "extra": null, "foto": {"boton": "Mandar foto al due\u00f1o", "fila": "Nala (Pedro)", "nota": "Nala ya ha despertado de la anestesia y est\u00e1 tranquila. Puede venir a por ella a partir de las 18:00.", "pide": "", "quien": "Pedro"}, "grupos": false, "hueco": {"espera": 3, "hora": "17:00", "m": "Hola. Se ha liberado una cita hoy a las 17:00 en {nombre}. Si quiere traer a su mascota, responda S\u00cd.", "motivo": "Han cancelado una consulta", "quien": "Elena"}, "pesta\u00f1as": ["Hoy", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid", "vuelve": {"aviso": "Le toca la vacuna", "cuando": "Una semana antes de que caduque cada vacuna.", "m": "Hola, {cliente}. A Toby le toca la vacuna antirr\u00e1bica la semana que viene en {nombre}. \u00bfLe reservamos cita?", "n": 26, "titulo": "mascotas tienen una vacuna este mes"}, "zona": "Ciudad Jard\u00edn"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Hospital%20Veterinario%20Parque%20de%20Berl%C3%ADn%2C%20Avenida%20de%20Ram%C3%B3n%20y%20Cajal%2C%2028016%20Madrid", "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Su mascota (nombre y especie)", "Luna, perra"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "Le confirmar\u00edamos por WhatsApp y le avisar\u00edamos cuando le toque la pr\u00f3xima vacuna.", "titulo": "\u00bfQu\u00e9 necesita su mascota?"}, "servicios": [["Consulta general", "Exploraci\u00f3n completa", "35 \u20ac"], ["Vacuna anual", "Incluye revisi\u00f3n", "desde 45 \u20ac"], ["Desparasitaci\u00f3n", "Interna y externa", "desde 15 \u20ac"], ["Peluquer\u00eda", "Ba\u00f1o, corte y u\u00f1as", "desde 25 \u20ac"], ["Urgencia", "Te atendemos hoy", "ll\u00e1manos"]], "telefono": "911 13 87 26", "tipo": "veterinario", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Reservar", "Perfecto: el jueves a las 17:30. Les esperamos a Luna y a usted."], ["M\u00e1s adelante", "De acuerdo, se lo recordamos dentro de dos semanas."]], "mensajes": [["negocio", "Hola, Marta. A Luna le toca la vacuna anual esta semana. \u00bfLe reservamos cita en Hospital Veterinario Parque de Berl\u00edn?"]], "texto": "Cuando a su mascota le toca la vacuna o la desparasitaci\u00f3n, le llega un mensaje y pide cita con un toque.", "tipo": "chat", "titulo": "Le avisamos de cada vacuna"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
