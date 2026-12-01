@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talleres Moreno · Propuesta de web</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Propuesta de diseño de web para Talleres Moreno.">
+<meta name="theme-color" content="#dc2626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23dc2626%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<style>:root{--acento:#dc2626}</style>
+</head>
+<body data-tono="directo" data-tipo="taller_coches" data-oscuro>
+<div class="franja" role="note">Propuesta de diseño para Talleres Moreno. No es su web oficial.</div>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Talleres Moreno, inicio">
+<span class="mono" data-ini="TM" aria-hidden="true"></span>    <span class="marca-t"><b>Talleres Moreno</b><small>Taller mecánico · Aluche</small></span>
+  </a>
+  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Moreno%2C%20Calle%20de%20los%20Y%C3%A9benes%2C%2028047%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#coche"/></svg>
+  <div class="dentro">
+    <p class="antetitulo">Taller mecánico · Aluche</p>
+    <h1>Revisión, ITV y averías en Aluche</h1>
+    <p class="intro">Mecánica, neumáticos y pre-ITV en Aluche. Pide cita online y sigue tu coche desde el móvil.</p>
+    <div class="acciones">
+      <a class="boton" href="#reserva">Pedir cita para mi coche</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Moreno%2C%20Calle%20de%20los%20Y%C3%A9benes%2C%2028047%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+    </div>
+    <ul class="rapidos">
+      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
+      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de los Yébenes</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
+  <div class="dentro">
+    <h2 id="t-util">Sigue tu coche desde el móvil</h2>
+    <p class="sub">Sin llamar a preguntar: cada cambio te llega por WhatsApp.</p>
+    <div class="seguimiento" id="seguimiento">
+      <div class="seg-cab"><svg><use href="../_assets/iconos.svg#coche"/></svg><div><b>Seat León · 1234 KLM</b><small>Talleres Moreno</small></div></div>
+      <ol class="seg-pasos">
+<li class="hecho">Recibido</li><li>En diagnosis</li><li>En reparación</li><li>Listo para recoger</li>      </ol>
+      <div class="burbuja"><small>WhatsApp · Talleres Moreno</small><p id="segAviso">Hemos recibido tu Seat León. Te avisamos en cuanto lo revisemos.</p><div class="seg-extra" id="segExtra" hidden></div></div>
+      <button class="boton fino" type="button" id="segAvanzar">Siguiente paso</button>
+      <p class="nota">Cada paso lo marca el taller con un toque desde su móvil.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="servicios">
+      <li><span class="s-n">Revisión completa<small>Filtros, niveles, frenos y luces</small></span><span class="s-p">desde 89 €</span></li>
+      <li><span class="s-n">Cambio de aceite y filtros<small>Aceite según fabricante</small></span><span class="s-p">desde 59 €</span></li>
+      <li><span class="s-n">Pastillas de freno<small>Eje delantero, montaje incluido</small></span><span class="s-p">desde 79 €</span></li>
+      <li><span class="s-n">Neumáticos<small>Montaje y equilibrado</small></span><span class="s-p">desde 15 €</span></li>
+      <li><span class="s-n">Pre-ITV<small>Lo revisamos todo antes de pasarla</small></span><span class="s-p">30 €</span></li>
+      <li><span class="s-n">Avería / diagnosis<small>Presupuesto antes de reparar</small></span><span class="s-p">a presupuesto</span></li>
+    </ul>
+<p class="nota">Precios orientativos de ejemplo.</p>  </div>
+</section>
+
+<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
+  <div class="dentro">
+    <h2 id="t-res">Pedir cita para mi coche</h2>
+    <p class="sub">Elige servicio, día y hora. Te confirmamos por WhatsApp.</p>
+    <div class="tarjeta-res" id="flujo">
+      <p class="paso">Paso 1</p>
+      <h3>¿Qué le hacemos a tu coche?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <p class="paso">Paso 2</p>
+        <h3>Día y hora para dejarlo</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <p class="paso" id="pasoDatos">Último paso</p>
+        <h3>Tus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Coche (marca, modelo y matrícula)<input id="fExtra" placeholder="Seat Ibiza 1234 ABC"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Talleres Moreno use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Pedir cita para mi coche</button>
+      </div>
+    </div>
+    <div class="tarjeta-res hecho" id="hecho" hidden>
+      <p class="sello">Cita pedida</p>
+      <p id="textoOk"></p>
+      <p class="sub">El taller te confirmaría por WhatsApp y te mandaría el presupuesto antes de tocar nada.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="dentro">
+    <h2 id="t-sobre">Talleres Moreno</h2>
+    <p class="presentacion">En Talleres Moreno hacemos revisiones, cambios de aceite, frenos, neumáticos y diagnosis de averías de todas las marcas.</p>
+    <ul class="ventajas">
+<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Sigue tu coche</b><span>Ves en el móvil si está recibido, en reparación o listo.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto antes de reparar</b><span>Si aparece algo más, te mandamos foto y precio, y decides tú.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Aviso de ITV y revisión</b><span>Te recordamos cuándo te toca.</span></div></li>    </ul>
+  </div>
+</section>
+
+<section class="bloque pasos" aria-labelledby="t-pasos">
+  <div class="dentro">
+    <h2 id="t-pasos">Así de fácil</h2>
+    <ol class="lista-pasos">
+<li><b>Pide cita</b><span>Elige el servicio y el día para dejarlo.</span></li><li><b>Te avisamos de cada paso</b><span>Recibido, en reparación, listo.</span></li><li><b>Recógelo</b><span>Con el importe final por adelantado.</span></li>    </ol>
+  </div>
+</section>
+
+<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+  <div class="dentro">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+<details><summary>¿Me dais presupuesto antes?</summary><p>Siempre. Si al revisarlo aparece algo más, te mandamos foto y precio, y no tocamos nada sin tu OK.</p></details><details><summary>¿Cuánto tarda una revisión?</summary><p>Normalmente lo dejas por la mañana y lo recoges por la tarde.</p></details><details><summary>¿Trabajáis todas las marcas?</summary><p>Sí, turismos y furgonetas de todas las marcas.</p></details><details><summary>¿Me avisáis cuando esté listo?</summary><p>Sí, por WhatsApp y con el importe final.</p></details>    </div>
+  </div>
+</section>
+
+<section class="bloque donde" id="donde" aria-labelledby="t-donde">
+  <div class="dentro">
+    <h2 id="t-donde">Dónde estamos</h2>
+    <div class="donde-grid">
+      <div class="tarjeta">
+        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de los Yébenes, 28047 Madrid</span></p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Moreno%2C%20Calle%20de%20los%20Y%C3%A9benes%2C%2028047%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="tarjeta">
+        <h3>Horario <small>(de ejemplo)</small></h3>
+        <table class="horario" id="tablaHorario">
+<tr><th scope="row">Lunes a viernes</th><td><span class="fr">8:30–13:30</span><span class="fr">15:00–19:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="dentro">
+    <p class="pie-nombre">Talleres Moreno</p>
+    <p>Calle de los Yébenes · Latina, Madrid</p>
+    <div class="legal">
+      <details id="aviso-legal"><summary>Aviso legal</summary>
+<p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
+      <details id="privacidad"><summary>Privacidad</summary>
+        <p>Los datos que nos envíes solo se usan para gestionar tu cita o tu solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puedes pedir verlos, corregirlos o borrarlos cuando quieras: basta con escribirnos. Responsable: Talleres Moreno.</p>
+      </details>
+      <details id="cookies"><summary>Cookies</summary>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+      </details>
+    </div>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Talleres%20Moreno." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+  </div>
+</footer>
+
+<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Talleres Moreno" hidden>
+  <div class="asis-cab"><span class="mono peque" data-ini="TM" aria-hidden="true"></span><div><b>Talleres Moreno</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["arranca|aver[i\u00ed]a|ruido|humo|testigo|falla", "Vaya. Tr\u00e1elo cuando puedas y te hacemos la diagnosis; o dime el modelo y qu\u00e9 le pasa y te damos un presupuesto orientativo."]], "hecho": "Perfecto. Elige el servicio y el d\u00eda para dejar el coche y te confirmamos por WhatsApp \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente del taller Talleres Moreno. Te doy precios orientativos, horario o te pido cita.", "precios": "Revisi\u00f3n completa desde 89 \u20ac\nAceite y filtros desde 59 \u20ac\nPastillas de freno desde 79 \u20ac\nPre-ITV 30 \u20ac\nAver\u00edas: presupuesto sin compromiso\n(precios de ejemplo; dependen de tu coche)", "rapidas": ["\u00bfCu\u00e1nto cuesta una revisi\u00f3n?", "\u00bfQu\u00e9 horario ten\u00e9is?", "Mi coche hace un ruido raro", "Pedir cita"]}, "direccion": "Calle de los Y\u00e9benes, 28047 Madrid", "horario": {"0": [[510, 810], [900, 1140]], "1": [[510, 810], [900, 1140]], "2": [[510, 810], [900, 1140]], "3": [[510, 810], [900, 1140]], "4": [[510, 810], [900, 1140]]}, "horario_ejemplo": true, "nombre": "Talleres Moreno", "produccion": false, "reserva": {"cta": "Pedir cita para mi coche", "dia_hora": "D\u00eda y hora para dejarlo", "extra": ["Coche (marca, modelo y matr\u00edcula)", "Seat Ibiza 1234 ABC"], "horas": {"fin": 19, "ini": 9, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "El taller te confirmar\u00eda por WhatsApp y te mandar\u00eda el presupuesto antes de tocar nada.", "titulo": "\u00bfQu\u00e9 le hacemos a tu coche?"}, "servicios": [["Revisi\u00f3n completa", "Filtros, niveles, frenos y luces", "desde 89 \u20ac"], ["Cambio de aceite y filtros", "Aceite seg\u00fan fabricante", "desde 59 \u20ac"], ["Pastillas de freno", "Eje delantero, montaje incluido", "desde 79 \u20ac"], ["Neum\u00e1ticos", "Montaje y equilibrado", "desde 15 \u20ac"], ["Pre-ITV", "Lo revisamos todo antes de pasarla", "30 \u20ac"], ["Aver\u00eda / diagnosis", "Presupuesto antes de reparar", "a presupuesto"]], "telefono": "", "tipo": "taller_coches", "tono": "directo", "usted": false, "utilidad": {"avisos": ["Hemos recibido tu Seat Le\u00f3n. Te avisamos en cuanto lo revisemos.", "Revisi\u00f3n hecha. Las pastillas de freno delanteras est\u00e1n al l\u00edmite: 79 \u20ac montadas. \u00bfLas cambiamos?", "Tu coche ya est\u00e1 en reparaci\u00f3n. Te avisamos cuando est\u00e9 listo.", "Tu Seat Le\u00f3n est\u00e1 listo. Total: 168 \u20ac. Puedes pasar a recogerlo hasta las 19:00."], "extra": ["Pastillas de freno delanteras", "79 \u20ac"], "pasos": ["Recibido", "En diagnosis", "En reparaci\u00f3n", "Listo para recoger"], "quien": "Marta", "texto": "Sin llamar a preguntar: cada cambio te llega por WhatsApp.", "tipo": "seguimiento", "titulo": "Sigue tu coche desde el m\u00f3vil", "vehiculo": "Seat Le\u00f3n \u00b7 1234 KLM"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+</body>
+</html>
