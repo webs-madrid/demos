@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="../_assets/fotos/inmobiliaria-3.webp"></head>
-<body data-tipo="inmobiliaria" data-tono="profesional" data-carta="lista" data-portada="completa">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-4fb1bf7756.webp"></head>
+<body data-tipo="inmobiliaria" data-tono="profesional" data-carta="lista" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para ConfoHogar. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -30,8 +32,7 @@
 
 <main>
 <section class="portada" id="inicio">
-  <img class="portada-img" src="../_assets/fotos/inmobiliaria-3.webp" alt="" fetchpriority="high" decoding="async">
-  <span class="portada-velo" aria-hidden="true"></span>
+  <div class="portada-rotulo"><img src="rotulo-4fb1bf7756.webp" alt="Rótulo con el nombre de ConfoHogar" width="864" height="1080" fetchpriority="high" decoding="async"></div>
   <div class="portada-t">
     <h1 class="nombre talla-xl">ConfoHogar</h1>
     <p class="portada-sub">Inmobiliaria en Gaztambide<br><span>Calle de Guzmán el Bueno 89</span></p>
@@ -48,18 +49,30 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-lista">
-      <li>
+      <li data-i="0">
         <span class="s-n">Valoración de su vivienda</span>
-<span class="s-p">gratis</span><span class="s-d">Precio de mercado real, por escrito</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Precio de mercado real, por escrito</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Pedir</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Venta de vivienda</span>
-<span class="s-p">a consultar</span><span class="s-d">Fotos, plano, visita virtual y difusión</span>      </li>
-      <li>
+        <span class="s-p">a consultar</span>
+        <span class="s-d">Fotos, plano, visita virtual y difusión</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Pedir</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Alquiler</span>
-<span class="s-p">a consultar</span><span class="s-d">Selección de inquilinos y contrato</span>      </li>
-      <li>
+        <span class="s-p">a consultar</span>
+        <span class="s-d">Selección de inquilinos y contrato</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Pedir</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Búsqueda a medida</span>
-<span class="s-p">gratis</span><span class="s-d">Le avisamos cuando entra lo que busca</span>      </li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Le avisamos cuando entra lo que busca</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Pedir</button>
+      </li>
     </ul>
 <p class="nota">Condiciones de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
   </div>
@@ -92,8 +105,8 @@
   <div class="dentro">
     <h2 id="t-sobre">Su casa en Gaztambide, en buenas manos</h2>
     <p class="presentacion">En ConfoHogar conocemos el barrio y sus precios reales. Valoramos su vivienda sin compromiso y enseñamos cada piso con fotos, plano y visita virtual.</p>
-    <div class="galeria"><img src="../_assets/fotos/inmobiliaria-4.webp" alt="ConfoHogar" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-1.webp" alt="ConfoHogar" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-2.webp" alt="ConfoHogar" loading="lazy" decoding="async"></div>
-<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
+    <dl class="ventajas">
 <div><dt>Valoración gratis</dt><dd>Le decimos cuánto vale su vivienda con datos de ventas reales del barrio.</dd></div><div><dt>Visitas virtuales</dt><dd>Los compradores recorren el piso desde el móvil antes de ir a verlo.</dd></div><div><dt>Una persona de contacto</dt><dd>La misma de principio a fin, también por WhatsApp.</dd></div>    </dl>
   </div>
 </section>
@@ -113,7 +126,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid&amp;z=16&amp;output=embed" title="Mapa de ConfoHogar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle de Guzmán el Bueno 89, 28015 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Islas Filipinas, a 2 min andando; Metro Moncloa, a 10 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No le cogemos el teléfono? Le llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo le viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que ConfoHogar use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Vea lo que dicen de nosotros en Google y, si ya nos conoce, cuéntenos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -140,7 +170,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -174,15 +204,30 @@
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de ConfoHogar" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="C" aria-hidden="true"></span><div><b>ConfoHogar</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbanos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija qué necesita y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Su mensaje (puede cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe ConfoHogar en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="C" aria-hidden="true"></span><b>ConfoHogar</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de ConfoHogar" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de ConfoHogar. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Calle de Guzm\u00e1n el Bueno 89, 28015 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "iniciales": "C", "nombre": "ConfoHogar", "panel": {"avisos": [{"d": "Cada comprador deja lo que busca; cuando subes un piso que encaja, le llega solo.", "m": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca: 3 dormitorios, 95 m\u00b2, 325.000 \u20ac.", "on": true, "t": "Piso nuevo, a quien lo busca"}, {"d": "El propietario deja su piso y su tel\u00e9fono a cualquier hora; te llega al momento.", "m": "Nueva valoraci\u00f3n: Rafael Ortiz, piso de 3 dormitorios, 92 m\u00b2. Ll\u00e1male hoy.", "on": true, "t": "Valoraci\u00f3n pedida desde la web"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "clase": "captacion", "compradores": 9, "ejemplo": "Luc\u00eda", "m_piso": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca en {zona}: {que}, {precio}. \u00bfQuiere verlo? Le ense\u00f1amos la visita virtual antes de ir.", "pesta\u00f1as": ["Propietarios", "Compradores"], "piso": {"precio": "325.000 \u20ac", "que": "3 dormitorios, 95 m\u00b2, ascensor"}, "propietarios": [{"cliente": "Rafael Ortiz", "cuando": "Hoy, 10:05", "donde": "{zona}", "que": "Piso de 3 dormitorios, 92 m\u00b2"}, {"cliente": "Mercedes L\u00e1zaro", "cuando": "Ayer, 21:40", "donde": "{zona}", "que": "Bajo con patio, 70 m\u00b2"}], "zona": "Gaztambide"}, "produccion": false, "reserva": {"corta": "Valorar mi vivienda", "cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2, 2 ba\u00f1os, ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 y terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2, exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de ConfoHogar. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Calle de Guzm\u00e1n el Bueno 89, 28015 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "iniciales": "C", "nombre": "ConfoHogar", "panel": {"avisos": [{"d": "Cada comprador deja lo que busca; cuando subes un piso que encaja, le llega solo.", "m": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca: 3 dormitorios, 95 m\u00b2, 325.000 \u20ac.", "on": true, "t": "Piso nuevo, a quien lo busca"}, {"d": "El propietario deja su piso y su tel\u00e9fono a cualquier hora; te llega al momento.", "m": "Nueva valoraci\u00f3n: Rafael Ortiz, piso de 3 dormitorios, 92 m\u00b2. Ll\u00e1male hoy.", "on": true, "t": "Valoraci\u00f3n pedida desde la web"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}], "clase": "captacion", "compradores": 9, "ejemplo": "Luc\u00eda", "m_piso": "Hola, {cliente}. Acaba de entrar un piso que encaja con lo que busca en {zona}: {que}, {precio}. \u00bfQuiere verlo? Le ense\u00f1amos la visita virtual antes de ir.", "pesta\u00f1as": ["Propietarios", "Compradores", "Tu web"], "piso": {"precio": "325.000 \u20ac", "que": "3 dormitorios, 95 m\u00b2, ascensor"}, "propietarios": [{"cliente": "Rafael Ortiz", "cuando": "Hoy, 10:05", "donde": "{zona}", "que": "Piso de 3 dormitorios, 92 m\u00b2"}, {"cliente": "Mercedes L\u00e1zaro", "cuando": "Ayer, 21:40", "donde": "{zona}", "que": "Bajo con patio, 70 m\u00b2"}], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid", "zona": "Gaztambide"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=ConfoHogar%2C%20Calle%20de%20Guzm%C3%A1n%20el%20Bueno%2089%2C%2028015%20Madrid", "reserva": {"corta": "Valorar mi vivienda", "cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2, 2 ba\u00f1os, ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 y terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2, exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
