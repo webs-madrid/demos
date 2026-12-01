@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#1e3a5f}</style>
 </head>
 <body data-tono="profesional" data-tipo="gestoria">
@@ -25,9 +25,9 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#documento"/></svg>
+<section class="portada con-foto partida" id="inicio">
   <div class="dentro">
+<img class="portada-img" src="../_assets/fotos/gestoria-2.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
     <p class="antetitulo">Gestoría y asesoría · Portazgo</p>
     <h1>Sus impuestos, al día y sin sustos</h1>
     <p class="intro">Le avisamos antes de cada vencimiento y presentamos sus impuestos a tiempo.</p>
@@ -39,6 +39,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle La Escala</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -102,16 +103,9 @@
   <div class="dentro">
     <h2 id="t-sobre">A y P Asesoría</h2>
     <p class="presentacion">En A y P Asesoría le explicamos sus impuestos sin tecnicismos, le avisamos antes de cada plazo y respondemos a sus dudas por WhatsApp o por email.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/gestoria-3.webp" alt="A y P Asesoría" loading="lazy" decoding="async"><img src="../_assets/fotos/gestoria-4.webp" alt="A y P Asesoría" loading="lazy" decoding="async"><img src="../_assets/fotos/gestoria-1.webp" alt="A y P Asesoría" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Presupuesto al momento</b><span>Precios claros según sea autónomo, sociedad o particular.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Avisos de vencimientos</b><span>Le recordamos qué hay que presentar y qué documentos necesitamos antes de cada plazo.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Alta online</b><span>Hágase cliente sin pasar por la oficina.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Cuéntenos su caso</b><span>Autónomo, sociedad, renta o un trámite.</span></li><li><b>Le enviamos el presupuesto</b><span>Por email o WhatsApp, en el día.</span></li><li><b>Nos ocupamos del resto</b><span>Le pedimos los documentos y le avisamos de cada plazo.</span></li>    </ol>
   </div>
 </section>
 
@@ -159,7 +153,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de A y P Asesoría" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="PA" aria-hidden="true"></span><div><b>A y P Asesoría</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -168,6 +162,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"extra": [["iva|modelo|303|130|vence|plazo|trimestre", "Los modelos trimestrales (303, 130\u2026) se presentan del 1 al 20 de abril, julio y octubre, y hasta el 30 de enero. Si es cliente, le avisamos antes y los presentamos nosotros."], ["papeles|documentos|qu[e\u00e9] necesito", "Para empezar: su DNI, las facturas emitidas y recibidas del trimestre y, si ya era aut\u00f3nomo, sus \u00faltimas declaraciones. Nos las puede enviar por WhatsApp."]], "hecho": "Perfecto. Elija el servicio y cu\u00e9ntenos su caso aqu\u00ed mismo.", "hola": "Hola, soy el asistente de A y P Asesor\u00eda. Le doy precios y plazos o le preparo un presupuesto.", "precios": "Aut\u00f3nomos: desde 45 \u20ac/mes\nSociedades: desde 120 \u20ac/mes\nRenta: desde 40 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta para aut\u00f3nomos?", "\u00bfCu\u00e1ndo vence el IVA?", "\u00bfQu\u00e9 horario tienen?", "Pedir presupuesto"]}, "direccion": "Calle La Escala, 28038 Madrid", "horario": {"0": [[540, 840], [960, 1140]], "1": [[540, 840], [960, 1140]], "2": [[540, 840], [960, 1140]], "3": [[540, 840], [960, 1140]], "4": [[540, 840]]}, "horario_ejemplo": true, "nombre": "A y P Asesor\u00eda", "produccion": false, "reserva": {"cta": "Pedir presupuesto", "extra": ["Cu\u00e9ntenos su caso", "Soy aut\u00f3nomo y quiero cambiar de gestor\u00eda"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "La gestor\u00eda le contestar\u00eda con el presupuesto por email o WhatsApp en el d\u00eda.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Aut\u00f3nomos", "Contabilidad, IVA e IRPF", "desde 45 \u20ac/mes"], ["Sociedades", "Contabilidad, impuestos y cuentas anuales", "desde 120 \u20ac/mes"], ["Declaraci\u00f3n de la renta", "Particulares", "desde 40 \u20ac"], ["Alta de aut\u00f3nomo", "Gratis con la cuota mensual", "gratis"], ["Herencias y tr\u00e1mites", "Te lo hacemos todo", "a presupuesto"]], "telefono": "917 77 68 80", "tipo": "gestoria", "tono": "profesional", "usted": true, "utilidad": {"botones": [["Enviar facturas", "Gracias, Javier. En cuanto las recibamos le confirmamos el importe antes de presentarlo."], ["Tengo una duda", "Claro, cu\u00e9ntenos. Le responde su asesora en el d\u00eda."]], "mensajes": [["negocio", "Hola, Javier. Se acerca el plazo del IVA trimestral (modelo 303). \u00bfNos env\u00eda las facturas de este trimestre antes del d\u00eda 15?"]], "texto": "Antes de cada vencimiento le llega un mensaje con lo que necesitamos de usted.", "tipo": "chat", "titulo": "Le avisamos antes de cada plazo"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
