@@ -156,6 +156,12 @@
       const urg = $("fUrgente") && $("fUrgente").checked;
       texto = `${nombre}, ${UD ? "hemos recibido su solicitud" : "hemos recibido tu solicitud"}: ${s.toLowerCase()}.${urg ? " Marcada como urgente." : ""}`;
     }
+    if (!D.produccion) {   // demo: la reserva aparece en el panel del dueño (panel.js)
+      const d = CITA ? dias()[st.d] : null;
+      document.dispatchEvent(new CustomEvent("reserva-demo", {detail: {
+        nombre, servicio: s, extra, hora: CITA ? hhmm(st.h) : "",
+        dia: d ? (d.toDateString() === new Date().toDateString() ? "hoy" : d.toLocaleDateString("es-ES", {weekday: "long", day: "numeric"})) : ""}}));
+    }
     if (D.produccion && D.whatsapp_negocio) {   // web real: la cita llega al WhatsApp del negocio
       const msg = `Hola, soy ${nombre} (${$("fTel").value.trim()}). ${CITA ? "Quiero pedir cita" : "Quiero pedir presupuesto"}: ${$("resumen").textContent}.${extra ? " " + extra : ""}`;
       window.open(`https://wa.me/${D.whatsapp_negocio}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
