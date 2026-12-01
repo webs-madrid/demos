@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#15803d}</style>
 </head>
 <body data-tono="clinica" data-tipo="veterinario">
@@ -25,9 +25,9 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#huella"/></svg>
+<section class="portada con-foto partida" id="inicio">
   <div class="dentro">
+<img class="portada-img" src="../_assets/fotos/veterinario-4.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
     <p class="antetitulo">Clínica veterinaria · Argüelles</p>
     <h1>Su veterinario en Argüelles</h1>
     <p class="intro">Le avisamos por WhatsApp cuando a su mascota le toca la vacuna. Pida cita cuando le venga bien.</p>
@@ -39,6 +39,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Ferraz 28</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -109,16 +110,9 @@
   <div class="dentro">
     <h2 id="t-sobre">Clínica Veterinaria Unzeta</h2>
     <p class="presentacion">En Clínica Veterinaria Unzeta llevamos la cartilla de cada mascota al día y le avisamos de sus vacunas y desparasitaciones, para que no se le pase ninguna.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/veterinario-1.webp" alt="Clínica Veterinaria Unzeta" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-2.webp" alt="Clínica Veterinaria Unzeta" loading="lazy" decoding="async"><img src="../_assets/fotos/veterinario-3.webp" alt="Clínica Veterinaria Unzeta" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Cita online</b><span>Elija consulta, vacuna o peluquería y el hueco que mejor le venga.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Aviso de vacunas</b><span>Le escribimos por WhatsApp cuando le toca la próxima vacuna o desparasitación.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Urgencias</b><span>Si es urgente, llámenos y le atendemos en cuanto llegue.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elija el servicio</b><span>Consulta, vacuna, peluquería o urgencia.</span></li><li><b>Escoja día y hora</b><span>Ve los huecos libres al momento.</span></li><li><b>Le confirmamos por WhatsApp</b><span>Y le avisamos de la próxima vacuna.</span></li>    </ol>
   </div>
 </section>
 
@@ -166,7 +160,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Clínica Veterinaria Unzeta" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="CV" aria-hidden="true"></span><div><b>Clínica Veterinaria Unzeta</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -175,6 +169,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"extra": [["urgen|vomit|no come|sangr|cojea|envenen", "Si es grave, venga ya o ll\u00e1menos. Si puede esperar, elija \u00abUrgencia\u00bb al pedir cita y le damos el primer hueco de hoy."]], "hecho": "Claro. Elija el servicio, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Cl\u00ednica Veterinaria Unzeta. Le pido cita, le digo precios o le ayudo con una urgencia.", "precios": "Consulta: 35 \u20ac\nVacuna anual: desde 45 \u20ac\nDesparasitaci\u00f3n: desde 15 \u20ac\nPeluquer\u00eda: desde 25 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta la vacuna?", "Es una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Ferraz 28, 28008 Madrid", "horario": {"0": [[600, 840], [1020, 1230]], "1": [[600, 840], [1020, 1230]], "2": [[600, 840], [1020, 1230]], "3": [[600, 840], [1020, 1230]], "4": [[600, 840], [1020, 1230]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Cl\u00ednica Veterinaria Unzeta", "produccion": false, "reserva": {"cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Su mascota (nombre y especie)", "Luna, perra"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "Le confirmar\u00edamos por WhatsApp y le avisar\u00edamos cuando le toque la pr\u00f3xima vacuna.", "titulo": "\u00bfQu\u00e9 necesita su mascota?"}, "servicios": [["Consulta general", "Exploraci\u00f3n completa", "35 \u20ac"], ["Vacuna anual", "Incluye revisi\u00f3n", "desde 45 \u20ac"], ["Desparasitaci\u00f3n", "Interna y externa", "desde 15 \u20ac"], ["Peluquer\u00eda", "Ba\u00f1o, corte y u\u00f1as", "desde 25 \u20ac"], ["Urgencia", "Te atendemos hoy", "ll\u00e1manos"]], "telefono": "917 58 83 93", "tipo": "veterinario", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Reservar", "Perfecto: el jueves a las 17:30. Les esperamos a Luna y a usted."], ["M\u00e1s adelante", "De acuerdo, se lo recordamos dentro de dos semanas."]], "mensajes": [["negocio", "Hola, Marta. A Luna le toca la vacuna anual esta semana. \u00bfLe reservamos cita en Cl\u00ednica Veterinaria Unzeta?"]], "texto": "Cuando a su mascota le toca la vacuna o la desparasitaci\u00f3n, le llega un mensaje y pide cita con un toque.", "tipo": "chat", "titulo": "Le avisamos de cada vacuna"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>

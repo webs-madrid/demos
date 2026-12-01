@@ -184,4 +184,9 @@
   }
   $("asisAbrir").addEventListener("click", () => abrir(true));
   $("asisCerrar").addEventListener("click", () => abrir(false));
+  // El botón del asistente no tapa la portada: aparece cuando se ha bajado más de media portada
+  const portada = document.querySelector(".portada");
+  const mostrarBoton = () => $("asisAbrir").classList.toggle("escondido", !!portada && window.scrollY < portada.offsetHeight * 0.55);
+  window.addEventListener("scroll", mostrarBoton, {passive: true});
+  mostrarBoton();
 })();

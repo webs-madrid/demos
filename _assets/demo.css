@@ -81,8 +81,34 @@ body[data-oscuro] .portada .boton.secundario{color:#fff;box-shadow:inset 0 0 0 1
 body[data-oscuro] .portada-fondo{opacity:.2;color:color-mix(in srgb,var(--acento) 70%,#fff)}
 body[data-tipo=barberia] .portada::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;
   background:repeating-linear-gradient(-45deg,#b4232c 0 12px,#f3f1ec 12px 24px,#1d4f91 24px 36px,#f3f1ec 36px 48px)}
-body[data-tono=directo] .portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+body[data-tono=directo] .portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:2;
   background:repeating-linear-gradient(-45deg,var(--acento) 0 14px,transparent 14px 28px);opacity:.9}
+body[data-tipo=barberia] .portada::before{z-index:2}
+
+/* portada con foto a sangre (cercano, directo, inmobiliaria): foto, velo oscuro y el texto abajo */
+.portada.con-foto.completa{min-height:min(88svh,760px);display:flex;align-items:flex-end;padding:0;border-bottom:0;
+  background:#111;color:#fff}
+.portada.completa .portada-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada-velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.22) 0%,rgba(8,9,11,.50) 32%,rgba(8,9,11,.84) 55%,rgba(8,9,11,.95) 100%)}
+.portada.completa .dentro{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:40px}
+body .portada.completa .intro,body .portada.completa .rapidos{color:#e2dfd8}
+body .portada.completa .rapidos .abierto span{color:#fff}
+body .portada.completa .antetitulo{color:#fff;display:flex;align-items:center;gap:10px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.portada.completa .antetitulo::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--acento);flex:none}
+.portada.completa .boton.secundario{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);background:rgba(255,255,255,.06);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.portada.completa h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+/* portada partida (clínicas, gestorías): la foto encima, enmarcada, y el texto sobre el papel */
+.portada.con-foto.partida{padding:18px 0 40px}
+.portada.partida .portada-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio);margin:0 0 28px;
+  box-shadow:0 18px 40px rgba(20,25,24,.14)}
+
+/* galería */
+.galeria{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 6px;
+  padding:0 20px 4px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio-p);scroll-snap-align:start;background:var(--linea)}
+.sobre .ventajas{margin-top:26px}
 
 /* bloques */
 .bloque{padding:52px 0;border-bottom:1px solid var(--linea)}
@@ -150,6 +176,8 @@ body[data-tono=directo] .s-p{font-family:var(--display);font-size:20px;text-tran
 .op{font:inherit;color:inherit;text-align:left;border:1.5px solid var(--linea);background:#fff;border-radius:var(--radio-p);padding:12px 14px;cursor:pointer;
   display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
 .op small{display:block;color:var(--suave);font-size:13px}
+#opsServicio .op small{display:none}            /* en la reserva, solo nombre y precio: el detalle ya está en la carta */
+#opsServicio .op{min-height:46px;padding:10px 14px}
 .op b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .op.on{border-color:var(--acento);box-shadow:inset 0 0 0 1.5px var(--acento);background:color-mix(in srgb,var(--acento) 6%,#fff)}
 .op:disabled{opacity:.35;text-decoration:line-through;cursor:default}
@@ -221,7 +249,9 @@ body[data-tono=directo] .lista-pasos li::before{border-radius:6px;background:var
 
 /* asistente */
 .asis-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;
-  background:var(--wa);color:#fff;font:600 15px/1 var(--cuerpo);padding:13px 18px;box-shadow:0 10px 26px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;cursor:pointer}
+  background:var(--wa);color:#fff;font:600 15px/1 var(--cuerpo);padding:13px 18px;box-shadow:0 10px 26px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;cursor:pointer;
+  transition:opacity .25s,transform .25s}
+.asis-btn.escondido{opacity:0;transform:translateY(16px);pointer-events:none}   /* aparece al dejar atrás la portada */
 .asis-panel{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:41;width:min(370px,calc(100vw - 24px));
   height:min(540px,calc(100dvh - 90px));display:flex;flex-direction:column;background:#efe7dd;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:14.5px}
 .asis-cab{display:flex;align-items:center;gap:10px;background:var(--wa-oscuro);color:#fff;padding:10px 12px}
@@ -251,6 +281,12 @@ body[data-tono=directo] .lista-pasos li::before{border-radius:6px;background:var
   .servicios{columns:2;column-gap:40px}
   .servicios li{break-inside:avoid}
   .pisos{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+  .portada.con-foto.completa{min-height:640px}
+  .portada.completa .dentro{padding-bottom:64px}
+  .portada.con-foto.partida{padding:64px 0}
+  .portada.partida .dentro{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .portada.partida .portada-img{order:2;margin:0;aspect-ratio:5/4}
+  .galeria{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:0 0 6px;padding:0}
   .utilidad .dentro{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;align-items:center}
   .utilidad h2,.utilidad .sub{grid-column:1}
   .utilidad .chat,.utilidad .seguimiento{grid-column:2;grid-row:1/4}
