@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-d7633c9b0f.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-d7633c9b0f.webp"></head>
 <body data-tipo="dentista" data-tono="clinica" data-carta="fichas" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Dra. Bruna. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,24 +49,42 @@
   <div class="dentro">
     <h2 id="t-serv">Tratamientos y precios</h2>
     <ul class="carta-fichas">
-      <li>
+      <li data-i="0">
         <span class="s-n">Primera visita</span>
-<span class="s-p">gratis</span><span class="s-d">Revisión y diagnóstico</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Revisión y diagnóstico</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Limpieza dental</span>
-<span class="s-p">45 €</span><span class="s-d">Con revisión incluida</span>      </li>
-      <li>
+        <span class="s-p">45 €</span>
+        <span class="s-d">Con revisión incluida</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Empaste</span>
-<span class="s-p">desde 50 €</span><span class="s-d">Composite estético</span>      </li>
-      <li>
+        <span class="s-p">desde 50 €</span>
+        <span class="s-d">Composite estético</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Ortodoncia invisible</span>
-<span class="s-p">gratis</span><span class="s-d">Estudio sin compromiso</span>      </li>
-      <li>
+        <span class="s-p">gratis</span>
+        <span class="s-d">Estudio sin compromiso</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Blanqueamiento</span>
-<span class="s-p">desde 190 €</span><span class="s-d">En clínica</span>      </li>
-      <li>
+        <span class="s-p">desde 190 €</span>
+        <span class="s-d">En clínica</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
+      <li data-i="5">
         <span class="s-n">Urgencia dental</span>
-<span class="s-p">hoy mismo</span><span class="s-d">Dolor, rotura o inflamación</span>      </li>
+        <span class="s-p">hoy mismo</span>
+        <span class="s-d">Dolor, rotura o inflamación</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="5">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Pedir cita</a>
   </div>
@@ -92,6 +112,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Odontología de confianza en La Paz</h2>
     <p class="presentacion">Dra. Bruna es una clínica dental de La Paz. Atendemos con cita previa para que nadie espere más de la cuenta, y explicamos cada tratamiento y su precio antes de empezar.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Cita en un minuto</dt><dd>Elija tratamiento, día y hora desde el móvil, a cualquier hora.</dd></div><div><dt>Recordatorio por WhatsApp</dt><dd>El día antes le recordamos la cita; si no puede venir, la cambia con un mensaje.</dd></div><div><dt>Presupuesto claro</dt><dd>Sabe lo que cuesta cada tratamiento antes de empezar.</dd></div>    </dl>
   </div>
@@ -112,7 +133,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Dra. Bruna" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle de Villa de Marín 34, 28029 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Barrio del Pilar, a 6 min andando; Metro Ventilla, a 14 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No le cogemos el teléfono? Le llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo le viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Dra. Bruna use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Vea lo que dicen de nosotros en Google y, si ya nos conoce, cuéntenos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -139,7 +177,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Pedir cita</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -174,20 +212,35 @@
       <p class="sello">Cita pedida</p>
       <p id="textoOk"></p>
       <p class="sub">La clínica le confirmaría la cita por WhatsApp y se la recordaría el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Dra. Bruna" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="DB" aria-hidden="true"></span><div><b>Dra. Bruna</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbanos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija qué necesita y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Su mensaje (puede cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Dra. Bruna en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="DB" aria-hidden="true"></span><b>Dra. Bruna</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Dra. Bruna" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|duele|dolor|rot|inflam|flem\u00f3n|flemon", "Lo siento. Para urgencias le buscamos hueco hoy mismo: elija \u00abUrgencia dental\u00bb al pedir cita o ll\u00e1menos y le atendemos en cuanto llegue."], ["financ|plazos|pagar", "S\u00ed: los tratamientos de mayor importe se pueden pagar a plazos. Se lo explicamos en la primera visita, que es gratuita."]], "hecho": "Claro. Elija tratamiento, d\u00eda y hora aqu\u00ed mismo y le llegar\u00e1 un recordatorio por WhatsApp el d\u00eda antes.", "hola": "Hola, soy el asistente de Dra. Bruna. Le ayudo a pedir cita, le doy precios orientativos o le atiendo una urgencia.", "precios": "Primera visita y revisi\u00f3n: gratis\nLimpieza dental: 45 \u20ac\nEmpaste: desde 50 \u20ac\nBlanqueamiento: desde 190 \u20ac\nFinanciaci\u00f3n en tratamientos\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una limpieza?", "Tengo una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Villa de Mar\u00edn 34, 28029 Madrid", "horario": {"0": [[570, 840], [960, 1200]], "1": [[570, 840], [960, 1200]], "2": [[570, 840], [960, 1200]], "3": [[570, 840], [960, 1200]], "4": [[570, 840], [960, 1200]]}, "horario_ejemplo": true, "iniciales": "DB", "nombre": "Dra. Bruna", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A los 6 meses de la \u00faltima limpieza o revisi\u00f3n.", "m": "Hola, {cliente}. Han pasado 6 meses desde su \u00faltima revisi\u00f3n en {nombre}. \u00bfLe reservamos cita? Puede elegir d\u00eda y hora aqu\u00ed: \u2026", "on": true, "t": "Revisi\u00f3n de los 6 meses"}], "citas": [["9:30", "Laura M.", "Limpieza dental"], ["10:15", "Antonio R.", "Revisi\u00f3n"], ["11:00", "Pilar G.", "Empaste"], ["12:00", "Jorge S.", "Primera visita"], ["16:30", "", ""], ["17:15", "Rosa V.", "Ortodoncia: revisi\u00f3n"]], "clase": "agenda", "ejemplo": "Laura", "extra": {"clase": "presupuesto", "importe": "2.900 \u20ac", "m": "Hola, {cliente}. Le dejamos aqu\u00ed su presupuesto de {que} en {nombre}: {importe} {plazos}. Puede aceptarlo o preguntarnos lo que quiera.", "plazos": "o 12 cuotas de 242 \u20ac", "que": "Ortodoncia invisible", "quien": "Rosa V.", "titulo": "Presupuesto que el paciente acepta desde el m\u00f3vil"}, "foto": null, "grupos": false, "hueco": {"espera": 4, "hora": "16:30", "m": "Buenas tardes. Se ha liberado una cita hoy a las 16:30 en {nombre}. Si le interesa, responda S\u00cd y se la reservamos.", "motivo": "El paciente de las 16:30 ha avisado de que no puede venir", "quien": "Isabel"}, "pesta\u00f1as": ["Hoy", "Avisos solos"], "vuelve": {"aviso": "Revisi\u00f3n de los 6 meses", "cuando": "A los 6 meses de la \u00faltima limpieza o revisi\u00f3n.", "m": "Hola, {cliente}. Han pasado 6 meses desde su \u00faltima revisi\u00f3n en {nombre}. \u00bfLe reservamos cita? Puede elegir d\u00eda y hora aqu\u00ed: \u2026", "n": 37, "titulo": "pacientes tienen pendiente su revisi\u00f3n de 6 meses"}, "zona": "La Paz"}, "produccion": false, "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Motivo (opcional)", "Me duele una muela"], "horas": {"fin": 20, "ini": 9, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "La cl\u00ednica le confirmar\u00eda la cita por WhatsApp y se la recordar\u00eda el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Primera visita", "Revisi\u00f3n y diagn\u00f3stico", "gratis"], ["Limpieza dental", "Con revisi\u00f3n incluida", "45 \u20ac"], ["Empaste", "Composite est\u00e9tico", "desde 50 \u20ac"], ["Ortodoncia invisible", "Estudio sin compromiso", "gratis"], ["Blanqueamiento", "En cl\u00ednica", "desde 190 \u20ac"], ["Urgencia dental", "Dolor, rotura o inflamaci\u00f3n", "hoy mismo"]], "telefono": "", "tipo": "dentista", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Laura. Le esperamos ma\u00f1ana a las 10:30."], ["Cambiar cita", "Sin problema. Tenemos hueco el jueves a las 17:00 o el viernes a las 9:30. \u00bfCu\u00e1l prefiere?"]], "mensajes": [["negocio", "Hola, Laura. Le recordamos su cita en Dra. Bruna ma\u00f1ana, martes, a las 10:30. \u00bfConfirma su asistencia?"]], "texto": "El d\u00eda antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.", "tipo": "chat", "titulo": "Le recordamos su cita por WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["urgen|duele|dolor|rot|inflam|flem\u00f3n|flemon", "Lo siento. Para urgencias le buscamos hueco hoy mismo: elija \u00abUrgencia dental\u00bb al pedir cita o ll\u00e1menos y le atendemos en cuanto llegue."], ["financ|plazos|pagar", "S\u00ed: los tratamientos de mayor importe se pueden pagar a plazos. Se lo explicamos en la primera visita, que es gratuita."]], "hecho": "Claro. Elija tratamiento, d\u00eda y hora aqu\u00ed mismo y le llegar\u00e1 un recordatorio por WhatsApp el d\u00eda antes.", "hola": "Hola, soy el asistente de Dra. Bruna. Le ayudo a pedir cita, le doy precios orientativos o le atiendo una urgencia.", "precios": "Primera visita y revisi\u00f3n: gratis\nLimpieza dental: 45 \u20ac\nEmpaste: desde 50 \u20ac\nBlanqueamiento: desde 190 \u20ac\nFinanciaci\u00f3n en tratamientos\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una limpieza?", "Tengo una urgencia", "\u00bfQu\u00e9 horario tienen?", "Pedir cita"]}, "direccion": "Calle de Villa de Mar\u00edn 34, 28029 Madrid", "horario": {"0": [[570, 840], [960, 1200]], "1": [[570, 840], [960, 1200]], "2": [[570, 840], [960, 1200]], "3": [[570, 840], [960, 1200]], "4": [[570, 840], [960, 1200]]}, "horario_ejemplo": true, "iniciales": "DB", "nombre": "Dra. Bruna", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A los 6 meses de la \u00faltima limpieza o revisi\u00f3n.", "m": "Hola, {cliente}. Han pasado 6 meses desde su \u00faltima revisi\u00f3n en {nombre}. \u00bfLe reservamos cita? Puede elegir d\u00eda y hora aqu\u00ed: \u2026", "on": true, "t": "Revisi\u00f3n de los 6 meses"}], "citas": [["9:30", "Laura M.", "Limpieza dental"], ["10:15", "Antonio R.", "Revisi\u00f3n"], ["11:00", "Pilar G.", "Empaste"], ["12:00", "Jorge S.", "Primera visita"], ["16:30", "", ""], ["17:15", "Rosa V.", "Ortodoncia: revisi\u00f3n"]], "clase": "agenda", "ejemplo": "Laura", "extra": {"clase": "presupuesto", "importe": "2.900 \u20ac", "m": "Hola, {cliente}. Le dejamos aqu\u00ed su presupuesto de {que} en {nombre}: {importe} {plazos}. Puede aceptarlo o preguntarnos lo que quiera.", "plazos": "o 12 cuotas de 242 \u20ac", "que": "Ortodoncia invisible", "quien": "Rosa V.", "titulo": "Presupuesto que el paciente acepta desde el m\u00f3vil"}, "foto": null, "grupos": false, "hueco": {"espera": 4, "hora": "16:30", "m": "Buenas tardes. Se ha liberado una cita hoy a las 16:30 en {nombre}. Si le interesa, responda S\u00cd y se la reservamos.", "motivo": "El paciente de las 16:30 ha avisado de que no puede venir", "quien": "Isabel"}, "pesta\u00f1as": ["Hoy", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid", "vuelve": {"aviso": "Revisi\u00f3n de los 6 meses", "cuando": "A los 6 meses de la \u00faltima limpieza o revisi\u00f3n.", "m": "Hola, {cliente}. Han pasado 6 meses desde su \u00faltima revisi\u00f3n en {nombre}. \u00bfLe reservamos cita? Puede elegir d\u00eda y hora aqu\u00ed: \u2026", "n": 37, "titulo": "pacientes tienen pendiente su revisi\u00f3n de 6 meses"}, "zona": "La Paz"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Dra.%20Bruna%2C%20Calle%20de%20Villa%20de%20Mar%C3%ADn%2034%2C%2028029%20Madrid", "reserva": {"corta": "Pedir cita", "cta": "Pedir cita", "dia_hora": "D\u00eda y hora", "extra": ["Motivo (opcional)", "Me duele una muela"], "horas": {"fin": 20, "ini": 9, "pausa": [14, 16], "sabado": false}, "modo": "cita", "ok": "Cita pedida", "ok_texto": "La cl\u00ednica le confirmar\u00eda la cita por WhatsApp y se la recordar\u00eda el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Primera visita", "Revisi\u00f3n y diagn\u00f3stico", "gratis"], ["Limpieza dental", "Con revisi\u00f3n incluida", "45 \u20ac"], ["Empaste", "Composite est\u00e9tico", "desde 50 \u20ac"], ["Ortodoncia invisible", "Estudio sin compromiso", "gratis"], ["Blanqueamiento", "En cl\u00ednica", "desde 190 \u20ac"], ["Urgencia dental", "Dolor, rotura o inflamaci\u00f3n", "hoy mismo"]], "telefono": "", "tipo": "dentista", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Laura. Le esperamos ma\u00f1ana a las 10:30."], ["Cambiar cita", "Sin problema. Tenemos hueco el jueves a las 17:00 o el viernes a las 9:30. \u00bfCu\u00e1l prefiere?"]], "mensajes": [["negocio", "Hola, Laura. Le recordamos su cita en Dra. Bruna ma\u00f1ana, martes, a las 10:30. \u00bfConfirma su asistencia?"]], "texto": "El d\u00eda antes le llega un mensaje. Confirma o cambia la cita con un toque, sin llamar.", "tipo": "chat", "titulo": "Le recordamos su cita por WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
