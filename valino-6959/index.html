@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="../_assets/fotos/peluqueria-3.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="../_assets/fotos/peluqueria-3.webp"></head>
 <body data-tipo="peluqueria" data-tono="cercano" data-carta="carta" data-portada="completa">
 <div class="franja" role="note"><span>Propuesta de diseño para Valino. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -48,21 +50,36 @@
   <div class="dentro">
     <h2 id="t-serv">Servicios y precios</h2>
     <ul class="carta-carta">
-      <li>
+      <li data-i="0">
         <span class="s-n">Corte y peinado</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">28 €</span><span class="s-d">Lavar, cortar y secar</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">28 €</span>
+        <span class="s-d">Lavar, cortar y secar</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Color raíz</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">desde 38 €</span><span class="s-d">Incluye peinado</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">desde 38 €</span>
+        <span class="s-d">Incluye peinado</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Mechas / balayage</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">desde 65 €</span><span class="s-d">Según largo</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">desde 65 €</span>
+        <span class="s-d">Según largo</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Manicura semipermanente</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">20 €</span><span class="s-d">45 minutos</span>      </li>
-      <li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">20 €</span>
+        <span class="s-d">45 minutos</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Limpieza facial</span>
-<span class="s-guia" aria-hidden="true"></span><span class="s-p">40 €</span><span class="s-d">60 minutos</span>      </li>
+<span class="s-guia" aria-hidden="true"></span>        <span class="s-p">40 €</span>
+        <span class="s-d">60 minutos</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reservar cita</a>
   </div>
@@ -91,7 +108,8 @@
     <h2 id="t-sobre">Tu pelo, en buenas manos</h2>
     <p class="presentacion">En Valino trabajamos con cita para atenderte sin prisas: corte, color, mechas, manicura y tratamientos faciales.</p>
     <div class="galeria"><img src="../_assets/fotos/peluqueria-4.webp" alt="Valino" loading="lazy" decoding="async"><img src="../_assets/fotos/peluqueria-1.webp" alt="Valino" loading="lazy" decoding="async"><img src="../_assets/fotos/peluqueria-2.webp" alt="Valino" loading="lazy" decoding="async"></div>
-<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
+    <dl class="ventajas">
 <div><dt>Reserva 24/7</dt><dd>Coge cita de noche o en domingo, cuando mejor te venga.</dd></div><div><dt>Precios claros</dt><dd>Sabes lo que cuesta cada servicio antes de venir.</dd></div><div><dt>Recordatorio</dt><dd>Te avisamos por WhatsApp el día antes.</dd></div>    </dl>
   </div>
 </section>
@@ -111,7 +129,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Valino" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle de Zorrilla, 28014 Madrid</p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Banco de España, a 4 min andando; Metro Sevilla, a 6 min andando.</span></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No te cogemos el teléfono? Te llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo te viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Valino use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Mira lo que dicen de nosotros en Google y, si ya has venido, cuéntanos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
       </div>
     </div>
   </div>
@@ -138,7 +173,7 @@
 
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Reservar cita</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -173,20 +208,35 @@
       <p class="sello">Cita reservada</p>
       <p id="textoOk"></p>
       <p class="sub">Te llegaría la confirmación por WhatsApp y un recordatorio el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Valino" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="V" aria-hidden="true"></span><div><b>Valino</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbenos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elige qué necesitas y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Tu mensaje (puedes cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Valino en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="V" aria-hidden="true"></span><b>Valino</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Valino" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Valino. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte y peinado: 28 \u20ac\nColor ra\u00edz: desde 38 \u20ac\nMechas: desde 65 \u20ac\nManicura semipermanente: 20 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuestan las mechas?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Calle de Zorrilla, 28014 Madrid", "horario": {"1": [[600, 1200]], "2": [[600, 1200]], "3": [[600, 1200]], "4": [[600, 1200]], "5": [[570, 900]]}, "horario_ejemplo": true, "iniciales": "V", "nombre": "Valino", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes cita en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A las 6 semanas del \u00faltimo tinte o mechas.", "m": "Hola, {cliente}: ya han pasado 6 semanas desde tu color en {nombre}. \u00bfTe reservo para retocar la ra\u00edz?", "on": true, "t": "Te toca color"}], "citas": [["9:30", "Luc\u00eda", "Color ra\u00edz"], ["10:30", "Marta", "Corte y peinado"], ["11:15", "Carmen", "Mechas / balayage"], ["13:00", "Sara", "Manicura semipermanente"], ["16:30", "", ""], ["17:30", "Elena", "Limpieza facial"]], "clase": "agenda", "ejemplo": "Luc\u00eda", "extra": null, "foto": {"boton": "Mandar foto del resultado", "nota": "As\u00ed te ha quedado el color. \u00a1Est\u00e1s guap\u00edsima!", "pide": "Si nos etiquetas en Instagram, te regalamos el pr\u00f3ximo tratamiento de hidrataci\u00f3n.", "quien": "Luc\u00eda"}, "grupos": false, "hueco": {"espera": 5, "hora": "16:30", "m": "\u00a1Hola! Se nos ha quedado un hueco hoy a las 16:30 en {nombre}. Si te viene bien, contesta S\u00cd y te lo guardo.", "motivo": "Paula ha cambiado su cita al jueves", "quien": "Noelia"}, "pesta\u00f1as": ["Hoy", "Avisos solos"], "vuelve": {"aviso": "Te toca color", "cuando": "A las 6 semanas del \u00faltimo tinte o mechas.", "m": "Hola, {cliente}: ya han pasado 6 semanas desde tu color en {nombre}. \u00bfTe reservo para retocar la ra\u00edz?", "n": 22, "titulo": "clientas llevan m\u00e1s de 6 semanas desde su color"}, "zona": "Barrio de las Letras"}, "produccion": false, "reserva": {"corta": "Reservar cita", "cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Pelo largo"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte y peinado", "Lavar, cortar y secar", "28 \u20ac"], ["Color ra\u00edz", "Incluye peinado", "desde 38 \u20ac"], ["Mechas / balayage", "Seg\u00fan largo", "desde 65 \u20ac"], ["Manicura semipermanente", "45 minutos", "20 \u20ac"], ["Limpieza facial", "60 minutos", "40 \u20ac"]], "telefono": "", "tipo": "peluqueria", "tono": "cercano", "usted": false, "utilidad": {"botones": [["S\u00ed, all\u00ed estar\u00e9", "\u00a1Genial! Hasta ma\u00f1ana, Luc\u00eda."], ["Cambiar hora", "Sin problema: tenemos hueco el jueves a las 12:30 o el s\u00e1bado a las 10:00."]], "mensajes": [["negocio", "Hola, Luc\u00eda. Te recordamos tu cita de color en Valino ma\u00f1ana a las 11:00. \u00bfTe esperamos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si te surge algo, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de Valino. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte y peinado: 28 \u20ac\nColor ra\u00edz: desde 38 \u20ac\nMechas: desde 65 \u20ac\nManicura semipermanente: 20 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuestan las mechas?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Calle de Zorrilla, 28014 Madrid", "horario": {"1": [[600, 1200]], "2": [[600, 1200]], "3": [[600, 1200]], "4": [[600, 1200]], "5": [[570, 900]]}, "horario_ejemplo": true, "iniciales": "V", "nombre": "Valino", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}: ma\u00f1ana a las {hora} tienes cita en {nombre}. Contesta 1 para confirmar o 2 para cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "\u00a1Gracias por venir a {nombre}, {cliente}! Si te ha gustado, \u00bfnos dejas una rese\u00f1a en Google? Nos ayuda un mont\u00f3n: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "A las 6 semanas del \u00faltimo tinte o mechas.", "m": "Hola, {cliente}: ya han pasado 6 semanas desde tu color en {nombre}. \u00bfTe reservo para retocar la ra\u00edz?", "on": true, "t": "Te toca color"}], "citas": [["9:30", "Luc\u00eda", "Color ra\u00edz"], ["10:30", "Marta", "Corte y peinado"], ["11:15", "Carmen", "Mechas / balayage"], ["13:00", "Sara", "Manicura semipermanente"], ["16:30", "", ""], ["17:30", "Elena", "Limpieza facial"]], "clase": "agenda", "ejemplo": "Luc\u00eda", "extra": null, "foto": {"boton": "Mandar foto del resultado", "nota": "As\u00ed te ha quedado el color. \u00a1Est\u00e1s guap\u00edsima!", "pide": "Si nos etiquetas en Instagram, te regalamos el pr\u00f3ximo tratamiento de hidrataci\u00f3n.", "quien": "Luc\u00eda"}, "grupos": false, "hueco": {"espera": 5, "hora": "16:30", "m": "\u00a1Hola! Se nos ha quedado un hueco hoy a las 16:30 en {nombre}. Si te viene bien, contesta S\u00cd y te lo guardo.", "motivo": "Paula ha cambiado su cita al jueves", "quien": "Noelia"}, "pesta\u00f1as": ["Hoy", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid", "vuelve": {"aviso": "Te toca color", "cuando": "A las 6 semanas del \u00faltimo tinte o mechas.", "m": "Hola, {cliente}: ya han pasado 6 semanas desde tu color en {nombre}. \u00bfTe reservo para retocar la ra\u00edz?", "n": 22, "titulo": "clientas llevan m\u00e1s de 6 semanas desde su color"}, "zona": "Barrio de las Letras"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Valino%2C%20Calle%20de%20Zorrilla%2C%2028014%20Madrid", "reserva": {"corta": "Reservar cita", "cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Pelo largo"], "horas": {"fin": 20, "ini": 10, "pausa": [14, 15], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte y peinado", "Lavar, cortar y secar", "28 \u20ac"], ["Color ra\u00edz", "Incluye peinado", "desde 38 \u20ac"], ["Mechas / balayage", "Seg\u00fan largo", "desde 65 \u20ac"], ["Manicura semipermanente", "45 minutos", "20 \u20ac"], ["Limpieza facial", "60 minutos", "40 \u20ac"]], "telefono": "", "tipo": "peluqueria", "tono": "cercano", "usted": false, "utilidad": {"botones": [["S\u00ed, all\u00ed estar\u00e9", "\u00a1Genial! Hasta ma\u00f1ana, Luc\u00eda."], ["Cambiar hora", "Sin problema: tenemos hueco el jueves a las 12:30 o el s\u00e1bado a las 10:00."]], "mensajes": [["negocio", "Hola, Luc\u00eda. Te recordamos tu cita de color en Valino ma\u00f1ana a las 11:00. \u00bfTe esperamos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si te surge algo, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
