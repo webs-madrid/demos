@@ -7,118 +7,98 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Alegria Madrid.">
 <meta name="theme-color" content="#1d3557">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%231d3557%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d3557%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#1d3557}</style>
-</head>
-<body data-tono="profesional" data-tipo="inmobiliaria" data-oscuro>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/inmobiliaria-2.webp"></head>
+<body data-tipo="inmobiliaria" data-tono="profesional" data-carta="lista" data-portada="completa">
 <div class="franja" role="note">Propuesta de diseño para Alegria Madrid. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Alegria Madrid, inicio">
-<span class="mono" data-ini="AM" aria-hidden="true"></span>    <span class="marca-t"><b>Alegria Madrid</b><small>Inmobiliaria · Ciudad Universitaria</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Alegria Madrid</span>
   </a>
-  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
 </header>
 
 <main>
-<section class="portada con-foto completa" id="inicio">
+<section class="portada" id="inicio">
   <img class="portada-img" src="../_assets/fotos/inmobiliaria-2.webp" alt="" fetchpriority="high" decoding="async">
   <span class="portada-velo" aria-hidden="true"></span>
-  <div class="dentro">
-    <div class="portada-t">
-    <p class="antetitulo">Inmobiliaria · Ciudad Universitaria</p>
-    <h1>Inmobiliaria de barrio en Ciudad Universitaria</h1>
+  <div class="portada-t">
+    <h1 class="nombre talla-l">Alegria Madrid</h1>
+    <p class="portada-sub">Inmobiliaria en Ciudad Universitaria<br><span>Avenida de la Reina Victoria</span></p>
     <p class="intro">Conocemos Ciudad Universitaria calle a calle. Cuéntenos qué busca o qué quiere vender.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Valorar mi vivienda</a>
-      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Avenida de la Reina Victoria</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Servicios y precios</h2>
+    <ul class="carta-lista">
+      <li>
+        <span class="s-n">Valoración de su vivienda</span>
+<span class="s-p">gratis</span><span class="s-d">Precio de mercado real, por escrito</span>      </li>
+      <li>
+        <span class="s-n">Venta de vivienda</span>
+<span class="s-p">a consultar</span><span class="s-d">Fotos, plano, visita virtual y difusión</span>      </li>
+      <li>
+        <span class="s-n">Alquiler</span>
+<span class="s-p">a consultar</span><span class="s-d">Selección de inquilinos y contrato</span>      </li>
+      <li>
+        <span class="s-n">Búsqueda a medida</span>
+<span class="s-p">gratis</span><span class="s-d">Le avisamos cuando entra lo que busca</span>      </li>
     </ul>
-    </div>
+<p class="nota">Condiciones de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="pisos" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Pisos destacados</h2>
-    <p class="sub">Cada vivienda con fotos, plano y visita virtual desde el móvil.</p>
+    <div class="utilidad-t">
+      <h2 id="t-util">Pisos destacados</h2>
+      <p class="sub">Cada vivienda con fotos, plano y visita virtual desde el móvil.</p>
+    </div>
     <ul class="pisos">
       <li class="piso">
-        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano1"/></svg><span class="piso-tag">Venta</span><span class="piso-3d">Visita virtual</span></div>
-        <div class="piso-t"><b>Piso de 3 dormitorios</b><small>95 m² · 2 baños · ascensor</small><strong>325.000 €</strong></div>
+        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano1"/></svg><span class="piso-tag">Venta</span></div>
+        <div class="piso-t"><b>Piso de 3 dormitorios</b><span>95 m², 2 baños, ascensor</span><strong>325.000 €</strong><small>Visita virtual desde el móvil</small></div>
       </li>
       <li class="piso">
-        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano2"/></svg><span class="piso-tag">Alquiler</span><span class="piso-3d">Visita virtual</span></div>
-        <div class="piso-t"><b>Ático con terraza</b><small>70 m² · terraza de 20 m²</small><strong>1.450 €/mes</strong></div>
+        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano2"/></svg><span class="piso-tag">Alquiler</span></div>
+        <div class="piso-t"><b>Ático con terraza</b><span>70 m² y terraza de 20 m²</span><strong>1.450 €/mes</strong><small>Visita virtual desde el móvil</small></div>
       </li>
       <li class="piso">
-        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano3"/></svg><span class="piso-tag">Venta</span><span class="piso-3d">Visita virtual</span></div>
-        <div class="piso-t"><b>Estudio reformado</b><small>38 m² · exterior</small><strong>189.000 €</strong></div>
+        <div class="piso-plano" aria-hidden="true"><svg viewBox="0 0 160 100"><use href="../_assets/iconos.svg#plano3"/></svg><span class="piso-tag">Venta</span></div>
+        <div class="piso-t"><b>Estudio reformado</b><span>38 m², exterior</span><strong>189.000 €</strong><small>Visita virtual desde el móvil</small></div>
       </li>
     </ul>
-    <p class="nota">Viviendas de ejemplo.</p>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Servicios y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Valoración de su vivienda<small>Precio de mercado real, por escrito</small></span><span class="s-p">gratis</span></li>
-      <li><span class="s-n">Venta de vivienda<small>Fotos, plano, visita virtual y difusión</small></span><span class="s-p">a consultar</span></li>
-      <li><span class="s-n">Alquiler<small>Selección de inquilinos y contrato</small></span><span class="s-p">a consultar</span></li>
-      <li><span class="s-n">Búsqueda a medida<small>Le avisamos cuando entra lo que busca</small></span><span class="s-p">gratis</span></li>
-    </ul>
-<p class="nota">Condiciones de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Valorar mi vivienda</h2>
-    <p class="sub">Cuéntenos qué necesita y le contestamos en el día.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué necesita?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Sus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label class="ancho">Cuéntenos (opcional)<textarea id="fExtra" placeholder="Piso de 3 dormitorios, segunda planta con ascensor"></textarea></label>        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Alegria Madrid use mis datos para contestar mi solicitud.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Valorar mi vivienda</button>
-      </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">Solicitud enviada</p>
-      <p id="textoOk"></p>
-      <p class="sub">Le llamaríamos en el día para concertar la visita.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
-    </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Alegria Madrid</h2>
+    <h2 id="t-sobre">Inmobiliaria de barrio en Ciudad Universitaria</h2>
     <p class="presentacion">Alegria Madrid es una inmobiliaria de Ciudad Universitaria. Le acompañamos en la compra, la venta o el alquiler de su vivienda, desde la primera visita hasta la firma.</p>
     <div class="galeria"><img src="../_assets/fotos/inmobiliaria-3.webp" alt="Alegria Madrid" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-4.webp" alt="Alegria Madrid" loading="lazy" decoding="async"><img src="../_assets/fotos/inmobiliaria-1.webp" alt="Alegria Madrid" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Valoración gratis</b><span>Le decimos cuánto vale su vivienda con datos de ventas reales del barrio.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Visitas virtuales</b><span>Los compradores recorren el piso desde el móvil antes de ir a verlo.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Una persona de contacto</b><span>La misma de principio a fin, también por WhatsApp.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Valoración gratis</dt><dd>Le decimos cuánto vale su vivienda con datos de ventas reales del barrio.</dd></div><div><dt>Visitas virtuales</dt><dd>Los compradores recorren el piso desde el móvil antes de ir a verlo.</dd></div><div><dt>Una persona de contacto</dt><dd>La misma de principio a fin, también por WhatsApp.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -128,16 +108,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Avenida de la Reina Victoria, 28003 Madrid</span></p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a viernes</th><td><span class="fr">10:00–14:00</span><span class="fr">17:00–20:00</span></td></tr><tr><th scope="row">Sábado</th><td><span class="fr">10:00–14:00</span></td></tr><tr><th scope="row">Domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Alegria Madrid" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Avenida de la Reina Victoria, 28003 Madrid</p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -147,7 +123,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Alegria Madrid</p>
-    <p>Avenida de la Reina Victoria · Moncloa-Aravaca, Madrid</p>
+    <p>Avenida de la Reina Victoria, Moncloa-Aravaca, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -155,22 +131,57 @@
         <p>Los datos que nos envíe solo se usan para gestionar su cita o su solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puede pedir verlos, corregirlos o borrarlos cuando quiera: basta con escribirnos. Responsable: Alegria Madrid.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Alegria%20Madrid." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Alegria%20Madrid." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Alegria Madrid" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="AM" aria-hidden="true"></span><div><b>Alegria Madrid</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Alegria%20Madrid%2C%20Avenida%20de%20la%20Reina%20Victoria%2C%2028003%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Valorar mi vivienda</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Valorar mi vivienda</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Cuéntenos qué necesita y le contestamos en el día.</p>
+    <div id="flujo">
+      <h3>¿Qué necesita?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Sus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label class="ancho">Cuéntenos (opcional)<textarea id="fExtra" placeholder="Piso de 3 dormitorios, segunda planta con ascensor"></textarea></label>        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Alegria Madrid use mis datos para contestar mi solicitud.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Valorar mi vivienda</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">Solicitud enviada</p>
+      <p id="textoOk"></p>
+      <p class="sub">Le llamaríamos en el día para concertar la visita.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de Alegria Madrid. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Avenida de la Reina Victoria, 28003 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Alegria Madrid", "produccion": false, "reserva": {"cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2 \u00b7 2 ba\u00f1os \u00b7 ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 \u00b7 terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2 \u00b7 exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Alegria Madrid" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="AM" aria-hidden="true"></span><div><b>Alegria Madrid</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"hecho": "Perfecto. D\u00e9jenos sus datos aqu\u00ed y le llamamos en el d\u00eda.", "hola": "Hola, soy el asistente de Alegria Madrid. D\u00edgame si busca comprar, vender o alquilar, y en qu\u00e9 zona.", "precios": "Ahora mismo hay pisos de 2 y 3 dormitorios en venta desde 260.000 \u20ac y en alquiler desde 1.150 \u20ac/mes (datos de ejemplo). La valoraci\u00f3n de su vivienda es gratis.", "rapidas": ["Quiero vender mi piso", "Busco piso en alquiler", "\u00bfQu\u00e9 horario tienen?", "Valorar mi vivienda"]}, "direccion": "Avenida de la Reina Victoria, 28003 Madrid", "horario": {"0": [[600, 840], [1020, 1200]], "1": [[600, 840], [1020, 1200]], "2": [[600, 840], [1020, 1200]], "3": [[600, 840], [1020, 1200]], "4": [[600, 840], [1020, 1200]], "5": [[600, 840]]}, "horario_ejemplo": true, "nombre": "Alegria Madrid", "produccion": false, "reserva": {"corta": "Valorar mi vivienda", "cta": "Valorar mi vivienda", "extra": ["Cu\u00e9ntenos (opcional)", "Piso de 3 dormitorios, segunda planta con ascensor"], "modo": "presupuesto", "ok": "Solicitud enviada", "ok_texto": "Le llamar\u00edamos en el d\u00eda para concertar la visita.", "titulo": "\u00bfQu\u00e9 necesita?"}, "servicios": [["Valoraci\u00f3n de su vivienda", "Precio de mercado real, por escrito", "gratis"], ["Venta de vivienda", "Fotos, plano, visita virtual y difusi\u00f3n", "a consultar"], ["Alquiler", "Selecci\u00f3n de inquilinos y contrato", "a consultar"], ["B\u00fasqueda a medida", "Le avisamos cuando entra lo que busca", "gratis"]], "telefono": "", "tipo": "inmobiliaria", "tono": "profesional", "usted": true, "utilidad": {"pisos": [["Venta", "Piso de 3 dormitorios", "95 m\u00b2, 2 ba\u00f1os, ascensor", "325.000 \u20ac"], ["Alquiler", "\u00c1tico con terraza", "70 m\u00b2 y terraza de 20 m\u00b2", "1.450 \u20ac/mes"], ["Venta", "Estudio reformado", "38 m\u00b2, exterior", "189.000 \u20ac"]], "texto": "Cada vivienda con fotos, plano y visita virtual desde el m\u00f3vil.", "tipo": "pisos", "titulo": "Pisos destacados"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>
