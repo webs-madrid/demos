@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.6">
-<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.6"><link rel="preload" as="image" href="rotulo-9e7486911a.webp"></head>
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.7">
+<link rel="stylesheet" href="../_assets/panel.css?v=2026.12.7"><link rel="preload" as="image" href="rotulo-9e7486911a.webp"></head>
 <body data-tipo="fisio" data-tono="clinica" data-carta="fichas" data-portada="rotulo">
 <div class="franja" role="note"><span>Propuesta de diseño para Terapias Quídea. No es su web oficial.</span><button type="button" class="franja-panel" data-abrir-panel>Ver tu panel</button></div>
+
+<div class="aviso-web" id="avisoWeb" role="status" hidden><svg aria-hidden="true"><use href="../_assets/iconos.svg#reloj"/></svg><span></span></div>
 
 <header class="cab">
   <a class="cab-marca" href="#inicio">
@@ -47,21 +49,36 @@
   <div class="dentro">
     <h2 id="t-serv">Tratamientos y precios</h2>
     <ul class="carta-fichas">
-      <li>
+      <li data-i="0">
         <span class="s-n">Primera valoración</span>
-<span class="s-p">30 €</span><span class="s-d">Te exploramos y planificamos el tratamiento</span>      </li>
-      <li>
+        <span class="s-p">30 €</span>
+        <span class="s-d">Te exploramos y planificamos el tratamiento</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="0">Reservar</button>
+      </li>
+      <li data-i="1">
         <span class="s-n">Sesión de fisioterapia</span>
-<span class="s-p">40 €</span><span class="s-d">50 minutos</span>      </li>
-      <li>
+        <span class="s-p">40 €</span>
+        <span class="s-d">50 minutos</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="1">Reservar</button>
+      </li>
+      <li data-i="2">
         <span class="s-n">Bono 5 sesiones</span>
-<span class="s-p">180 €</span><span class="s-d">Úsalo cuando quieras</span>      </li>
-      <li>
+        <span class="s-p">180 €</span>
+        <span class="s-d">Úsalo cuando quieras</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="2">Reservar</button>
+      </li>
+      <li data-i="3">
         <span class="s-n">Punción seca</span>
-<span class="s-p">45 €</span><span class="s-d">Incluye sesión</span>      </li>
-      <li>
+        <span class="s-p">45 €</span>
+        <span class="s-d">Incluye sesión</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="3">Reservar</button>
+      </li>
+      <li data-i="4">
         <span class="s-n">Fisio deportiva</span>
-<span class="s-p">45 €</span><span class="s-d">Lesiones y descarga</span>      </li>
+        <span class="s-p">45 €</span>
+        <span class="s-d">Lesiones y descarga</span>
+        <button class="s-res" type="button" data-abrir-reserva data-servicio="4">Reservar</button>
+      </li>
     </ul>
 <p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reservar sesión</a>
   </div>
@@ -89,6 +106,7 @@
   <div class="dentro">
     <h2 id="t-sobre">Fisioterapia en Barrio del Parral</h2>
     <p class="presentacion">En Terapias Quídea tratamos dolor de espalda, lesiones deportivas y recuperación tras una operación, con sesiones individuales y sin prisas.</p>
+    <div class="trabajos" id="trabajos" hidden><h3>Nuestros trabajos</h3><div class="galeria" id="galTrabajos"></div></div>
     <dl class="ventajas">
 <div><dt>Reserva online</dt><dd>Elija sesión, día y hora a cualquier hora, sin esperar a que le cojan el teléfono.</dd></div><div><dt>Bonos sin papeles</dt><dd>Cada sesión se descuenta sola y siempre sabe cuántas le quedan.</dd></div><div><dt>Recordatorio por WhatsApp</dt><dd>El día antes le recordamos la sesión.</dd></div>    </dl>
   </div>
@@ -109,7 +127,24 @@
       <div class="mapa"><iframe src="https://www.google.com/maps?q=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Terapias Quídea" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="donde-datos">
         <p class="dir">Calle de Béjar, 28028 Madrid</p>
-<p><a class="enlace-fuerte" href="tel:+34913564043">913 56 40 43</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<p class="metro"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg><span>Metro Diego de León, a 4 min andando; Metro Avenida de América, a 6 min andando.</span></p><p><a class="enlace-fuerte" href="tel:+34913564043">913 56 40 43</a></p>        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <details class="llamamos" id="llamamos">
+          <summary>¿No le cogemos el teléfono? Le llamamos</summary>
+          <form id="formLlamar" class="campos" novalidate>
+            <label>Nombre<input id="lNombre" autocomplete="name"></label>
+            <label>Móvil<input id="lTel" inputmode="tel" autocomplete="tel"></label>
+            <label>Cuándo le viene bien<select id="lFranja"><option>Por la mañana</option><option>Por la tarde</option><option>Cuando sea</option></select></label>
+            <label class="check"><input type="checkbox" id="lOk"> <span>Acepto que Terapias Quídea use mi teléfono solo para llamarme por esto.</span></label>
+            <button class="boton" type="submit" id="lEnviar" disabled>Que me llamen</button>
+          </form>
+          <p class="ok-llamar" id="llamarOk" hidden></p>
+        </details>
+        <div class="opiniones">
+          <h3>Opiniones</h3>
+          <p>Vea lo que dicen de nosotros en Google y, si ya nos conoce, cuéntenos qué tal.</p>
+          <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid" target="_blank" rel="noopener">Ver opiniones en Google</a>
+          <a class="enlace-fuerte" href="https://www.google.com/maps/search/?api=1&amp;query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
         <h3>Horario</h3>
         <table class="horario" id="tablaHorario">
 <tr><th scope="row">Lunes a viernes</th><td><span class="fr">9:00–21:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
@@ -140,7 +175,7 @@
 <nav class="barra-accion" aria-label="Acciones rápidas">
 <a class="lado" href="tel:+34913564043"><svg aria-hidden="true"><use href="../_assets/iconos.svg#tel"/></svg>Llamar</a>
   <a class="principal" href="#reserva" data-abrir-reserva>Reservar sesión</a>
-  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+<button class="lado" type="button" data-abrir-wa><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>WhatsApp</button>
 </nav>
 
 <div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
@@ -175,20 +210,35 @@
       <p class="sello">Sesión reservada</p>
       <p id="textoOk"></p>
       <p class="sub">Le llegaría la confirmación por WhatsApp y un recordatorio el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+<button class="boton" type="button" id="calendario">Apuntármelo en el calendario</button>      <button class="boton fino" type="button" id="otra">Hacer otra</button>
 <p class="al-panel">Ya está en el panel del negocio.<button type="button" class="boton" data-abrir-panel>Ver el panel</button></p>    </div>
   </div>
 </div>
 
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Terapias Quídea" hidden>
-  <div class="asis-cab"><span class="avatar" data-ini="TQ" aria-hidden="true"></span><div><b>Terapias Quídea</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<div class="hoja" id="wa" role="dialog" aria-modal="true" aria-labelledby="t-wa" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-wa">Escríbanos por WhatsApp</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija qué necesita y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="ops" id="waMotivos"></div>
+    <div id="waBloque" hidden>
+      <label class="campo-wa">Su mensaje (puede cambiarlo)<textarea id="waTexto"></textarea></label>
+      <button class="boton ancho" type="button" id="waEnviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Abrir WhatsApp</button>
+    </div>
+    <div class="wa-demo" id="waDemo" hidden>
+      <p class="wa-demo-t">Así lo recibe Terapias Quídea en su WhatsApp:</p>
+      <div class="wa-demo-chat"><div class="wa-demo-cab"><span class="avatar" data-ini="TQ" aria-hidden="true"></span><b>Terapias Quídea</b></div><p class="wa-demo-msg" id="waDemoMsg"></p></div>
+      <p class="nota">En la web de verdad este botón abre WhatsApp con el mensaje escrito y el cliente solo le da a enviar. Aquí, al ser una propuesta, no se manda a nadie.</p>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Panel de Terapias Quídea" hidden></div>
-<script id="datos" type="application/json">{"asistente": {"extra": [["duele|dolor|lesi|contractura|espalda|rodilla|cuello", "Lo vemos en una primera valoraci\u00f3n (30 \u20ac, precio de ejemplo): le exploramos y le decimos cu\u00e1ntas sesiones necesita. \u00bfLe reservo hueco?"]], "hecho": "Por supuesto. Elija la sesi\u00f3n, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Terapias Qu\u00eddea. Le digo precios y horario o le reservo una sesi\u00f3n.", "precios": "Primera valoraci\u00f3n: 30 \u20ac\nSesi\u00f3n (50 min): 40 \u20ac\nBono 5 sesiones: 180 \u20ac\nPunci\u00f3n seca: 45 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una sesi\u00f3n?", "Me duele la espalda", "\u00bfQu\u00e9 horario tienen?", "Reservar sesi\u00f3n"]}, "direccion": "Calle de B\u00e9jar, 28028 Madrid", "horario": {"0": [[540, 1260]], "1": [[540, 1260]], "2": [[540, 1260]], "3": [[540, 1260]], "4": [[540, 1260]]}, "horario_ejemplo": false, "iniciales": "TQ", "nombre": "Terapias Qu\u00eddea", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Cuando al paciente le queda una sesi\u00f3n del bono.", "m": "Hola, {cliente}. Le queda 1 sesi\u00f3n de su bono en {nombre}. \u00bfQuiere que le reservemos las siguientes?", "on": true, "t": "Bono a punto de acabar"}], "citas": [["9:00", "Pablo T.", "Sesi\u00f3n de fisioterapia"], ["10:00", "Marisa L.", "Suelo p\u00e9lvico"], ["11:00", "Andr\u00e9s P.", "Sesi\u00f3n de fisioterapia"], ["12:00", "", ""], ["17:00", "Nuria C.", "Punci\u00f3n seca"], ["18:00", "\u00d3scar B.", "Valoraci\u00f3n inicial"]], "clase": "agenda", "ejemplo": "Pablo", "extra": {"clase": "ejercicios", "m": "Hola, {cliente}. Le dejamos sus ejercicios para casa de {nombre}: {que}. Si alguno le molesta, d\u00edganoslo.", "que": "Lumbar: 3 ejercicios, 10 minutos al d\u00eda", "quien": "Pablo T.", "titulo": "Ejercicios para casa, en su m\u00f3vil"}, "foto": null, "grupos": false, "hueco": {"espera": 5, "hora": "12:00", "m": "Hola. Ha quedado libre una sesi\u00f3n hoy a las 12:00 en {nombre}. Si la quiere, responda S\u00cd.", "motivo": "Un paciente ha movido su sesi\u00f3n a ma\u00f1ana", "quien": "Raquel"}, "pesta\u00f1as": ["Hoy", "Avisos solos"], "vuelve": {"aviso": "Bono a punto de acabar", "cuando": "Cuando al paciente le queda una sesi\u00f3n del bono.", "m": "Hola, {cliente}. Le queda 1 sesi\u00f3n de su bono en {nombre}. \u00bfQuiere que le reservemos las siguientes?", "n": 9, "titulo": "pacientes tienen el bono a punto de acabar"}, "zona": "Barrio del Parral"}, "produccion": false, "reserva": {"corta": "Reservar sesi\u00f3n", "cta": "Reservar sesi\u00f3n", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te pasa (opcional)", "Dolor lumbar"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Sesi\u00f3n reservada", "ok_texto": "Le llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 sesi\u00f3n quiere?"}, "servicios": [["Primera valoraci\u00f3n", "Te exploramos y planificamos el tratamiento", "30 \u20ac"], ["Sesi\u00f3n de fisioterapia", "50 minutos", "40 \u20ac"], ["Bono 5 sesiones", "\u00dasalo cuando quieras", "180 \u20ac"], ["Punci\u00f3n seca", "Incluye sesi\u00f3n", "45 \u20ac"], ["Fisio deportiva", "Lesiones y descarga", "45 \u20ac"]], "telefono": "913 56 40 43", "tipo": "fisio", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Carlos. Hasta ma\u00f1ana a las 18:00."], ["Cambiar hora", "Claro. Tenemos hueco el mi\u00e9rcoles a las 19:00 o el jueves a las 10:00. \u00bfCu\u00e1l le viene mejor?"]], "mensajes": [["negocio", "Hola, Carlos. Le recordamos su sesi\u00f3n en Terapias Qu\u00eddea ma\u00f1ana a las 18:00. Le quedan 3 sesiones del bono. \u00bfConfirma?"]], "texto": "Le recordamos cada sesi\u00f3n por WhatsApp y le decimos cu\u00e1ntas le quedan del bono.", "tipo": "chat", "titulo": "Su bono y sus citas, en el m\u00f3vil"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.6" defer></script>
-<script src="../_assets/panel.js?v=2026.12.6" defer></script></body>
+<script id="datos" type="application/json">{"asistente": {"extra": [["duele|dolor|lesi|contractura|espalda|rodilla|cuello", "Lo vemos en una primera valoraci\u00f3n (30 \u20ac, precio de ejemplo): le exploramos y le decimos cu\u00e1ntas sesiones necesita. \u00bfLe reservo hueco?"]], "hecho": "Por supuesto. Elija la sesi\u00f3n, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Terapias Qu\u00eddea. Le digo precios y horario o le reservo una sesi\u00f3n.", "precios": "Primera valoraci\u00f3n: 30 \u20ac\nSesi\u00f3n (50 min): 40 \u20ac\nBono 5 sesiones: 180 \u20ac\nPunci\u00f3n seca: 45 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una sesi\u00f3n?", "Me duele la espalda", "\u00bfQu\u00e9 horario tienen?", "Reservar sesi\u00f3n"]}, "direccion": "Calle de B\u00e9jar, 28028 Madrid", "horario": {"0": [[540, 1260]], "1": [[540, 1260]], "2": [[540, 1260]], "3": [[540, 1260]], "4": [[540, 1260]]}, "horario_ejemplo": false, "iniciales": "TQ", "nombre": "Terapias Qu\u00eddea", "panel": {"avisos": [{"d": "El d\u00eda antes, a las 10:00. Si contesta 2, el hueco vuelve a quedar libre en la web.", "m": "Hola, {cliente}. Le recordamos su cita ma\u00f1ana a las {hora} en {nombre}. Responda 1 para confirmar o 2 si necesita cambiarla.", "on": true, "t": "Recordatorio de la cita"}, {"d": "Al d\u00eda siguiente de cada visita, con el enlace directo a tu ficha de Google.", "m": "Gracias por su visita a {nombre}, {cliente}. Si qued\u00f3 contento, \u00bfnos deja su opini\u00f3n en Google? Nos ayuda mucho: g.page/r/\u2026", "on": true, "t": "Rese\u00f1a en Google"}, {"d": "Cuando al paciente le queda una sesi\u00f3n del bono.", "m": "Hola, {cliente}. Le queda 1 sesi\u00f3n de su bono en {nombre}. \u00bfQuiere que le reservemos las siguientes?", "on": true, "t": "Bono a punto de acabar"}], "citas": [["9:00", "Pablo T.", "Sesi\u00f3n de fisioterapia"], ["10:00", "Marisa L.", "Suelo p\u00e9lvico"], ["11:00", "Andr\u00e9s P.", "Sesi\u00f3n de fisioterapia"], ["12:00", "", ""], ["17:00", "Nuria C.", "Punci\u00f3n seca"], ["18:00", "\u00d3scar B.", "Valoraci\u00f3n inicial"]], "clase": "agenda", "ejemplo": "Pablo", "extra": {"clase": "ejercicios", "m": "Hola, {cliente}. Le dejamos sus ejercicios para casa de {nombre}: {que}. Si alguno le molesta, d\u00edganoslo.", "que": "Lumbar: 3 ejercicios, 10 minutos al d\u00eda", "quien": "Pablo T.", "titulo": "Ejercicios para casa, en su m\u00f3vil"}, "foto": null, "grupos": false, "hueco": {"espera": 5, "hora": "12:00", "m": "Hola. Ha quedado libre una sesi\u00f3n hoy a las 12:00 en {nombre}. Si la quiere, responda S\u00cd.", "motivo": "Un paciente ha movido su sesi\u00f3n a ma\u00f1ana", "quien": "Raquel"}, "pesta\u00f1as": ["Hoy", "Avisos", "Tu web"], "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid", "vuelve": {"aviso": "Bono a punto de acabar", "cuando": "Cuando al paciente le queda una sesi\u00f3n del bono.", "m": "Hola, {cliente}. Le queda 1 sesi\u00f3n de su bono en {nombre}. \u00bfQuiere que le reservemos las siguientes?", "n": 9, "titulo": "pacientes tienen el bono a punto de acabar"}, "zona": "Barrio del Parral"}, "produccion": false, "resena_url": "https://www.google.com/maps/search/?api=1\u0026query=Terapias%20Qu%C3%ADdea%2C%20Calle%20de%20B%C3%A9jar%2C%2028028%20Madrid", "reserva": {"corta": "Reservar sesi\u00f3n", "cta": "Reservar sesi\u00f3n", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te pasa (opcional)", "Dolor lumbar"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Sesi\u00f3n reservada", "ok_texto": "Le llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 sesi\u00f3n quiere?"}, "servicios": [["Primera valoraci\u00f3n", "Te exploramos y planificamos el tratamiento", "30 \u20ac"], ["Sesi\u00f3n de fisioterapia", "50 minutos", "40 \u20ac"], ["Bono 5 sesiones", "\u00dasalo cuando quieras", "180 \u20ac"], ["Punci\u00f3n seca", "Incluye sesi\u00f3n", "45 \u20ac"], ["Fisio deportiva", "Lesiones y descarga", "45 \u20ac"]], "telefono": "913 56 40 43", "tipo": "fisio", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Carlos. Hasta ma\u00f1ana a las 18:00."], ["Cambiar hora", "Claro. Tenemos hueco el mi\u00e9rcoles a las 19:00 o el jueves a las 10:00. \u00bfCu\u00e1l le viene mejor?"]], "mensajes": [["negocio", "Hola, Carlos. Le recordamos su sesi\u00f3n en Terapias Qu\u00eddea ma\u00f1ana a las 18:00. Le quedan 3 sesiones del bono. \u00bfConfirma?"]], "texto": "Le recordamos cada sesi\u00f3n por WhatsApp y le decimos cu\u00e1ntas le quedan del bono.", "tipo": "chat", "titulo": "Su bono y sus citas, en el m\u00f3vil"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.7" defer></script>
+<script src="../_assets/qr.js?v=2026.12.7" defer></script>
+<script src="../_assets/panel.js?v=2026.12.7" defer></script></body>
 </html>
