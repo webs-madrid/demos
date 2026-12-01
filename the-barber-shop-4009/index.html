@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.1">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
 <style>:root{--acento:#c08a2e}</style>
 </head>
 <body data-tono="cercano" data-tipo="barberia" data-oscuro>
@@ -25,9 +25,11 @@
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <svg class="portada-fondo" aria-hidden="true"><use href="../_assets/iconos.svg#tijeras"/></svg>
+<section class="portada con-foto completa" id="inicio">
+  <img class="portada-img" src="../_assets/fotos/barberia-1.webp" alt="" fetchpriority="high" decoding="async">
+  <span class="portada-velo" aria-hidden="true"></span>
   <div class="dentro">
+    <div class="portada-t">
     <p class="antetitulo">Barbería · Berruguete</p>
     <h1>Tu barbería en Berruguete</h1>
     <p class="intro">Reserva tu corte en 30 segundos, sin llamar y sin esperar.</p>
@@ -39,6 +41,7 @@
       <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
       <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Calle de Francos Rodríguez</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -109,16 +112,9 @@
   <div class="dentro">
     <h2 id="t-sobre">The barber shop</h2>
     <p class="presentacion">The barber shop es una barbería de Berruguete. Corte clásico o degradado, barba con toalla caliente y el tiempo que haga falta para que salgas como quieres.</p>
-    <ul class="ventajas">
+    <div class="galeria"><img src="../_assets/fotos/barberia-2.webp" alt="The barber shop" loading="lazy" decoding="async"><img src="../_assets/fotos/barberia-3.webp" alt="The barber shop" loading="lazy" decoding="async"><img src="../_assets/fotos/barberia-4.webp" alt="The barber shop" loading="lazy" decoding="async"></div>
+<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
 <li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Sin esperas</b><span>Reservas tu hueco y llegas a tu hora.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Reserva 24/7</b><span>Desde el móvil, también con el local cerrado.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Recordatorio</b><span>Te avisamos por WhatsApp el día antes.</span></div></li>    </ul>
-  </div>
-</section>
-
-<section class="bloque pasos" aria-labelledby="t-pasos">
-  <div class="dentro">
-    <h2 id="t-pasos">Así de fácil</h2>
-    <ol class="lista-pasos">
-<li><b>Elige servicio</b><span>Corte, barba o los dos.</span></li><li><b>Escoge día y hora</b><span>Ves los huecos libres al momento.</span></li><li><b>Listo</b><span>Te llega la confirmación por WhatsApp.</span></li>    </ol>
   </div>
 </section>
 
@@ -166,7 +162,7 @@
   </div>
 </footer>
 
-<button class="asis-btn" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
+<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntanos</button>
 <div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de The barber shop" hidden>
   <div class="asis-cab"><span class="mono peque" data-ini="TB" aria-hidden="true"></span><div><b>The barber shop</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
   <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
@@ -175,6 +171,6 @@
 </div>
 
 <script id="datos" type="application/json">{"asistente": {"hecho": "\u00a1Claro! Elige servicio, d\u00eda y hora aqu\u00ed mismo y te llega un recordatorio por WhatsApp el d\u00eda antes \ud83d\udc47", "hola": "\u00a1Hola! Soy el asistente de The barber shop. Te digo precios, horario o te reservo cita en un momento.", "precios": "Corte: 15 \u20ac\nCorte + barba: 22 \u20ac\nArreglo de barba: 10 \u20ac\nRapado: 9 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta un corte?", "\u00bfQu\u00e9 horario ten\u00e9is?", "\u00bfD\u00f3nde est\u00e1is?", "Quiero reservar"]}, "direccion": "Calle de Francos Rodr\u00edguez, 28039 Madrid", "horario": {"0": [[600, 840], [960, 1260]], "1": [[600, 840], [960, 1260]], "2": [[600, 840], [960, 1260]], "3": [[600, 840], [960, 1260]], "4": [[600, 840], [960, 1260]], "5": [[600, 900]]}, "horario_ejemplo": true, "nombre": "The barber shop", "produccion": false, "reserva": {"cta": "Reservar cita", "dia_hora": "D\u00eda y hora", "extra": ["Algo que debamos saber (opcional)", "Degradado bajo"], "horas": {"fin": 21, "ini": 10, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Cita reservada", "ok_texto": "Te llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 te hacemos?"}, "servicios": [["Corte", "Lavado y peinado \u00b7 30 min", "15 \u20ac"], ["Corte + barba", "Navaja y toalla caliente \u00b7 45 min", "22 \u20ac"], ["Arreglo de barba", "Perfilado y aceite \u00b7 20 min", "10 \u20ac"], ["Rapado", "M\u00e1quina, un solo n\u00famero \u00b7 15 min", "9 \u20ac"], ["Corte infantil", "Hasta 12 a\u00f1os", "12 \u20ac"]], "telefono": "", "tipo": "barberia", "tono": "cercano", "usted": false, "utilidad": {"botones": [["Ah\u00ed estar\u00e9", "\u00a1Perfecto! Hasta ma\u00f1ana."], ["Cambiar hora", "Sin problema: tengo hueco el jueves a las 19:00 o el viernes a las 17:30."]], "mensajes": [["negocio", "Hola, \u00c1lex. Ma\u00f1ana a las 18:30 tienes corte + barba en The barber shop. \u00bfNos vemos?"]], "texto": "Te recordamos la cita el d\u00eda antes. Si no puedes venir, la cambias con un toque.", "tipo": "chat", "titulo": "Tu cita, en tu WhatsApp"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.1" defer></script>
+<script src="../_assets/demo.js?v=2026.12.2" defer></script>
 </body>
 </html>
