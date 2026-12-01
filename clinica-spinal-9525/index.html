@@ -7,116 +7,95 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Propuesta de diseño de web para Clínica spinal.">
 <meta name="theme-color" content="#2563eb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%232563eb%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232563eb%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.2">
-<style>:root{--acento:#2563eb}</style>
-</head>
-<body data-tono="clinica" data-tipo="fisio">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="../_assets/demo.css?v=2026.12.3">
+<link rel="preload" as="image" href="../_assets/fotos/fisio-4.webp"></head>
+<body data-tipo="fisio" data-tono="clinica" data-carta="fichas" data-portada="partida">
 <div class="franja" role="note">Propuesta de diseño para Clínica spinal. No es su web oficial.</div>
 
 <header class="cab">
-  <a class="marca" href="#inicio" aria-label="Clínica spinal, inicio">
-<span class="mono" data-ini="CS" aria-hidden="true"></span>    <span class="marca-t"><b>Clínica spinal</b><small>Fisioterapia · Palos de la Frontera</small></span>
+  <a class="cab-marca" href="#inicio">
+    <span>Clínica spinal</span>
   </a>
-  <a class="cab-tel" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg><use href="../_assets/iconos.svg#pin"/></svg></a>
+  <nav class="cab-nav" aria-label="Secciones">
+    <a href="#servicios">Tratamientos</a>
+    <a href="#sobre">Quiénes somos</a>
+    <a href="#donde">Dónde</a>
+  </nav>
+  <a class="boton boton-cab" href="#reserva" data-abrir-reserva>Reservar sesión</a>
 </header>
 
 <main>
-<section class="portada con-foto partida" id="inicio">
-  <div class="dentro">
-<img class="portada-img" src="../_assets/fotos/fisio-4.webp" alt="" fetchpriority="high" decoding="async">    <div class="portada-t">
-    <p class="antetitulo">Fisioterapia · Palos de la Frontera</p>
-    <h1>Vuelva a moverse sin dolor</h1>
+<section class="portada" id="inicio">
+  <div class="portada-t">
+    <h1 class="nombre talla-l">Clínica spinal</h1>
+    <p class="portada-sub">Fisioterapia en Palos de la Frontera<br><span>Carril bici Pasillo Verde</span></p>
     <p class="intro">Valoración, tratamiento y seguimiento con el mismo fisioterapeuta. Reserve cuando le venga bien.</p>
     <div class="acciones">
-      <a class="boton" href="#reserva">Reservar sesión</a>
-      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener"><svg><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
+      <a class="boton" href="#reserva" data-abrir-reserva>Reservar sesión</a>
+      <a class="boton secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Cómo llegar</a>
     </div>
-    <ul class="rapidos">
-      <li id="abiertoHoy" hidden><svg><use href="../_assets/iconos.svg#reloj"/></svg><span></span></li>
-      <li><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Carril bici Pasillo Verde</span></li>
+    <p class="abierto" id="abiertoHoy" hidden><span class="punto" aria-hidden="true"></span><span class="abierto-t"></span></p>
+  </div>
+  <div class="portada-marco"><img class="portada-img" src="../_assets/fotos/fisio-4.webp" alt="" fetchpriority="high" decoding="async"></div>
+</section>
+
+<section class="bloque servicios-bloque" id="servicios" aria-labelledby="t-serv">
+  <div class="dentro">
+    <h2 id="t-serv">Tratamientos y precios</h2>
+    <ul class="carta-fichas">
+      <li>
+        <span class="s-n">Primera valoración</span>
+<span class="s-p">30 €</span><span class="s-d">Te exploramos y planificamos el tratamiento</span>      </li>
+      <li>
+        <span class="s-n">Sesión de fisioterapia</span>
+<span class="s-p">40 €</span><span class="s-d">50 minutos</span>      </li>
+      <li>
+        <span class="s-n">Bono 5 sesiones</span>
+<span class="s-p">180 €</span><span class="s-d">Úsalo cuando quieras</span>      </li>
+      <li>
+        <span class="s-n">Punción seca</span>
+<span class="s-p">45 €</span><span class="s-d">Incluye sesión</span>      </li>
+      <li>
+        <span class="s-n">Fisio deportiva</span>
+<span class="s-p">45 €</span><span class="s-d">Lesiones y descarga</span>      </li>
     </ul>
-    </div>
+<p class="nota">Precios orientativos de ejemplo.</p>    <a class="boton" href="#reserva" data-abrir-reserva>Reservar sesión</a>
   </div>
 </section>
 
 <section class="bloque utilidad" id="como-funciona" aria-labelledby="t-util">
   <div class="dentro">
-    <h2 id="t-util">Su bono y sus citas, en el móvil</h2>
-    <p class="sub">Le recordamos cada sesión por WhatsApp y le decimos cuántas le quedan del bono.</p>
-    <div class="chat" id="chatUtil" aria-live="polite">
-      <div class="chat-cab"><span class="mono peque" data-ini="CS" aria-hidden="true"></span><div><b>Clínica spinal</b><small>WhatsApp</small></div></div>
-      <div class="chat-msgs" id="chatMsgs">
-<div class="msg ellos">Hola, Carlos. Le recordamos su sesión en Clínica spinal mañana a las 18:00. Le quedan 3 sesiones del bono. ¿Confirma?</div>      </div>
-      <div class="chat-botones" id="chatBotones">
-<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar hora</button>      </div>
+    <div class="utilidad-t">
+      <h2 id="t-util">Su bono y sus citas, en el móvil</h2>
+      <p class="sub">Le recordamos cada sesión por WhatsApp y le decimos cuántas le quedan del bono.</p>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="servicios" aria-labelledby="t-serv">
-  <div class="dentro">
-    <h2 id="t-serv">Tratamientos y precios</h2>
-    <ul class="servicios">
-      <li><span class="s-n">Primera valoración<small>Te exploramos y planificamos el tratamiento</small></span><span class="s-p">30 €</span></li>
-      <li><span class="s-n">Sesión de fisioterapia<small>50 minutos</small></span><span class="s-p">40 €</span></li>
-      <li><span class="s-n">Bono 5 sesiones<small>Úsalo cuando quieras</small></span><span class="s-p">180 €</span></li>
-      <li><span class="s-n">Punción seca<small>Incluye sesión</small></span><span class="s-p">45 €</span></li>
-      <li><span class="s-n">Fisio deportiva<small>Lesiones y descarga</small></span><span class="s-p">45 €</span></li>
-    </ul>
-<p class="nota">Precios orientativos de ejemplo.</p>  </div>
-</section>
-
-<section class="bloque reserva" id="reserva" aria-labelledby="t-res">
-  <div class="dentro">
-    <h2 id="t-res">Reservar sesión</h2>
-    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
-    <div class="tarjeta-res" id="flujo">
-      <p class="paso">Paso 1</p>
-      <h3>¿Qué sesión quiere?</h3>
-      <div class="ops" id="opsServicio"></div>
-      <div id="bloqueDia" hidden>
-        <p class="paso">Paso 2</p>
-        <h3>Día y hora</h3>
-        <div class="ops dias" id="opsDia"></div>
-        <div class="ops horas" id="opsHora"></div>
+    <div class="movil">
+      <div class="chat" id="chatUtil" aria-live="polite">
+        <div class="chat-cab"><span class="avatar" data-ini="CS" aria-hidden="true"></span><div><b>Clínica spinal</b><small>WhatsApp</small></div></div>
+        <div class="chat-msgs" id="chatMsgs">
+<div class="msg ellos">Hola, Carlos. Le recordamos su sesión en Clínica spinal mañana a las 18:00. Le quedan 3 sesiones del bono. ¿Confirma?</div>        </div>
+        <div class="chat-botones" id="chatBotones">
+<button type="button" data-i="0">Confirmar</button><button type="button" data-i="1">Cambiar hora</button>        </div>
       </div>
-      <div id="bloqueDatos" hidden>
-        <p class="paso" id="pasoDatos">Último paso</p>
-        <h3>Sus datos</h3>
-        <p class="resumen" id="resumen"></p>
-        <div class="campos">
-          <label>Nombre<input id="fNombre" autocomplete="name"></label>
-          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
-<label>Qué te pasa (opcional)<input id="fExtra" placeholder="Dolor lumbar"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que Clínica spinal use mis datos para gestionar mi cita.</span></label>
-        <button class="boton ancho" id="confirmar" type="button" disabled>Reservar sesión</button>
-      </div>
-    </div>
-    <div class="tarjeta-res hecho" id="hecho" hidden>
-      <p class="sello">Sesión reservada</p>
-      <p id="textoOk"></p>
-      <p class="sub">Le llegaría la confirmación por WhatsApp y un recordatorio el día antes.</p>
-      <button class="boton fino" type="button" id="otra">Hacer otra</button>
     </div>
   </div>
 </section>
 
 <section class="bloque sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="dentro">
-    <h2 id="t-sobre">Clínica spinal</h2>
+    <h2 id="t-sobre">Vuelva a moverse sin dolor</h2>
     <p class="presentacion">Clínica spinal es un centro de fisioterapia de Palos de la Frontera. Empezamos con una valoración para entender qué le pasa y le explicamos el plan de tratamiento y cuántas sesiones va a necesitar.</p>
     <div class="galeria"><img src="../_assets/fotos/fisio-1.webp" alt="Clínica spinal" loading="lazy" decoding="async"><img src="../_assets/fotos/fisio-2.webp" alt="Clínica spinal" loading="lazy" decoding="async"><img src="../_assets/fotos/fisio-3.webp" alt="Clínica spinal" loading="lazy" decoding="async"></div>
-<p class="nota">Fotos de ejemplo: en su web van las suyas.</p>    <ul class="ventajas">
-<li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Reserva online</b><span>Elija sesión, día y hora a cualquier hora, sin esperar a que le cojan el teléfono.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Bonos sin papeles</b><span>Cada sesión se descuenta sola y siempre sabe cuántas le quedan.</span></div></li><li><svg><use href="../_assets/iconos.svg#check"/></svg><div><b>Recordatorio por WhatsApp</b><span>El día antes le recordamos la sesión.</span></div></li>    </ul>
+<p class="nota nota-fotos">Fotos de ejemplo. Se cambian por las del local.</p>    <dl class="ventajas">
+<div><dt>Reserva online</dt><dd>Elija sesión, día y hora a cualquier hora, sin esperar a que le cojan el teléfono.</dd></div><div><dt>Bonos sin papeles</dt><dd>Cada sesión se descuenta sola y siempre sabe cuántas le quedan.</dd></div><div><dt>Recordatorio por WhatsApp</dt><dd>El día antes le recordamos la sesión.</dd></div>    </dl>
   </div>
 </section>
 
-<section class="bloque" id="preguntas" aria-labelledby="t-faq">
+<section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="dentro">
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div class="faq">
@@ -126,16 +105,12 @@
 
 <section class="bloque donde" id="donde" aria-labelledby="t-donde">
   <div class="dentro">
-    <h2 id="t-donde">Dónde estamos</h2>
+    <h2 id="t-donde">Cómo llegar</h2>
     <div class="donde-grid">
-      <div class="tarjeta">
-        <p class="dir"><svg><use href="../_assets/iconos.svg#pin"/></svg><span>Carril bici Pasillo Verde, 28045 Madrid</span></p>
-        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="tarjeta">
-        <h3>Horario <small>(de ejemplo)</small></h3>
-        <table class="horario" id="tablaHorario">
-<tr><th scope="row">Lunes a viernes</th><td><span class="fr">9:00–14:00</span><span class="fr">16:00–21:00</span></td></tr><tr><th scope="row">Sábado y domingo</th><td><span class="fr">Cerrado</span></td></tr>        </table>
+      <div class="mapa"><iframe src="https://www.google.com/maps?q=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid&amp;z=16&amp;output=embed" title="Mapa de Clínica spinal" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="donde-datos">
+        <p class="dir">Carril bici Pasillo Verde, 28045 Madrid</p>
+        <a class="boton fino" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
     </div>
   </div>
@@ -145,7 +120,7 @@
 <footer class="pie">
   <div class="dentro">
     <p class="pie-nombre">Clínica spinal</p>
-    <p>Carril bici Pasillo Verde · Arganzuela, Madrid</p>
+    <p>Carril bici Pasillo Verde, Arganzuela, Madrid</p>
     <div class="legal">
       <details id="aviso-legal"><summary>Aviso legal</summary>
 <p>Texto de muestra. Al publicar la web se añaden los datos del titular, como pide la ley de servicios de la sociedad de la información.</p>      </details>
@@ -153,22 +128,63 @@
         <p>Los datos que nos envíe solo se usan para gestionar su cita o su solicitud, no se ceden a nadie y se borran cuando ya no hacen falta. Puede pedir verlos, corregirlos o borrarlos cuando quiera: basta con escribirnos. Responsable: Clínica spinal.</p>
       </details>
       <details id="cookies"><summary>Cookies</summary>
-        <p>Esta web no usa cookies de publicidad ni de seguimiento.</p>
+        <p>Esta web no usa cookies de publicidad ni de seguimiento. El mapa lo muestra Google Maps, que puede usar las suyas al verlo.</p>
       </details>
     </div>
-    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Cl%C3%ADnica%20spinal." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández · WhatsApp 682 498 405</a></p>
+    <p class="propuesta"><a href="https://wa.me/34682498405?text=Hola%2C%20David.%20He%20visto%20la%20propuesta%20de%20web%20para%20Cl%C3%ADnica%20spinal." target="_blank" rel="noopener">Propuesta de diseño preparada por David Fernández. WhatsApp 682 498 405</a></p>
   </div>
 </footer>
 
-<button class="asis-btn escondido" id="asisAbrir" type="button" aria-controls="asisPanel" aria-expanded="false"><svg><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
-<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Clínica spinal" hidden>
-  <div class="asis-cab"><span class="mono peque" data-ini="CS" aria-hidden="true"></span><div><b>Clínica spinal</b><small>Asistente · contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
-  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
-  <div class="asis-rap" id="asisRap"></div>
-  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+<nav class="barra-accion" aria-label="Acciones rápidas">
+<a class="lado" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20spinal%2C%20Carril%20bici%20Pasillo%20Verde%2C%2028045%20Madrid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../_assets/iconos.svg#pin"/></svg>Llegar</a>  <a class="principal" href="#reserva" data-abrir-reserva>Reservar sesión</a>
+  <button class="lado" type="button" id="asisAbrir" aria-controls="asisPanel" aria-expanded="false"><svg aria-hidden="true"><use href="../_assets/iconos.svg#chat"/></svg>Pregúntenos</button>
+</nav>
+
+<div class="hoja" id="reserva" role="dialog" aria-modal="true" aria-labelledby="t-res" hidden>
+  <div class="hoja-fondo" data-cerrar-reserva></div>
+  <div class="hoja-panel" tabindex="-1">
+    <div class="hoja-cab">
+      <h2 id="t-res">Reservar sesión</h2>
+      <button type="button" class="cerrar" data-cerrar-reserva aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button>
+    </div>
+    <p class="sub">Elija servicio, día y hora. Le confirmamos por WhatsApp.</p>
+    <div id="flujo">
+      <h3>¿Qué sesión quiere?</h3>
+      <div class="ops" id="opsServicio"></div>
+      <div id="bloqueDia" hidden>
+        <h3>Día y hora</h3>
+        <div class="ops dias" id="opsDia"></div>
+        <div class="ops horas" id="opsHora"></div>
+      </div>
+      <div id="bloqueDatos" hidden>
+        <h3 id="pasoDatos">Sus datos</h3>
+        <p class="resumen" id="resumen"></p>
+        <div class="campos">
+          <label>Nombre<input id="fNombre" autocomplete="name"></label>
+          <label>Móvil<input id="fTel" inputmode="tel" autocomplete="tel"></label>
+<label>Qué te pasa (opcional)<input id="fExtra" placeholder="Dolor lumbar"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fOk"> <span>He leído la <a href="#privacidad" data-cerrar-reserva>política de privacidad</a> y acepto que Clínica spinal use mis datos para gestionar mi cita.</span></label>
+        <button class="boton ancho" id="confirmar" type="button" disabled>Reservar sesión</button>
+      </div>
+    </div>
+    <div class="hecho" id="hecho" hidden>
+      <p class="sello">Sesión reservada</p>
+      <p id="textoOk"></p>
+      <p class="sub">Le llegaría la confirmación por WhatsApp y un recordatorio el día antes.</p>
+      <button class="boton fino" type="button" id="otra">Hacer otra</button>
+    </div>
+  </div>
 </div>
 
-<script id="datos" type="application/json">{"asistente": {"extra": [["duele|dolor|lesi|contractura|espalda|rodilla|cuello", "Lo vemos en una primera valoraci\u00f3n (30 \u20ac, precio de ejemplo): le exploramos y le decimos cu\u00e1ntas sesiones necesita. \u00bfLe reservo hueco?"]], "hecho": "Por supuesto. Elija la sesi\u00f3n, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Cl\u00ednica spinal. Le digo precios y horario o le reservo una sesi\u00f3n.", "precios": "Primera valoraci\u00f3n: 30 \u20ac\nSesi\u00f3n (50 min): 40 \u20ac\nBono 5 sesiones: 180 \u20ac\nPunci\u00f3n seca: 45 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una sesi\u00f3n?", "Me duele la espalda", "\u00bfQu\u00e9 horario tienen?", "Reservar sesi\u00f3n"]}, "direccion": "Carril bici Pasillo Verde, 28045 Madrid", "horario": {"0": [[540, 840], [960, 1260]], "1": [[540, 840], [960, 1260]], "2": [[540, 840], [960, 1260]], "3": [[540, 840], [960, 1260]], "4": [[540, 840], [960, 1260]]}, "horario_ejemplo": true, "nombre": "Cl\u00ednica spinal", "produccion": false, "reserva": {"cta": "Reservar sesi\u00f3n", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te pasa (opcional)", "Dolor lumbar"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Sesi\u00f3n reservada", "ok_texto": "Le llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 sesi\u00f3n quiere?"}, "servicios": [["Primera valoraci\u00f3n", "Te exploramos y planificamos el tratamiento", "30 \u20ac"], ["Sesi\u00f3n de fisioterapia", "50 minutos", "40 \u20ac"], ["Bono 5 sesiones", "\u00dasalo cuando quieras", "180 \u20ac"], ["Punci\u00f3n seca", "Incluye sesi\u00f3n", "45 \u20ac"], ["Fisio deportiva", "Lesiones y descarga", "45 \u20ac"]], "telefono": "", "tipo": "fisio", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Carlos. Hasta ma\u00f1ana a las 18:00."], ["Cambiar hora", "Claro. Tenemos hueco el mi\u00e9rcoles a las 19:00 o el jueves a las 10:00. \u00bfCu\u00e1l le viene mejor?"]], "mensajes": [["negocio", "Hola, Carlos. Le recordamos su sesi\u00f3n en Cl\u00ednica spinal ma\u00f1ana a las 18:00. Le quedan 3 sesiones del bono. \u00bfConfirma?"]], "texto": "Le recordamos cada sesi\u00f3n por WhatsApp y le decimos cu\u00e1ntas le quedan del bono.", "tipo": "chat", "titulo": "Su bono y sus citas, en el m\u00f3vil"}, "whatsapp_negocio": ""}</script>
-<script src="../_assets/demo.js?v=2026.12.2" defer></script>
+<div class="asis-panel" id="asisPanel" role="dialog" aria-label="Asistente de Clínica spinal" hidden>
+  <div class="asis-cab"><span class="avatar" data-ini="CS" aria-hidden="true"></span><div><b>Clínica spinal</b><small>Asistente, contesta al momento</small></div><button type="button" id="asisCerrar" aria-label="Cerrar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#cerrar"/></svg></button></div>
+  <div class="asis-msgs" id="asisMsgs" aria-live="polite"></div>
+  <div class="asis-rap" id="asisRap"></div>
+  <form class="asis-pie" id="asisForm"><input id="asisTxt" autocomplete="off" aria-label="Su pregunta" placeholder="Escriba su pregunta"><button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="../_assets/iconos.svg#flecha"/></svg></button></form>
+</div>
+
+<script id="datos" type="application/json">{"asistente": {"extra": [["duele|dolor|lesi|contractura|espalda|rodilla|cuello", "Lo vemos en una primera valoraci\u00f3n (30 \u20ac, precio de ejemplo): le exploramos y le decimos cu\u00e1ntas sesiones necesita. \u00bfLe reservo hueco?"]], "hecho": "Por supuesto. Elija la sesi\u00f3n, el d\u00eda y la hora aqu\u00ed mismo.", "hola": "Hola, soy el asistente de Cl\u00ednica spinal. Le digo precios y horario o le reservo una sesi\u00f3n.", "precios": "Primera valoraci\u00f3n: 30 \u20ac\nSesi\u00f3n (50 min): 40 \u20ac\nBono 5 sesiones: 180 \u20ac\nPunci\u00f3n seca: 45 \u20ac\n(precios de ejemplo)", "rapidas": ["\u00bfCu\u00e1nto cuesta una sesi\u00f3n?", "Me duele la espalda", "\u00bfQu\u00e9 horario tienen?", "Reservar sesi\u00f3n"]}, "direccion": "Carril bici Pasillo Verde, 28045 Madrid", "horario": {"0": [[540, 840], [960, 1260]], "1": [[540, 840], [960, 1260]], "2": [[540, 840], [960, 1260]], "3": [[540, 840], [960, 1260]], "4": [[540, 840], [960, 1260]]}, "horario_ejemplo": true, "nombre": "Cl\u00ednica spinal", "produccion": false, "reserva": {"corta": "Reservar sesi\u00f3n", "cta": "Reservar sesi\u00f3n", "dia_hora": "D\u00eda y hora", "extra": ["Qu\u00e9 te pasa (opcional)", "Dolor lumbar"], "horas": {"fin": 21, "ini": 9, "pausa": [14, 16], "sabado": true}, "modo": "cita", "ok": "Sesi\u00f3n reservada", "ok_texto": "Le llegar\u00eda la confirmaci\u00f3n por WhatsApp y un recordatorio el d\u00eda antes.", "titulo": "\u00bfQu\u00e9 sesi\u00f3n quiere?"}, "servicios": [["Primera valoraci\u00f3n", "Te exploramos y planificamos el tratamiento", "30 \u20ac"], ["Sesi\u00f3n de fisioterapia", "50 minutos", "40 \u20ac"], ["Bono 5 sesiones", "\u00dasalo cuando quieras", "180 \u20ac"], ["Punci\u00f3n seca", "Incluye sesi\u00f3n", "45 \u20ac"], ["Fisio deportiva", "Lesiones y descarga", "45 \u20ac"]], "telefono": "", "tipo": "fisio", "tono": "clinica", "usted": true, "utilidad": {"botones": [["Confirmar", "Perfecto, Carlos. Hasta ma\u00f1ana a las 18:00."], ["Cambiar hora", "Claro. Tenemos hueco el mi\u00e9rcoles a las 19:00 o el jueves a las 10:00. \u00bfCu\u00e1l le viene mejor?"]], "mensajes": [["negocio", "Hola, Carlos. Le recordamos su sesi\u00f3n en Cl\u00ednica spinal ma\u00f1ana a las 18:00. Le quedan 3 sesiones del bono. \u00bfConfirma?"]], "texto": "Le recordamos cada sesi\u00f3n por WhatsApp y le decimos cu\u00e1ntas le quedan del bono.", "tipo": "chat", "titulo": "Su bono y sus citas, en el m\u00f3vil"}, "whatsapp_negocio": ""}</script>
+<script src="../_assets/demo.js?v=2026.12.3" defer></script>
 </body>
 </html>
