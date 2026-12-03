@@ -464,3 +464,89 @@ textarea{min-height:96px;resize:vertical}
 .urgencia b{font-size:15.5px}
 .urgencia span{font-size:14px;opacity:.85}
 [data-portada=completa] .urgencia{background:rgba(255,255,255,.92)}
+
+/* ------------------------------------------------------------------ movimiento (solo movimiento: ni diseño, ni textos, ni colores)
+   Lo pone en marcha demo.js («Movimiento»). Solo se animan translate, scale, opacity (y la máscara de la galería).
+   .rv = elemento que aparece al entrar en pantalla (clase «in») y se va al salir («up» si salió por arriba: al subir entra
+   desde arriba). Su tipo va en data-rv. --d = retraso escalonado (60 ms × puesto entre hermanos, máx. 5).
+   --mov = intensidad del sector (multiplica distancias y escalas); --k (0 a 1) = cuánto de la portada se ha pasado. */
+html{--k:0}
+body{--mov:.8;--curva:cubic-bezier(.2,.8,.2,1)}
+[data-tipo=dentista],[data-tipo=fisio],[data-tipo=veterinario],[data-tipo=gestoria]{--mov:.6}
+[data-tipo=barberia],[data-tipo=taller],[data-tipo=taller_coches],[data-tipo=reformas],[data-tipo=gimnasio]{--mov:1}
+
+.rv{transition:opacity .75s var(--curva),translate .75s var(--curva),scale .75s var(--curva),clip-path .9s var(--curva);
+  transition-delay:var(--d,0ms)}
+.rv:not(.in){opacity:0}
+.rv[data-rv=sube]:not(.in){translate:0 calc(26px * var(--mov))}
+.rv[data-rv=sube].up:not(.in){translate:0 calc(-26px * var(--mov))}
+.rv[data-rv=izq]:not(.in){translate:calc(-22px * var(--mov)) 0}
+.rv[data-rv=tarjeta]:not(.in){translate:0 calc(30px * var(--mov));scale:calc(1 - .04 * var(--mov))}
+.rv[data-rv=tarjeta].up:not(.in){translate:0 calc(-30px * var(--mov))}
+.rv[data-rv=escala]:not(.in){scale:calc(1 - .03 * var(--mov))}
+.rv[data-rv=mascara]{opacity:1}
+.rv[data-rv=mascara]:not(.in){clip-path:inset(100% 0 0 0);scale:calc(1 + .06 * var(--mov))}
+.rv[data-rv=mascara].up:not(.in){clip-path:inset(0 0 100% 0)}
+.rv[data-rv=mascara].in{clip-path:inset(0)}
+/* servicios: el precio llega 100 ms después que el nombre */
+.rv[data-rv=izq] .s-p{transition:opacity .75s var(--curva),translate .75s var(--curva);transition-delay:calc(var(--d,0ms) + 100ms)}
+.rv[data-rv=izq]:not(.in) .s-p{opacity:0;translate:calc(-22px * var(--mov)) 0}
+/* horario: la fila de hoy se resalta con un fondo que entra de izquierda a derecha */
+.horario{isolation:isolate}
+.horario tr.hoy{position:relative}
+.horario tr.hoy th::before{content:"";position:absolute;inset:0 -6px;z-index:-1;border-radius:6px;
+  background:color-mix(in srgb,var(--realce) 12%,transparent);transform-origin:left center;scale:0 1;
+  transition:scale .8s var(--curva) .35s}
+.rv.in .horario tr.hoy th::before,.horario.rv.in tr.hoy th::before,.quieto .horario tr.hoy th::before{scale:1 1}
+/* bloque final: un único latido del botón la primera vez que aparece */
+@keyframes latido{0%,100%{scale:1}45%{scale:calc(1 + .04 * var(--mov))}}
+.boton.latido{animation:latido .9s var(--curva) 1}
+
+/* 1. cabecera: a partir de 40 px se encoge y gana una sombra suave (la sombra es una capa que solo cambia de opacidad) */
+.cab{transition:transform .25s ease,padding .3s var(--curva)}
+.cab::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.12);
+  opacity:0;transition:opacity .3s var(--curva)}
+.cab.mini{padding-top:6px;padding-bottom:6px}
+.cab.mini::after{opacity:1}
+
+/* 2. portada: zoom lento al cargar; con el scroll la foto va más despacio que la página y el nombre sube y se apaga */
+.portada-clip{overflow:hidden}
+.portada-clip img{display:block}
+.portada-marco .portada-clip{border-radius:var(--radio)}
+@keyframes portada-zoom{from{transform:scale(1.12)}to{transform:none}}
+.portada-img,.portada-rotulo img{animation:portada-zoom 20s cubic-bezier(.2,.6,.2,1) both;will-change:translate,scale}
+[data-portada=completa] .portada-img{translate:0 calc(var(--k) * 18% * var(--mov));scale:calc(1 + var(--k) * .12 * var(--mov))}
+/* foto dentro de un marco: menos recorrido, para que nunca se vea el borde */
+.portada-marco .portada-img,.portada-rotulo img{translate:0 calc(var(--k) * 6% * var(--mov));scale:calc(1 + var(--k) * .12 * var(--mov))}
+.portada .nombre,.portada-sub{translate:0 calc(var(--k) * -40px * var(--mov));opacity:calc(1 - var(--k) * 1.1)}
+@keyframes portada-texto{from{opacity:0;translate:0 calc(22px * var(--mov))}}
+.mov .portada-t > *{animation:portada-texto .85s var(--curva) backwards;animation-delay:calc(var(--i,0) * 60ms + 120ms)}
+
+/* 12. hojas de reserva y WhatsApp: suben desde abajo; cada paso de dentro cambia con un fundido corto */
+@keyframes hoja-sube{from{translate:0 105%}}
+@keyframes hoja-aparece{from{opacity:0;translate:0 24px}}
+@keyframes paso{from{opacity:0}}
+.hoja-fondo{animation:aparece .28s ease-out}
+.hoja-panel{animation:hoja-sube .28s var(--curva)}
+#flujo,#bloqueDia,#bloqueDatos,#hecho,#waBloque,#waDemo{animation:paso .15s ease-out}
+
+/* 13. barra fija de abajo (Llamar · Reservar · WhatsApp): aparece 1 s después de cargar; al bajar deprisa se aparta */
+@keyframes barra-entra{from{opacity:0;translate:0 12px}}
+.mov .barra-accion{animation:barra-entra .6s var(--curva) 1s backwards;transition:translate .35s var(--curva)}
+.barra-accion.oculta{translate:0 calc(80px + env(safe-area-inset-bottom))}
+
+@media (min-width:860px){
+  .cab{transition:padding .3s var(--curva)}
+  .cab.mini{padding-top:8px;padding-bottom:8px}
+  .portada-rotulo .portada-clip{border-radius:var(--radio)}
+  .hoja-panel{animation:hoja-aparece .28s var(--curva)}
+}
+/* «reducir movimiento»: todo visible y quieto */
+@media (prefers-reduced-motion:reduce){
+  .rv,.rv.up,.rv .s-p{opacity:1!important;translate:none!important;scale:none!important;clip-path:none!important}
+  .portada-img,.portada-rotulo img,.portada .nombre,.portada-sub,.portada-t > *{translate:none!important;scale:none!important;
+    transform:none!important;opacity:1!important}
+  .horario tr.hoy th::before{scale:1 1}
+  .barra-accion.oculta{translate:none}
+  .cab::after{transition:none}
+}

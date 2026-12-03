@@ -341,3 +341,75 @@
     pintarSeg();
   }
 })();
+
+/* ---------------------------------------------------------------- movimiento al hacer scroll (solo movimiento; estilos en demo.css)
+   Un único listener de scroll (passive + requestAnimationFrame) calcula --k (cuánto de la portada se ha pasado), encoge la
+   cabecera a partir de 40 px y aparta la barra de abajo al bajar deprisa. Un IntersectionObserver SIN unobserve pone «in» a
+   cada elemento al entrar y se la quita al salir («up» si salió por arriba): funciona al bajar y al subir.
+   Con «reducir movimiento», todo visible y quieto. */
+(() => {
+  "use strict";
+  const raiz = document.documentElement, port = document.querySelector(".portada"), cab = document.querySelector(".cab");
+  const barra = document.querySelector(".barra-accion");
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.add(quieto ? "quieto" : "mov");
+  document.querySelectorAll(".portada-t > *").forEach((el, i) => el.style.setProperty("--i", String(Math.min(i, 5))));
+
+  let pedido = false, ultY = window.scrollY, ultT = performance.now(), parado = 0;
+  const medir = () => {
+    pedido = false;
+    const y = window.scrollY, t = performance.now();
+    if (cab) cab.classList.toggle("mini", y > 40);
+    if (quieto) return;
+    if (port) raiz.style.setProperty("--k", (Math.min(1, Math.max(0, y / (port.offsetHeight || 1)))).toFixed(4));
+    if (barra) {
+      const vel = (y - ultY) / Math.max(1, t - ultT);              // px por ms; > 0 = bajando
+      if (vel > 1.1 && y > 120) barra.classList.add("oculta");     // bajando deprisa
+      else if (vel < -0.05) barra.classList.remove("oculta");      // subiendo
+      clearTimeout(parado);
+      parado = setTimeout(() => barra.classList.remove("oculta"), 220);   // vuelve al parar
+    }
+    ultY = y; ultT = t;
+  };
+  window.addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(medir); } }, {passive: true});
+  medir();
+  if (quieto || !("IntersectionObserver" in window)) return;
+
+  // qué aparece y cómo (la portada tiene su propia entrada; los carruseles con scroll-snap no se animan)
+  const TIPOS = [
+    [".bloque h2, .utilidad-t > .sub, .bloque .dentro > .sub, .trabajos > h3, .donde-datos > h3", "sube"],
+    [".servicios-bloque li", "izq"],                                                     // 4. servicios y precios
+    [".donde-datos > p, .donde-datos > .boton, .donde-datos > .llamamos", "sube"],     // 3. dirección, metro, teléfono…
+    [".bloque .galeria > img", "mascara"],                                              // 5. galería
+    [".ventajas > div, .grupos > li, .clases, .movil", "tarjeta"],                      // 6. tarjetas
+    [".presentacion, .opiniones, .faq > details, .bloque .nota", "fundido"],           // 7. textos destacados y reseñas
+    [".horario", "sube"],                                                               // 8. horario, como un bloque
+    [".donde .mapa", "sube"],                                                           // 9. mapa
+    [".bloque .dentro > .boton, .utilidad-t > .boton, .al-panel", "escala"],          // 10. llamada a la acción
+    [".pie .dentro", "fundido"],                                                        // 11. pie
+  ];
+  const vista = new IntersectionObserver(cambios => cambios.forEach(c => {
+    const el = c.target;
+    if (c.isIntersecting) {
+      el.classList.remove("up"); el.classList.add("in");
+      if (el.dataset.rv === "escala" && el.matches(".boton") && !el.dataset.latido) {   // un único latido, nunca en bucle
+        el.dataset.latido = "1";
+        setTimeout(() => { el.classList.add("latido"); el.addEventListener("animationend", () => el.classList.remove("latido"), {once: true}); }, 650);
+      }
+    } else {
+      el.classList.remove("in");
+      el.classList.toggle("up", c.boundingClientRect.top < 0);
+    }
+  }), {threshold: 0.12, rootMargin: "0px 0px -4% 0px"});
+  for (const [sel, tipo] of TIPOS) {
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.closest(".portada, .hoja, .panel, .pisos") || el.parentElement.closest(".rv")) return;
+      if (!el.classList.contains("rv")) { el.classList.add("rv"); el.dataset.rv = tipo; }
+    });
+  }
+  document.querySelectorAll(".rv").forEach(el => {
+    const puesto = [...el.parentElement.children].filter(x => x.classList.contains("rv")).indexOf(el);
+    el.style.setProperty("--d", Math.min(puesto, 5) * 60 + "ms");
+    vista.observe(el);
+  });
+})();
